@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리포트 스튜디오 — 리뷰·정산·가격 자동 분석</title>
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<style>
+  :root{
+    --ink:#16202a; --sub:#5c6b7a; --line:#e3e8ee; --paper:#f4f6f8; --card:#ffffff;
+    --blue:#2557d6; --teal:#0e7c6b; --amber:#b45309; --red:#c23a3a; --green:#1a8f4b;
+    --neg:#c23a3a; --pos:#1a8f4b; --neu:#8a97a5;
+    --radius:14px; --shadow:0 1px 2px rgba(22,32,42,.05),0 8px 24px rgba(22,32,42,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.55;font-size:15px}
+  .mono{font-variant-numeric:tabular-nums;font-family:'JetBrains Mono','SF Mono',Consolas,monospace}
+
+  /* ---------- header ---------- */
+  header{background:#101821;color:#fff;padding:26px 22px 22px}
+  .wrap{max-width:1060px;margin:0 auto}
+  .brandrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand{font-family:'Black Han Sans','Pretendard',sans-serif;font-size:27px;letter-spacing:.5px;font-weight:400}
+  .brand em{font-style:normal;color:#7fa7ff}
+  .tag{font-size:12.5px;color:#9fb0c0;border:1px solid #2c3a49;border-radius:99px;padding:3px 10px}
+  .lede{color:#b9c6d3;font-size:13.5px;margin-top:8px;max-width:640px}
+  .privacy{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .privacy span{font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    border-radius:8px;padding:4px 10px;color:#d6e1ec}
+  header .wrap{position:relative}
+  .beta-badge{position:absolute;top:0;right:0;font-size:11.5px;color:#ffd9a0;border:1px dashed #5a4a2c;
+    border-radius:8px;padding:4px 9px;background:rgba(255,214,143,.07)}
+
+  main{max-width:1060px;margin:0 auto;padding:26px 22px 70px}
+
+  /* ---------- home ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:4px}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 18px;
+    box-shadow:var(--shadow);cursor:pointer;text-align:left;transition:transform .12s ease, box-shadow .12s ease;
+    font:inherit;color:inherit;width:100%;display:block}
+  .pick:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(22,32,42,.06),0 16px 36px rgba(22,32,42,.12)}
+  .pick .ic{font-size:26px}
+  .pick h3{font-size:17.5px;margin:10px 0 6px}
+  .pick p{font-size:13.5px;color:var(--sub);min-height:60px}
+  .pick .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:600}
+  .pick.review .go{color:var(--blue)} .pick.orders .go{color:var(--teal)} .pick.prices .go{color:var(--amber)}
+  .pick.review{border-top:4px solid var(--blue)} .pick.orders{border-top:4px solid var(--teal)} .pick.prices{border-top:4px solid var(--amber)}
+
+  .uploadzone{margin-top:26px;background:var(--card);border:1.5px dashed #c3cdd8;border-radius:var(--radius);
+    padding:22px;text-align:center}
+  .uploadzone.drag{border-color:var(--blue);background:#f2f6ff}
+  .uploadzone h3{font-size:15.5px}
+  .uploadzone p{font-size:13px;color:var(--sub);margin-top:6px}
+  .btnrow{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+  .btn:hover{border-color:#b8c4d0;background:#fafbfc}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:#1e4bc0}
+  .btn.small{padding:6px 12px;font-size:12.5px;font-weight:500}
+  .filelabel{display:inline-flex;align-items:center;gap:8px}
+  input[type=file]{display:none}
+
+  .how{margin-top:30px;background:#eef2f6;border-radius:var(--radius);padding:20px 22px;font-size:13.5px;color:#3d4a58}
+  .how b{color:var(--ink)}
+  .how ol{margin:8px 0 0 18px;display:grid;gap:5px}
+  .fineprint{margin-top:14px;font-size:12px;color:#8a97a5}
+
+  /* ---------- report ---------- */
+  .rpt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .rpt-title{display:flex;align-items:center;gap:10px}
+  .rtype{font-size:12px;font-weight:700;color:#fff;border-radius:8px;padding:4px 10px}
+  .rtype.review{background:var(--blue)} .rtype.orders{background:var(--teal)} .rtype.prices{background:var(--amber)}
+  .rpt-title h2{font-size:21px}
+  .rpt-meta{font-size:12.5px;color:var(--sub);margin-top:4px}
+  .srcbadge{font-size:12px;border-radius:8px;padding:4px 10px;border:1px solid var(--line);background:#fff;color:var(--sub)}
+  .srcbadge.demo{border-color:#e7c98f;background:#fdf6e7;color:#8a6414}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .l{font-size:12.5px;color:var(--sub)}
+  .kpi .v{font-size:24px;font-weight:700;margin-top:2px}
+  .kpi .v small{font-size:13px;font-weight:500;color:var(--sub)}
+  .kpi .d{font-size:12px;color:var(--sub);margin-top:2px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+  .card h3{font-size:15.5px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .card h3 .hint{font-size:12px;font-weight:400;color:var(--sub)}
+
+  .barrow{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+  .barrow .nm{color:#3d4a58;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track{background:#edf1f5;border-radius:99px;height:10px;overflow:hidden}
+  .fill{height:100%;border-radius:99px;min-width:2px}
+  .barrow .vv{text-align:right;color:var(--sub)}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{font-size:12px;color:var(--sub);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px;border-bottom:1px solid #eef1f4;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.r,th.r{text-align:right}
+  .pos-neg{color:var(--neg);font-weight:600}.pos-pos{color:var(--pos);font-weight:600}
+  .pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 8px}
+  .pill.low{background:#fdeaea;color:var(--neg)} .pill.high{background:#e7f4ec;color:var(--pos)}
+  .pill.even{background:#eef1f5;color:var(--sub)} .pill.warn{background:#fdf3e0;color:#9a6a0b}
+
+  .quotes{display:grid;gap:8px}
+  .quote{background:#f8f9fb;border:1px solid #edf0f4;border-left:3px solid var(--neg);border-radius:8px;padding:9px 12px;font-size:13px}
+  .quote .meta{font-size:11.5px;color:var(--sub);margin-top:4px}
+
+  .actions{display:grid;gap:12px}
+  .action{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfcfe}
+  .action .t{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+  .action .t .no{flex:0 0 22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+  .action .why{font-size:12.5px;color:var(--sub);margin:5px 0 7px}
+  .action .todo{font-size:13.5px}
+  .action .todo b{color:var(--blue)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1px solid var(--line);background:#f7f9fb;border-radius:99px;padding:4px 12px;font-size:12.5px}
+  .chip b{font-weight:700}
+
+  .spark{width:100%;height:64px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+  .notice{background:#fdf6e7;border:1px solid #ecd9ae;border-radius:12px;padding:13px 16px;font-size:13px;color:#6d5312;margin-bottom:16px}
+
+  /* export bar */
+  .exportbar{position:sticky;bottom:0;background:rgba(244,246,248,.94);backdrop-filter:blur(6px);
+    border-top:1px solid var(--line);padding:10px 22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;z-index:5}
+
+  /* landing copy block */
+  .sell{margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
+  .sell h2{font-size:19px;margin-bottom:10px}
+  .sell p{font-size:13.5px;color:#3d4a58;max-width:720px}
+  .pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+  .pricecard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .pricecard .pn{font-size:13px;color:var(--sub);font-weight:600}
+  .pricecard .pv{font-size:25px;font-weight:800;margin:4px 0 8px}
+  .pricecard ul{list-style:none;font-size:13px;color:#3d4a58;display:grid;gap:5px}
+  .pricecard li::before{content:"✓";color:var(--green);font-weight:700;margin-right:6px}
+  .pricecard.feature{border-color:var(--blue);outline:2px solid #c6d4f7}
+
+  @media print{
+    header{background:#101821!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .uploadzone,.how,.sell,.exportbar,.beta-badge{display:none!important}
+    body{background:#fff}
+    .card,.kpi,.pick{box-shadow:none;break-inside:avoid}
+    main{padding:10px 0 0}
+  }
+
+  /* 에러 배너 & 붙여넣기 모달 */
+  #errBanner{display:none;background:#fdecea;border:1px solid #efb9b3;color:#8f2f28;border-radius:12px;
+    padding:12px 16px;font-size:13.5px;margin-bottom:16px;white-space:pre-line}
+  #pasteModal{position:fixed;inset:0;background:rgba(16,24,33,.5);display:none;align-items:center;justify-content:center;z-index:20;padding:18px}
+  #pasteModal.open{display:flex}
+  #pasteModal .box{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(16,24,33,.3)}
+  #pasteModal h3{font-size:16px;margin-bottom:8px}
+  #pasteModal textarea{width:100%;height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px;resize:vertical}
+  #pasteModal .btnrow{justify-content:flex-end;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="beta-badge">데모 · 가상 데이터 포함</div>
+    <div class="brandrow">
+      <div class="brand">리포트 <em>스튜디오</em></div>
+      <span class="tag">리뷰 · 정산 · 가격 자동 분석</span>
+    </div>
+    <p class="lede">쇼핑몰에서 내려받은 CSV 한 장을 올리면, 별점과 리뷰·주문·정산·경쟁 가격 데이터를 읽어
+      <b>고객이 무엇을 불편해 하는지, 돈이 어디로 새는지, 가격을 올릴지 내릴지</b>를 실행 제안까지 붙여 정리해 드립니다.</p>
+    <div class="privacy">
+      <span>🔒 분석은 이 브라우저 안에서만 — 서버 업로드 없음</span>
+      <span>📄 결과는 PDF·CSV로 저장 가능</span>
+      <span>🚫 계정 연동·로그인 불필요</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="errBanner" role="alert"></div>
+  <!-- ============================ 홈 ============================ -->
+  <section id="home">
+    <div class="cards">
+      <button class="pick review" data-kind="reviews">
+        <div class="ic">⭐</div>
+        <h3>리뷰 보이스 리포트</h3>
+        <p>리뷰 별점·내용을 8개 주제로 분류해, 부정 리뷰가 몰리는 지점과 상세페이지·포장·CS에서 바로 고칠 항목을 우선순위로 정리합니다.</p>
+        <span class="go">샘플로 보기 →</span>
+      </button>
+      <button class="pick orders" data-kind="orders">
+        <div class="ic">💰</div>
+        <h3>채널 정산 리포트</h3>
+        <p>주문·정산 파일을 읽어 채널별 마진율, 손실 주문, 수수료 과다 차건, 광고비 비중까지 한 화면에 정리합니다.</p>
+        <span class="go">샘플로 보기 →</span>
+      </button>
+      <button class="pick prices" data-kind="prices">
+        <div class="ic">🏷️</div>
+        <h3>경쟁 가격 리포트</h3>
+        <p>내 상품과 경쟁사 가격 기록을 비교해, 인상 여력이 있는 상품과 최저가 대비 불리한 상품을 구분해 알려드립니다.</p>
+        <span class="go">샘플로 보기 →</span>
+      </button>
+    </div>
+
+    <div class="uploadzone" id="dropzone">
+      <h3>내 데이터로 바로 확인하기</h3>
+      <p>스마트스토어·쿠팡·자사몰 등에서 내려받은 주문·리뷰·가격 CSV/엑셀(CSV 저장) 파일을 올려 보세요.<br>
+        파일은 브라우저 밖으로 나가지 않습니다. 최초 1,000행 무료 미리보기.</p>
+      <div class="btnrow">
+        <label class="filelabel btn primary">CSV 파일 올리기<input type="file" id="fileInput" accept=".csv,.txt,.tsv"></label>
+        <button class="btn" id="pasteBtn">복사한 표 붙여넣기</button>
+      </div>
+    </div>
+
+    <div class="how">
+      <b>이렇게 쓰입니다</b>
+      <ol>
+        <li><b>1단계</b> — 쇼핑몰 관리자화면에서 주문·리뷰 내역을 CSV로 내려받아 올립니다. 열 이름(상품명·별점·수수료 등)은 자동으로 알아듣습니다.</li>
+        <li><b>2단계</b> — 리포트 3종 중 필요한 것을 고르면 즉시 계산합니다. 판단이 필요한 항목은 "[확인 필요]"로 남깁니다.</li>
+        <li><b>3단계</b> — 화면을 PDF로 저장하거나 요약 표를 CSV로 내려 매주 운영 회의자료로 씁니다.</li>
+      </ol>
+      <p class="fineprint">본 데모의 샘플 데이터는 가상으로 만든 것입니다(실제 판매 데이터 아님). 업로드한 파일의 행 1,000개까지는 무료로 확인할 수 있고, 그 이상은 유료 버전에서 처리됩니다. 매출·수익을 보장하지 않으며, 계산은 참고용입니다.</p>
+    </div>
+
+    <div class="sell">
+      <h2>정찰제 — 견적 상담 없이 바로 결제</h2>
+      <p>설치 없이 웹에서 동작하고, 파일이 서버에 남지 않는 구조라 개인정보 걱정도 없습니다. 사장님은 파일만 올리고 결과를 받아 가시면 됩니다.</p>
+      <div class="pricegrid">
+        <div class="pricecard feature">
+          <div class="pn">단발 리포트</div>
+          <div class="pv">₩19,000<span style="font-size:13px;color:var(--sub);font-weight:500"> / 건</span></div>
+          <ul>
+            <li>리포트 1종 · 파일 1개</li>
+            <li>PDF 저장 · 요약 CSV 포함</li>
+            <li>1,000행까지 즉시 처리</li>
+          </ul>
+        </div>
+        <div class="pricecard">
+          <div class="pn">분석 패스 <span class="pill warn">인기</span></div>
+          <div class="pv">₩49,000<span style="font-size:13px;color:var(--sub);font-weight:500"> / 월</span></div>
+          <ul>
+            <li>리포트 3종 무제한</li>
+            <li>최대 50,000행</li>
+            <li>월간 비교 리포트 자동 축적</li>
+          </ul>
+        </div>
+        <div class="pricecard">
+          <div class="pn">셀프 설치 킷</div>
+          <div class="pv">₩290,000<span style="font-size:13px;color:var(--sub);font-weight:500"> / 1회</span></div>
+          <ul>
+            <li>사내 PC에서 도는 동일 엔진</li>
+            <li>무제한 행 · 사용 설명서 포함</li>
+            <li>업종 맞춤 주제·요율 사전 등록</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 리포트 ============================ -->
+  <section id="report" hidden>
+    <div class="rpt-head">
+      <div class="rpt-title">
+        <span class="rtype" id="rptType">리뷰</span>
+        <div>
+          <h2 id="rptTitle">리뷰 보이스 리포트</h2>
+          <div class="rpt-meta" id="rptMeta"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="srcbadge demo" id="srcBadge">샘플 데이터(가상)</span>
+        <button class="btn small" id="backBtn">← 다른 데이터</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpiRow"></div>
+
+    <div class="grid2" id="chartsRow"></div>
+    <div id="tablesRow"></div>
+
+    <div class="card" style="border-color:#c9d6f2;background:#fbfcff">
+      <h3>🧭 이번 달 실행 제안</h3>
+      <div class="actions" id="actionList"></div>
+    </div>
+
+    <div class="notice" id="disclaimer">본 리포트는 업로드하신 데이터를 규칙 기반으로 계산한 참고 자료입니다. 매출 상승이나 결과를 보장하지 않으며, 최종 판단은 담당자 몫입니다. 개인정보(이름·연락처·주문번호)가 포함된 열은 분석에서 사용하지 않습니다.</div>
+
+    <div class="exportbar">
+      <button class="btn small" id="csvBtn">요약 CSV 내려받기</button>
+      <button class="btn small primary" id="pdfBtn">PDF로 저장</button>
+    </div>
+  </section>
+</main>
+
+<div id="pasteModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h3>표 붙여넣기</h3>
+    <p style="font-size:13px;color:var(--sub);margin-bottom:8px">스프레드시트나 엑셀에서 열 머리글까지 복사한 뒤 아래에 붙여넣으세요.</p>
+    <textarea id="pasteArea" placeholder="상품명,별점,리뷰내용
+린넨 셔츠,5,배송도 빠르고 좋아요"></textarea>
+    <div class="btnrow">
+      <button class="btn" id="pasteCancel">취소</button>
+      <button class="btn primary" id="pasteOk">분석하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var CURRENT = null; // {result, source:'sample'|'upload', fileName}
+
+  function wons(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtDate(d){ return d ? d.toISOString().slice(0,10) : ''; }
+  function showErr(msg){
+    var b = $('errBanner');
+    b.textContent = msg; b.style.display = 'block';
+    b.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function hideErr(){ $('errBanner').style.display = 'none'; }
+
+  /* ------------------------------------------------ 홈 이벤트 */
+  document.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click', function(){ loadSample(b.dataset.kind); });
+  });
+  $('fileInput').addEventListener('change', function(e){
+    if (e.target.files[0]) readUpload(e.target.files[0]);
+  });
+  $('pasteBtn').addEventListener('click', function(){
+    hideErr();
+    $('pasteArea').value = '';
+    $('pasteModal').classList.add('open');
+    $('pasteArea').focus();
+  });
+  $('pasteCancel').addEventListener('click', function(){ $('pasteModal').classList.remove('open'); });
+  $('pasteOk').addEventListener('click', function(){
+    var t = $('pasteArea').value;
+    if (t && t.trim()){
+      $('pasteModal').classList.remove('open');
+      runCSV(t, 'paste', '붙여넣은 표');
+    } else {
+      $('pasteModal').classList.remove('open');
+      showErr('붙여넣은 내용이 비어 있습니다. 열 머리글까지 복사했는지 확인해 주세요.');
+    }
+  });
+  $('pasteModal').addEventListener('click', function(e){
+    if (e.target === this) this.classList.remove('open');
+  });
+  var dz = $('dropzone');
+  ['dragover','dragenter'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('drag'); }); });
+  ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('drag'); }); });
+  dz.addEventListener('drop', function(e){
+    if (e.dataTransfer.files[0]) readUpload(e.dataTransfer.files[0]);
+  });
+  $('backBtn').addEventListener('click', function(){
+    hideErr();
+    $('report').hidden = true; $('home').hidden = false; window.scrollTo(0,0);
+  });
+  $('pdfBtn').addEventListener('click', function(){ window.print(); });
+  $('csvBtn').addEventListener('click', exportCSV);
+
+  function readUpload(file){
+    var r = new FileReader();
+    r.onload = function(){ runCSV(r.result, 'upload', file.name); };
+    r.readAsText(file, 'utf-8');
+  }
+  function loadSample(kind){
+    var csv = window.RK_SAMPLES && window.RK_SAMPLES[kind];
+    if (!csv) { showErr('샘플 데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.'); return; }
+    runCSV(csv, 'sample', '샘플_' + kind + '.csv', kind);
+  }
+
+  function runCSV(text, source, fileName, forcedKind){
+    hideErr();
+    var result = RK.analyze(text, forcedKind);
+    if (result.error){
+      showErr('이 파일로는 리포트를 만들 수 없습니다.\n' + result.error +
+        '\n\n열 이름 예시: 상품명/별점/리뷰내용 또는 주문일/채널/판매가/수량/수수료/원가단가');
+      return;
+    }
+    if (result.type === 'reviews' && !forcedKind){
+      // 리뷰로 판별했지만 파일이 주문 같으면 안내
+      var cols = result.columns || {};
+      if (!cols.rating && !cols.content){ showErr('리뷰 데이터로 판별되지 않았습니다. 열 이름을 확인해 주세요.'); return; }
+    }
+    var rows = result.rowCount || 0;
+    if (source === 'upload' && rows > 1000){
+      result = RK.analyze(text.split(/\r?\n/).slice(0, 1001).join('\n'), result.type);
+      result.truncated = true;
+    }
+    CURRENT = { result: result, source: source, fileName: fileName };
+    render();
+  }
+
+  /* ------------------------------------------------ 렌더 */
+  var TYPE_META = {
+    reviews: { label:'리뷰', title:'리뷰 보이스 리포트', color:'var(--blue)' },
+    orders:  { label:'정산', title:'채널 정산 리포트',  color:'var(--teal)' },
+    prices:  { label:'가격', title:'경쟁 가격 리포트',  color:'var(--amber)' }
+  };
+
+  function render(){
+    var r = CURRENT.result, meta = TYPE_META[r.type];
+    $('home').hidden = true; $('report').hidden = false;
+    $('rptType').textContent = meta.label;
+    $('rptType').style.background = meta.color;
+    $('rptTitle').textContent = meta.title;
+    var src = CURRENT.source === 'sample' ? '샘플 데이터(가상)' : esc(CURRENT.fileName);
+    $('srcBadge').textContent = src;
+    $('srcBadge').className = 'srcbadge' + (CURRENT.source === 'sample' ? ' demo' : '');
+    var extra = CURRENT.result.truncated ? ' · 무료 미리보기 1,000행만 표시' : '';
+    $('rptMeta').textContent = '기준 행 ' + wons(r.rowCount) + '건 · 생성 ' + new Date().toLocaleDateString('ko-KR') + extra;
+    renderKPIs(r);
+    renderCharts(r);
+    renderTables(r);
+    renderActions(r.actions || []);
+    window.scrollTo(0,0);
+  }
+
+  function kpi(l, v, d){
+    return '<div class="kpi"><div class="l">' + l + '</div><div class="v mono">' + v + '</div>' +
+      (d ? '<div class="d">' + d + '</div>' : '') + '</div>';
+  }
+
+  function renderKPIs(r){
+    var h = '';
+    if (r.type === 'reviews'){
+      h = kpi('평균 별점', r.avgRating.toFixed(2), '리뷰 ' + wons(r.n) + '건 기준') +
+          kpi('부정 리뷰 비중', r.negRate + '<small>%</small>', '긍정 ' + r.posRate + '%') +
+          kpi('다룬 상품', r.productCount + '<small>개</small>', '') +
+          kpi('우선 개선 주제', esc(r.themes.length ? r.themes[0].label : '-'), '개선 우선순위 1위');
+    } else if (r.type === 'orders'){
+      h = kpi('총 매출', wons(r.revenue) + '<small>원</small>', '주문 ' + wons(r.n) + '건') +
+          kpi('마진율', r.marginRate + '<small>%</small>', '마진 ' + wons(r.margin) + '원') +
+          kpi('손실 주문', r.lossCount + '<small>건</small>', wons(r.lossSum) + '원') +
+          kpi('수수료 과다 의심', wons(r.anomalyOver) + '<small>원</small>', r.feeAnomalies.length + '건');
+    } else {
+      h = kpi('비교 상품', r.productCount + '<small>개</small>', '가격 기록 ' + wons(r.n) + '건') +
+          kpi('인상 여력', r.cheapCount + '<small>개</small>', '경쟁 최저가보다 낮음') +
+          kpi('경쟁력 점검', r.expensiveCount + '<small>개</small>', '최저가보다 3% 이상 높음') +
+          kpi('최근 가격 변동', r.changeCount + '<small>건</small>', '기간 내 변동 상품·판매처');
+    }
+    $('kpiRow').innerHTML = h;
+  }
+
+  function bar(label, v, max, color, suffix){
+    var w = max ? Math.max(2, Math.round(v / max * 100)) : 2;
+    return '<div class="barrow"><span class="nm" title="' + esc(label) + '">' + esc(label) + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + w + '%;background:' + color + '"></span></span>' +
+      '<span class="vv mono">' + v + (suffix || '') + '</span></div>';
+  }
+
+  function monthlySpark(monthly, valKey, color){
+    if (!monthly || !monthly.length) return '<p style="font-size:13px;color:var(--sub)">날짜 열이 없어 추이를 그리지 못했습니다.</p>';
+    var max = Math.max.apply(null, monthly.map(function(m){ return m[valKey]; }).concat([1]));
+    var W = 600, H = 64, pad = 6, step = (W - pad*2) / Math.max(monthly.length - 1, 1);
+    var pts = monthly.map(function(m, i){
+      return (pad + i * step).toFixed(1) + ',' + (H - pad - (m[valKey] / max) * (H - pad*2)).toFixed(1);
+    }).join(' ');
+    var labels = monthly.map(function(m, i){
+      var x = pad + i * step;
+      return '<text x="' + x.toFixed(1) + '" y="' + (H-1) + '" font-size="9" fill="#8a97a5" text-anchor="middle">' + m.month.slice(2) + '</text>';
+    }).join('');
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+      '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      monthly.map(function(m, i){
+        var xy = pts.split(' ')[i].split(',');
+        return '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="3" fill="' + color + '"/>';
+      }).join('') + labels + '</svg>';
+  }
+
+  function renderCharts(r){
+    var h = '';
+    if (r.type === 'reviews'){
+      var maxH = Math.max.apply(null, [r.hist[1],r.hist[2],r.hist[3],r.hist[4],r.hist[5]]);
+      var histBars = [5,4,3,2,1].map(function(s){ return bar(s + '★', r.hist[s], maxH, s >= 4 ? 'var(--green)' : (s === 3 ? '#d9a441' : 'var(--neg)'), '건'); }).join('');
+      h = '<div class="card"><h3>별점 분포</h3>' + histBars + '</div>' +
+          '<div class="card"><h3>주제별 언급 <span class="hint">여러 주제에 걸칠 수 있음</span></h3>' +
+          r.themes.map(function(t){
+            var color = t.negRatio >= 50 ? 'var(--neg)' : (t.negRatio >= 30 ? '#d9a441' : 'var(--blue)');
+            return bar(t.label + ' (부정 ' + t.negRatio + '%)', t.count, r.themes[0].count, color, '건');
+          }).join('') +
+          '<div class="legend"><span><i style="background:var(--neg)"></i>부정 절반 이상</span><span><i style="background:#d9a441"></i>부정 30% 이상</span><span><i style="background:var(--blue)"></i>긍정 우세</span></div></div>' +
+          '<div class="card"><h3>월별 리뷰 추이</h3>' + monthlySpark(r.monthly, 'n', 'var(--blue)') +
+          '<div class="legend"><span>리뷰 수</span></div>' +
+          (r.monthly.length > 1 ? '<p style="font-size:13px;margin-top:8px">부정 비중은 ' +
+            r.monthly.map(function(m){ return m.month.slice(2) + '월 ' + m.negRate + '%'; }).join(' → ') + '</p>' : '') + '</div>' +
+          '<div class="card"><h3>자주 나온 단어</h3><div class="chips">' +
+          r.keywords.map(function(k){ return '<span class="chip">' + esc(k.word) + ' <b>' + k.n + '</b></span>'; }).join('') + '</div></div>';
+    } else if (r.type === 'orders'){
+      var total = r.revenue || 1;
+      var segs = [
+        { l:'원가', v:r.cost, c:'#64748b' }, { l:'수수료', v:r.fee, c:'#d9a441' },
+        { l:'배송비', v:r.ship, c:'#8a97a5' }, { l:'광고비', v:r.ad, c:'#b45309' },
+        { l:'마진', v:Math.max(r.margin,0), c:'var(--teal)' }
+      ];
+      var stack = segs.map(function(s){
+        return '<div style="flex:' + Math.max(s.v/total*100,0.5) + ';background:' + s.c + '"></div>';
+      }).join('');
+      h = '<div class="card"><h3>매출 100원이 어디로 가나</h3>' +
+        '<div style="display:flex;height:26px;border-radius:8px;overflow:hidden">' + stack + '</div>' +
+        '<div class="legend">' + segs.map(function(s){ return '<span><i style="background:' + s.c + '"></i>' + s.l + ' ' + (Math.round(s.v/total*1000)/10) + '%</span>'; }).join('') + '</div></div>' +
+        '<div class="card"><h3>월별 매출·마진율</h3>' + monthlySpark(r.monthly, 'revenue', 'var(--teal)') +
+        '<div class="legend"><span>월 매출</span></div>' +
+        '<p style="font-size:13px;margin-top:8px">마진율: ' + r.monthly.map(function(m){ return m.month.slice(2) + '월 ' + m.marginRate + '%'; }).join(' → ') + '</p></div>';
+    } else {
+      var maxD = Math.max.apply(null, r.dist.map(function(d){ return d.n; }).concat([1]));
+      h = '<div class="card"><h3>가격대 분포 <span class="hint">전체 기록 기준</span></h3>' +
+        r.dist.map(function(d){ return bar(d.label, d.n, maxD, 'var(--amber)', '건'); }).join('') + '</div>' +
+        '<div class="card"><h3>판매처별 최근 가격 변동 <span class="hint">기간 내 인하·인상</span></h3>' +
+        (r.changes.length ? '<table><thead><tr><th>상품</th><th>판매처</th><th class="r">이전 → 현재</th><th class="r">변동률</th></tr></thead><tbody>' +
+          r.changes.slice(0,8).map(function(c){
+            return '<tr><td>' + esc(c.product) + '</td><td>' + esc(c.seller) + '</td>' +
+              '<td class="r mono">' + wons(c.from) + ' → ' + wons(c.to) + '</td>' +
+              '<td class="r ' + (c.diff < 0 ? 'pos-pos' : 'pos-neg') + ' mono">' + (c.rate > 0 ? '+' : '') + c.rate + '%</td></tr>';
+          }).join('') + '</tbody></table>' :
+          '<p style="font-size:13px;color:var(--sub)">기간 내 뚜렷한 가격 변동이 없었습니다.</p>') + '</div>';
+    }
+    $('chartsRow').innerHTML = h;
+  }
+
+  function renderTables(r){
+    var h = '';
+    if (r.type === 'reviews'){
+      h = '<div class="card"><h3>부정 리뷰 목소리 <span class="hint">원문 발췌 · 순서 무작위 아님(최근 순)</span></h3>' +
+        '<div class="quotes">' + r.quotes.map(function(q){
+          return '<div class="quote">"' + esc(q.text) + '"<div class="meta">' + esc(q.product) + ' · ' +
+            (isFinite(q.rating) ? q.rating + '★' : '별점 없음') + '</div></div>';
+        }).join('') + '</div></div>' +
+        '<div class="card"><h3>상품별 리뷰 요약 <span class="hint">부정 비중 높은 순</span></h3>' +
+        '<table><thead><tr><th>상품</th><th class="r">리뷰</th><th class="r">평균</th><th class="r">부정 비중</th><th>주요 불만</th></tr></thead><tbody>' +
+        r.products.map(function(p){
+          return '<tr><td>' + esc(p.name) + '</td><td class="r mono">' + p.n + '</td><td class="r mono">' + p.avg.toFixed(2) + '</td>' +
+            '<td class="r mono ' + (p.negRate >= 30 ? 'pos-neg' : '') + '">' + p.negRate + '%</td><td>' + esc(p.topIssue) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    } else if (r.type === 'orders'){
+      h = '<div class="card"><h3>채널별 성과 <span class="hint">매출 큰 순</span></h3>' +
+        '<table><thead><tr><th>채널</th><th class="r">주문</th><th class="r">매출</th><th class="r">수수료율</th><th class="r">광고비율</th><th class="r">마진율</th><th class="r">객단가</th></tr></thead><tbody>' +
+        r.channels.map(function(c){
+          return '<tr><td>' + esc(c.channel) + '</td><td class="r mono">' + c.n + '</td><td class="r mono">' + wons(c.revenue) + '</td>' +
+            '<td class="r mono">' + c.feeRate + '%</td><td class="r mono">' + c.adRate + '%</td>' +
+            '<td class="r mono ' + (c.marginRate < 10 ? 'pos-neg' : 'pos-pos') + '">' + c.marginRate + '%</td><td class="r mono">' + wons(c.aov) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="card"><h3>손실 주문 <span class="hint">비용이 매출을 넘긴 주문 · 최대 ' + wons(r.lossSum) + '원 손실</span></h3>' +
+        (r.losses.length ? '<table><thead><tr><th>날짜</th><th>채널</th><th>상품</th><th class="r">매출</th><th class="r">손실</th></tr></thead><tbody>' +
+          r.losses.map(function(x){
+            return '<tr><td class="mono">' + fmtDate(x.date) + '</td><td>' + esc(x.channel) + '</td><td>' + esc(x.product) + '</td>' +
+              '<td class="r mono">' + wons(x.revenue) + '</td><td class="r mono pos-neg">' + wons(x.margin) + '</td></tr>';
+          }).join('') + '</tbody></table>' :
+          '<p style="font-size:13px;color:var(--green);font-weight:600">손실 주문이 없습니다. 👍</p>') + '</div>' +
+        '<div class="card"><h3>수수료 과다 의심 주문 <span class="hint">채널 평균보다 1.5%p 이상 높은 건</span></h3>' +
+        (r.feeAnomalies.length ? '<table><thead><tr><th>날짜</th><th>채널</th><th>상품</th><th class="r">매출</th><th class="r">수수료율</th><th class="r">채널 평균</th><th class="r">차액</th></tr></thead><tbody>' +
+          r.feeAnomalies.slice(0,8).map(function(x){
+            return '<tr><td class="mono">' + x.date + '</td><td>' + esc(x.channel) + '</td><td>' + esc(x.product) + '</td>' +
+              '<td class="r mono">' + wons(x.revenue) + '</td><td class="r mono pos-neg">' + x.feeRate + '%</td>' +
+              '<td class="r mono">' + x.avgRate + '%</td><td class="r mono pos-neg">-' + wons(x.over) + '</td></tr>';
+          }).join('') + '</tbody></table><p class="fineprint" style="margin-top:8px">※ 카테고리 재분류나 프로모션으로 정상 차이일 수 있습니다. 채널 정산 내역과 대조해 보세요.</p>' :
+          '<p style="font-size:13px;color:var(--green);font-weight:600">채널 평균 대비 이상 수수료가 없습니다.</p>') + '</div>';
+    } else {
+      h = '<div class="card"><h3>상품별 가격 포지션 <span class="hint">경쟁 최저가 대비</span></h3>' +
+        '<table><thead><tr><th>내 상품</th><th class="r">내 가격</th><th class="r">경쟁 최저가</th><th class="r">평균</th><th class="r">최저가 대비</th><th>판단</th></tr></thead><tbody>' +
+        r.products.map(function(p){
+          var pill = p.position === 'cheap' ? '<span class="pill high">인상 여력</span>' :
+                     p.position === 'expensive' ? '<span class="pill low">경쟁력 점검</span>' :
+                     p.position === 'even' ? '<span class="pill even">적정</span>' : '<span class="pill warn">내 가격 기록 없음</span>';
+          var oos = p.outOfStock ? ' <span class="pill warn">경쟁 품절 ' + p.outOfStock + '건</span>' : '';
+          return '<tr><td>' + esc(p.name) + oos + '</td>' +
+            '<td class="r mono">' + (p.mine != null ? wons(p.mine) : '-') + '</td>' +
+            '<td class="r mono">' + (p.min != null ? wons(p.min) : '-') + '</td>' +
+            '<td class="r mono">' + (p.avg != null ? wons(p.avg) : '-') + '</td>' +
+            '<td class="r mono ' + (p.gapToMin != null && p.gapToMin >= 3 ? 'pos-neg' : (p.gapToMin != null && p.gapToMin <= -3 ? 'pos-pos' : '')) + '">' +
+              (p.gapToMin != null ? (p.gapToMin > 0 ? '+' : '') + p.gapToMin + '%' : '-') + '</td>' +
+            '<td>' + pill + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    $('tablesRow').innerHTML = h;
+  }
+
+  function renderActions(actions){
+    $('actionList').innerHTML = actions.map(function(a, i){
+      return '<div class="action"><div class="t"><span class="no">' + (i+1) + '</span>' + esc(a.theme) + '</div>' +
+        '<div class="why">' + esc(a.why) + '</div><div class="todo">' + esc(a.todo) + '</div></div>';
+    }).join('');
+  }
+
+  function exportCSV(){
+    if (!CURRENT) return;
+    var r = CURRENT.result, rows = [];
+    function push(a){ rows.push(a.map(function(c){ c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g,'""') + '"' : c; }).join(',')); }
+    if (r.type === 'reviews'){
+      push(['리뷰보이스 요약']); push(['리뷰 수','평균별점','부정률(%)','긍정률(%)']);
+      push([r.n, r.avgRating, r.negRate, r.posRate]); push([]);
+      push(['주제','언급수','부정수','부정비중(%)','우선순위']);
+      r.themes.forEach(function(t){ push([t.label, t.count, t.neg, t.negRatio, t.priority]); });
+      push([]); push(['상품','리뷰수','평균별점','부정비중(%)','주요불만']);
+      r.products.forEach(function(p){ push([p.name, p.n, p.avg, p.negRate, p.topIssue]); });
+    } else if (r.type === 'orders'){
+      push(['채널정산 요약']); push(['매출','마진','마진율(%)','수수료','배송비','광고비','주문수']);
+      push([r.revenue, r.margin, r.marginRate, r.fee, r.ship, r.ad, r.n]); push([]);
+      push(['채널','주문','매출','수수료율(%)','광고비율(%)','마진율(%)','객단가']);
+      r.channels.forEach(function(c){ push([c.channel, c.n, c.revenue, c.feeRate, c.adRate, c.marginRate, c.aov]); });
+      push([]); push(['손실주문']);
+      r.losses.forEach(function(x){ push([fmtDate(x.date), x.channel, x.product, x.revenue, x.margin]); });
+    } else {
+      push(['상품','내가격','경쟁최저가','평균','최저가대비(%)','판단','경쟁품절수']);
+      r.products.forEach(function(p){ push([p.name, p.mine, p.min, p.avg, p.gapToMin, p.position, p.outOfStock]); });
+    }
+    push([]); push(['※ 본 리포트는 참고용 계산이며 매출 등 결과를 보장하지 않습니다.']);
+    var blob = new Blob(['\uFEFF' + rows.join('\n')], { type:'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '리포트스튜디오_' + r.type + '_' + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReportFit — 매체별 CSV를 넣으면 광고주 리포트가 나옵니다</title>
+<meta name="description" content="네이버·메타·구글·카카오 광고 CSV를 올리면 채널 비교, 일자별 추이, 캠페인 성과, 체크포인트까지 담은 광고주 리포트를 만듭니다. 설치·회원가입·서버 전송 없이 브라우저에서만 처리합니다.">
+<meta property="og:title" content="ReportFit — 광고 성과 리포트, 파일만 올리면 끝">
+<meta property="og:description" content="매체별 CSV를 브라우저에서만 처리해 광고주 리포트와 엑셀 요약으로 바꿉니다. 광고주 데이터가 외부로 나가지 않습니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#workspace">본문으로 건너뛰기</a>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="ReportFit 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M21 19H3"/>
+        </svg>
+      </span>
+      <span class="brand-name">ReportFit</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#problem">왜 필요한가</a>
+      <a href="#how">작동 방식</a>
+      <a href="#pricing">요금</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="plan-chip" id="planChip" title="현재 플랜 (Pro일 때 누르면 Free로 전환)">Free</button>
+      <a class="btn btn-primary btn-sm" href="#workspace" id="navCta">리포트 만들기</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>데이터는 브라우저 안에서만 처리됩니다</span>
+        <h1>매체별 CSV를 올리면,<br><span class="hl">광고주 리포트</span>가 나옵니다</h1>
+        <p class="lede">
+          네이버·메타·구글·카카오 리포트 파일을 그대로 올리세요. 열 이름이 달라도 알아서 맞추고,
+          채널 비교·일자별 추이·캠페인 성과·체크포인트까지 한 장으로 정리합니다.
+          설치도, 회원가입도, 데이터 업로드도 없습니다.
+        </p>
+        <div class="cta-row">
+          <button class="btn btn-primary btn-lg" id="ctaSample" type="button">샘플로 3분 체험</button>
+          <a class="btn btn-ghost btn-lg" href="#workspace">내 파일로 시작</a>
+        </div>
+        <ul class="hero-facts">
+          <li>계정·설치 없음</li>
+          <li>파일은 서버로 전송되지 않음</li>
+          <li>엑셀 요약 · 인쇄용 리포트</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-top">
+            <span class="mock-file">naver_검색광고.csv</span>
+            <span class="mock-file">meta_ads.csv</span>
+            <span class="mock-file">google_ads.csv</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-kpis">
+              <div><span>광고비</span><strong>₩5,698,558</strong></div>
+              <div><span>매출</span><strong>₩27,923,408</strong></div>
+              <div><span>ROAS</span><strong class="up">490%</strong></div>
+            </div>
+            <div class="mock-chart">
+              <span style="height:38%"></span><span style="height:52%"></span><span style="height:44%"></span>
+              <span style="height:61%"></span><span style="height:48%"></span><span style="height:72%"></span>
+              <span style="height:66%"></span><span style="height:80%"></span>
+            </div>
+            <div class="mock-rows">
+              <div><b>네이버</b><i></i><b>메타</b><i></i><b>구글</b></div>
+              <div class="mock-bar"><span style="width:46%"></span></div>
+            </div>
+            <div class="mock-note">✓ 체크포인트 3건 · 일자별 추이 · 캠페인 상위 8</div>
+          </div>
+        </div>
+        <div class="badge-float">🔒 서버 전송 0건</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문제 -->
+  <section class="section" id="problem">
+    <div class="section-head">
+      <h2>리포트 만드는 시간이, 분석할 시간을 먹습니다</h2>
+      <p class="section-sub">매체마다 다른 표를 사람이 맞추는 일은 매주 반복되고, 반복될수록 실수가 섞입니다.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-icon">A</div>
+        <h3>매체마다 다른 열 이름</h3>
+        <p>‘비용’과 ‘지출’, ‘전환’과 ‘구매’. 파일마다 기준도 단위도 다릅니다. 열 순서로 수식을 짜면 어느 날 조용히 다른 열을 읽습니다.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">B</div>
+        <h3>복사·붙여넣기 노가다</h3>
+        <p>광고주가 늘면 같은 작업이 광고주 수만큼 늘어납니다. 취합에 시간을 쓰고 나면 개선안을 볼 시간이 남지 않습니다.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">C</div>
+        <h3>데이터를 못 올리는 상황</h3>
+        <p>광고주 데이터 외부 반출이 막혀 있으면 클라우드형 도구는 후보에서 빠집니다. 그래서 결국 손으로 엑셀을 만듭니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 작동 방식 -->
+  <section class="section section-alt" id="how">
+    <div class="section-head">
+      <h2>세 단계, 파일은 이 컴퓨터를 떠나지 않습니다</h2>
+      <p class="section-sub">업로드 버튼은 있지만 전송은 없습니다. 모든 계산은 브라우저 메모리에서 끝납니다.</p>
+    </div>
+    <ol class="steps">
+      <li class="card step">
+        <span class="step-no">1</span>
+        <h3>매체 리포트 파일 올리기</h3>
+        <p>CSV·TSV를 여러 개 한 번에. 헤더를 읽어 날짜·매체·캠페인·노출·클릭·비용·전환·매출을 자동으로 찾습니다. 틀리면 직접 고를 수 있습니다.</p>
+      </li>
+      <li class="card step">
+        <span class="step-no">2</span>
+        <h3>기간과 매체만 고르기</h3>
+        <p>합계·ROAS·CPA, 채널 비교, 일자별 추이, 캠페인 상위, 규칙 기반 체크포인트가 바로 나옵니다. 직전 동일 기간이 데이터에 있으면 증감도 함께 표시합니다.</p>
+      </li>
+      <li class="card step">
+        <span class="step-no">3</span>
+        <h3>리포트와 엑셀 내려받기</h3>
+        <p>광고주 이름을 넣고 인쇄용 리포트를 열면 PDF로 저장할 수 있습니다. 요약·일자별·캠페인 CSV는 엑셀에서 바로 열립니다.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 워크스페이스 -->
+  <section class="section workspace-section" id="workspace">
+    <div class="section-head">
+      <h2>리포트 워크스페이스</h2>
+      <p class="section-sub">아래에서 바로 시작하세요. 파일은 이 브라우저 안에서만 읽고 계산합니다.</p>
+    </div>
+
+    <div class="ws">
+      <!-- 1. 파일 -->
+      <div class="card ws-card">
+        <div class="ws-head">
+          <div>
+            <h3 class="ws-title"><span class="ws-num">1</span> 파일 올리기</h3>
+            <p class="ws-hint" id="limitNote">Free 플랜은 파일 5개까지 · Pro는 개수 제한 없음</p>
+          </div>
+          <div class="ws-head-actions">
+            <span class="pill" id="datasetCount">0개 파일</span>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnSample">샘플 불러오기</button>
+          </div>
+        </div>
+
+        <div class="drop" id="dropzone" tabindex="0" role="button" aria-describedby="dropHelp">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <p><strong>TXT·CSV·TSV 파일을 여기에 끌어다 놓으세요</strong></p>
+          <p class="drop-help" id="dropHelp">또는 <button class="linkbtn" type="button" id="btnPickFiles">파일 선택</button> · 여러 개 동시 선택 가능</p>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" multiple hidden>
+        </div>
+
+        <div class="paste-row">
+          <button class="linkbtn" type="button" id="btnPasteToggle" aria-expanded="false" aria-controls="pasteBox">엑셀에서 복사한 표를 붙여넣기</button>
+        </div>
+        <div class="paste-box" id="pasteBox" hidden>
+          <label class="sr-only" for="pasteInput">붙여넣을 표</label>
+          <textarea id="pasteInput" rows="6" placeholder="엑셀에서 셀 범위를 복사해 붙여넣으세요. 첫 줄이 열 이름이어야 합니다."></textarea>
+          <button class="btn btn-secondary btn-sm" type="button" id="btnPasteRun">이 표 읽기</button>
+        </div>
+
+        <div class="file-list" id="fileList" aria-live="polite"></div>
+      </div>
+
+      <!-- 2. 결과 -->
+      <div class="card ws-card" id="filterCard">
+        <div class="ws-head">
+          <div>
+            <h3 class="ws-title"><span class="ws-num">2</span> 기간 · 매체 선택</h3>
+            <p class="ws-hint" id="rangeLabel">파일을 올리면 기간이 자동으로 잡힙니다.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnResetFilter">전체 기간</button>
+        </div>
+        <div class="filter-row">
+          <div class="field">
+            <label for="rangeStart">시작일</label>
+            <input type="date" id="rangeStart">
+          </div>
+          <div class="field">
+            <label for="rangeEnd">종료일</label>
+            <input type="date" id="rangeEnd">
+          </div>
+          <div class="field field-grow">
+            <span class="field-label">매체</span>
+            <div class="chips" id="channelChips"></div>
+          </div>
+        </div>
+        <div class="data-note" id="dataNote" aria-live="polite"></div>
+      </div>
+
+      <div class="empty" id="emptyState">
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 120 84" width="120" height="84" fill="none">
+            <rect x="8" y="10" width="104" height="64" rx="8" fill="#f2f4f9" stroke="#dfe3ec"/>
+            <rect x="20" y="24" width="34" height="6" rx="3" fill="#c8cfdd"/>
+            <rect x="20" y="38" width="54" height="6" rx="3" fill="#dfe4ee"/>
+            <rect x="20" y="52" width="42" height="6" rx="3" fill="#dfe4ee"/>
+            <rect x="86" y="24" width="14" height="34" rx="4" fill="#dbe3ff"/>
+          </svg>
+        </div>
+        <p><strong>아직 파일이 없습니다.</strong> 위에서 파일을 올리거나 ‘샘플 불러오기’를 눌러 결과 화면을 먼저 보세요.</p>
+      </div>
+
+      <div class="results" id="resultArea" hidden>
+        <div class="kpis" id="kpiGrid"></div>
+
+        <div class="card ws-card">
+          <div class="ws-head">
+            <h3 class="ws-title">매체별 성과</h3>
+            <span class="pill" id="prevLabel"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="channelTable">
+              <thead>
+                <tr>
+                  <th class="left">매체</th><th>광고비</th><th>노출</th><th>클릭</th><th>CTR</th>
+                  <th>CPC</th><th>전환</th><th>CPA</th><th>매출</th><th>ROAS</th><th>비용 비중</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card ws-card">
+          <div class="ws-head">
+            <h3 class="ws-title">일자별 광고비 · 매출</h3>
+            <div class="legend">
+              <span><i class="sw cost"></i>광고비</span><span><i class="sw rev"></i>매출</span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartWrap"></div>
+        </div>
+
+        <div class="card ws-card">
+          <div class="ws-head">
+            <h3 class="ws-title">광고비 상위 캠페인</h3>
+            <span class="pill" id="campaignCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="campaignTable">
+              <thead>
+                <tr><th>#</th><th class="left">캠페인</th><th>광고비</th><th>클릭</th><th>전환</th><th>CPA</th><th>매출</th><th>ROAS</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card ws-card">
+          <div class="ws-head">
+            <h3 class="ws-title">이번 기간 체크포인트</h3>
+            <span class="pill">규칙 기반 · 숫자 비교만</span>
+          </div>
+          <ul class="insights" id="insightList"></ul>
+          <p class="fine">체크포인트는 입력한 숫자끼리 비교해 만든 문장입니다. 원인 분석이나 예측이 아니며, 판단은 담당자가 합니다.</p>
+        </div>
+
+        <!-- 3. 내보내기 -->
+        <div class="card ws-card" id="exportCard">
+          <div class="ws-head">
+            <div>
+              <h3 class="ws-title"><span class="ws-num">3</span> 리포트로 내보내기</h3>
+              <p class="ws-hint">광고주 이름을 넣으면 리포트 제목과 파일명에 반영됩니다.</p>
+            </div>
+            <span class="pill" id="planBadge">Free 플랜</span>
+          </div>
+          <div class="export-grid">
+            <div class="field"><label for="clientName">광고주 이름</label><input type="text" id="clientName" placeholder="예: ○○브랜드" maxlength="40"></div>
+            <div class="field"><label for="brandName">보내는 곳(대행사) 이름</label><input type="text" id="brandName" placeholder="예: △△에이전시" maxlength="40"></div>
+            <div class="field field-wide"><label for="reportNote">한 줄 메모 (선택)</label><input type="text" id="reportNote" placeholder="예: 12월 2주차 주간 리포트 / 예산 증액 반영" maxlength="120"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="btnReportWindow">인쇄용 리포트 열기</button>
+            <button class="btn btn-ghost" type="button" id="btnCsvSummary">요약 CSV</button>
+            <button class="btn btn-ghost" type="button" id="btnCsvDaily">일자별 CSV</button>
+            <button class="btn btn-ghost" type="button" id="btnCsvCampaign">캠페인 CSV</button>
+            <button class="btn btn-ghost" type="button" id="btnCopySummary">요약 복사</button>
+          </div>
+          <p class="fine" id="exportNote">Free 플랜은 리포트에 플랜 표시가 들어가고 CSV 내보내기가 잠깁니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요금 -->
+  <section class="section section-alt" id="pricing">
+    <div class="section-head">
+      <h2>요금 — 사람과 상담하지 않아도 되는 구조</h2>
+      <p class="section-sub">결제하면 라이선스 키가 자동으로 발급되고, 키를 붙여넣으면 바로 열립니다. 전화·카톡 상담 없이 끝납니다.</p>
+    </div>
+    <div class="pricing">
+      <article class="card price">
+        <h3>Free</h3>
+        <p class="price-amount">₩0</p>
+        <p class="price-desc">도구가 맞는지 먼저 확인</p>
+        <ul>
+          <li>파일 5개까지(매체 5곳)</li>
+          <li>채널 비교 · 일자별 추이</li>
+          <li>체크포인트 전체</li>
+          <li>인쇄용 리포트 (플랜 표시 포함)</li>
+          <li class="off">CSV 내보내기</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#workspace">무료로 시작</a>
+      </article>
+      <article class="card price price-featured">
+        <span class="price-tag">추천</span>
+        <h3>Pro</h3>
+        <p class="price-amount">₩12,900<span>/월</span></p>
+        <p class="price-desc">매주 리포트를 만드는 담당자</p>
+        <ul>
+          <li>파일 개수 제한 없음</li>
+          <li>요약 · 일자별 · 캠페인 CSV</li>
+          <li>리포트 플랜 표시 없음</li>
+          <li>광고주 이름·메모 저장</li>
+          <li>열 매핑 프리셋 자동 기억</li>
+        </ul>
+        <button class="btn btn-primary btn-block" type="button" id="btnBuy">Pro 시작하기</button>
+        <p class="price-fine">연 결제 ₩99,000 (2개월 무료)</p>
+      </article>
+      <article class="card price">
+        <h3>Agency</h3>
+        <p class="price-amount">₩39,000<span>/월</span></p>
+        <p class="price-desc">광고주를 여러 곳 담당</p>
+        <ul>
+          <li>Pro 전체 기능</li>
+          <li>브랜드(대행사) 이름 기본값</li>
+          <li>리포트 템플릿 메모 저장</li>
+          <li>우선 기능 요청</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" type="button" id="btnBuyAgency">Agency 시작하기</button>
+      </article>
+    </div>
+    <div class="license-row">
+      <div class="license-box">
+        <label for="licenseInput">라이선스 키</label>
+        <div class="license-input-row">
+          <input type="text" id="licenseInput" placeholder="RF-PRO-20271231-XXXX" autocomplete="off" spellcheck="false">
+          <button class="btn btn-secondary btn-sm" type="button" id="btnLicense">확인</button>
+        </div>
+        <p class="fine" id="licenseMsg" aria-live="polite">결제 후 받은 키를 붙여넣으세요. 키는 브라우저에서만 검증됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head">
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>정말 파일이 서버로 안 올라가나요?</summary>
+        <p>네. 이 페이지는 정적 파일로만 동작하고, 파일을 받는 서버가 없습니다. 올린 파일은 브라우저 메모리에서 읽고 계산한 뒤 사라지며, 저장하려면 직접 내려받아야 합니다. 페이지를 닫으면 데이터도 남지 않습니다.</p>
+      </details>
+      <details>
+        <summary>어떤 파일을 올릴 수 있나요?</summary>
+        <p>네이버 검색광고, 메타, 구글 애즈, 카카오 등에서 내려받은 CSV·TSV·TXT를 올릴 수 있습니다. 필요한 열은 날짜와 비용이고, 매체·캠페인·노출·클릭·전환·매출 열은 있으면 함께 계산합니다. 열 이름이 달라도 사전에 있는 표현이면 자동으로 찾고, 아니면 직접 지정할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>엑셀 파일(.xlsx)도 되나요?</summary>
+        <p>지금은 CSV·TSV만 지원합니다. 엑셀에서 <b>다른 이름으로 저장 → CSV UTF-8</b>로 저장하거나, 표를 복사해 ‘붙여넣기’로 넣으면 됩니다. xlsx 지원은 다음 업데이트 항목입니다.</p>
+      </details>
+      <details>
+        <summary>숫자가 매체 화면과 다르게 보이면요?</summary>
+        <p>대부분 기준일 차이입니다. 매체 화면은 결제일 기준, 리포트 파일은 집계일 기준일 수 있어 같은 기간의 합계가 어긋납니다. 리포트 하단에도 이 안내를 넣어 두었습니다. 파일 기간을 넓게 받아 기간을 맞추면 해결되는 경우가 많습니다.</p>
+      </details>
+      <details>
+        <summary>체크포인트는 AI가 쓰나요?</summary>
+        <p>아닙니다. 정해진 규칙(비용 비중·ROAS 격차·전환 0·직전 기간 대비 변화 등)으로 숫자를 비교해 문장을 만듭니다. 문장마다 근거 숫자가 붙고, 추정하거나 원인을 단정하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>결제와 환불은 어떻게 하나요?</summary>
+        <p>결제는 라이선스 키를 자동으로 보내 주는 방식입니다(결제 대행 서비스가 판매·세금·영수증을 처리). 환불은 결제 후 7일 안에 구매 내역에서 직접 요청하면 자동 처리되며, 상담이 필요하지 않습니다. 결제 연동 전인 지금은 <b>Pro 시작하기</b>를 누르면 Pro 기능이 임시로 열립니다.</p>
+      </details>
+      <details>
+        <summary>팀원과 함께 쓸 수 있나요?</summary>
+        <p>파일이 서버에 저장되지 않는 구조라 계정 공유 개념이 없습니다. 같은 라이선스 키를 팀 PC에 각각 넣어 쓰는 방식이며, 데이터는 각자 브라우저에만 남습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section cta-final">
+    <div class="card cta-card">
+      <h2>이번 주 리포트, 파일만 올리고 끝내세요</h2>
+      <p>샘플 데이터로 먼저 확인해 보세요. 계정도, 결제 정보도 필요 없습니다.</p>
+      <div class="cta-row center">
+        <button class="btn btn-primary btn-lg" type="button" id="ctaSample2">샘플로 체험</button>
+        <a class="btn btn-ghost btn-lg" href="#workspace">파일 올리기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <span class="brand-name">ReportFit</span>
+      <p>광고 성과 리포트를 브라우저에서 만드는 도구.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#how">작동 방식</a>
+      <a href="#pricing">요금</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="foot-fine">
+    <p>이 도구는 매체 리포트 파일을 합산·계산해 문서로 정리합니다. 수치의 최종 기준은 각 매체의 공식 화면이며, 회계·세무 판단을 대신하지 않습니다.</p>
+    <p>© 2026 ReportFit. 데이터는 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"정말 파일이 서버로 안 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"이 페이지는 정적 파일로만 동작하고 파일을 받는 서버가 없습니다. 올린 파일은 브라우저 메모리에서 읽고 계산한 뒤 사라집니다."}},
+ {"@type":"Question","name":"어떤 파일을 올릴 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네이버 검색광고, 메타, 구글 애즈, 카카오 등에서 내려받은 CSV·TSV·TXT를 지원합니다. 날짜와 비용 열이 필요합니다."}},
+ {"@type":"Question","name":"체크포인트는 AI가 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"정해진 규칙으로 숫자를 비교해 문장을 만듭니다. 추정하거나 원인을 단정하지 않습니다."}}
+]}
+</script>
+
+<script src="assets/core/csv.js"></script>
+<script src="assets/core/schema.js"></script>
+<script src="assets/core/normalize.js"></script>
+<script src="assets/core/aggregate.js"></script>
+<script src="assets/core/insight.js"></script>
+<script src="assets/core/report.js"></script>
+<script src="assets/core/samples.js"></script>
+<script src="assets/core/license.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
