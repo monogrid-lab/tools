@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>셀러 마진 계산기 · 손익분기 ROAS | MonoGrid Lab</title>
+<meta name="description" content="판매가·원가·채널 수수료·배송비·부가세를 넣으면 건당 순수익, 실마진율, 손익분기 ROAS와 광고비 허용 한도(CPA Max)를 바로 계산합니다. 스마트스토어·쿠팡·G마켓·11번가·자사몰 수수료 프리셋, 상품 여러 개 비교표와 CSV 내보내기까지 무료. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="마진 계산기, 손익분기 ROAS, 셀러 마진, 스마트스토어 수수료 계산기, 쿠팡 수수료 계산, 광고비 허용 한도, CPA, 부가세 포함 마진, 오픈마켓 정산 계산">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MonoGrid Lab">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://monogrid-lab.github.io/tools/margin-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoGrid Lab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://monogrid-lab.github.io/tools/margin-calc/">
+<meta property="og:title" content="셀러 마진 · 손익분기 ROAS 계산기 — 한 건에 얼마 남고, 광고비는 얼마까지">
+<meta property="og:description" content="판매가·원가·수수료·배송비·부가세를 넣으면 건당 순수익과 손익분기 ROAS, 광고비 허용 한도가 바로 나옵니다. 설치·회원가입·서버 전송 없이 브라우저에서만 계산합니다.">
+<meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="셀러 마진 · 손익분기 ROAS 계산기 — MonoGrid Lab">
+<meta name="twitter:description" content="건당 순수익·실마진율·손익분기 ROAS·광고비 한도를 한 화면에서. 상품 여러 개 비교와 CSV 내보내기까지 무료.">
+<meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "셀러 마진 · 손익분기 ROAS 계산기",
+      "url": "https://monogrid-lab.github.io/tools/margin-calc/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "웹 브라우저(Chrome, Edge, Safari)",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "판매가·원가·채널 수수료·배송비·부가세를 입력해 건당 순수익, 실마진율, 손익분기 ROAS, 광고비 허용 한도(CPA Max)를 계산하고 목표 ROAS별 월 순이익을 시뮬레이션하는 무료 웹 도구.",
+      "featureList": [
+        "오픈마켓·자사몰 채널 수수료 프리셋과 직접 입력",
+        "건당 순수익·실마진율·손익분기 ROAS·광고비 허용 한도 계산",
+        "부가세 일반과세·간이과세·면세 반영",
+        "목표 ROAS별 월 순이익 시뮬레이션 표와 차트",
+        "상품(SKU) 여러 개 비교표와 CSV 내보내기",
+        "서버 전송 없는 브라우저 로컬 처리"
+      ],
+      "publisher": { "@type": "Organization", "name": "MonoGrid Lab" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "손익분기 ROAS가 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "광고비를 써서 겨우 본전이 되는 ROAS입니다. 광고비를 제외하고 한 건에 남는 돈(공헌이익)이 광고비와 같아지는 지점이라, 순매출 ÷ 공헌이익 × 100으로 계산합니다. 이 값보다 실제 ROAS가 높아야 광고로 돈을 법니다. 예를 들어 손익분기 ROAS가 350%라면 ROAS 400%부터 흑자입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일반과세자는 판매가에 포함된 부가세를 분리해 순매출을 잡고, 원가·수수료·배송비·광고비에 붙은 매입 부가세를 공제합니다. 간이과세자는 업종 부가율로 낸 부가세(소매업 1.5%)를 비용으로 뺍니다. 면세 품목은 부가세 없이 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료율은 어떤 값을 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "정산서에서 실제로 빠져나간 수수료 비율을 넣는 것이 가장 정확합니다. 채널 프리셋은 2026년 12월에 공개된 대표 요율이며, 표기 요율이 부가세 별도인 채널(쿠팡·PG 등)은 계산기가 1.1을 곱해 실제 차감률로 환산합니다. 카테고리·판매자 등급·계약에 따라 다르니 내 요율로 고쳐 쓰세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "광고비는 어디까지 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한 건 기준 광고비 허용 한도(CPA Max)는 공헌이익과 같습니다. 이 금액을 넘기면 한 건마다 손해이고, 정확히 같으면 본전입니다. 화면의 시뮬레이션 표에서 목표 ROAS별로 남는 돈을 비교해 보세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값이 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 서버도 DB도 없이 정적 파일로만 동작하며 외부로 요청하는 코드가 없습니다. 입력값은 브라우저 메모리에서만 계산되고 페이지를 닫으면 사라집니다. 결과를 남기려면 CSV로 내려받아 보관하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "상품 여러 개를 비교할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 입력한 조건을 비교표에 추가하면 상품(SKU)별 순수익·마진율·손익분기 ROAS·월 순이익을 나란히 볼 수 있고, 표 전체를 CSV로 내려받아 엑셀에서 정리할 수 있습니다. 샘플 3종을 한 번에 추가해 비교 화면을 먼저 볼 수도 있습니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoGrid Lab", "item": "https://monogrid-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 2, "name": "셀러 마진 · 손익분기 ROAS 계산기", "item": "https://monogrid-lab.github.io/tools/margin-calc/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#calc">계산기로 건너뛰기</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://monogrid-lab.github.io/tools/" aria-label="MonoGrid Lab 도구 모음">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MonoGrid Lab</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#calc">계산기</a>
+      <a href="#sim">ROAS 시뮬레이션</a>
+      <a href="#compare">상품 비교</a>
+      <a href="#guide">계산 기준</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">무료 웹툴 · 설치·회원가입 없음</p>
+      <h1>한 건에 얼마 남고,<br><span class="hl">광고비는 얼마까지</span> 쓸 수 있을까</h1>
+      <p class="lede">판매가·원가·채널 수수료·배송비·부가세를 넣으면 건당 순수익과 실마진율, 손익분기 ROAS, 광고비 허용 한도(CPA Max)가 바로 나옵니다. 목표 ROAS별 월 순이익과 상품 여러 개 비교까지 한 화면에서.</p>
+      <ul class="facts">
+        <li>서버 전송 없음</li>
+        <li>부가세 일반·간이 반영</li>
+        <li>SKU 비교 · CSV</li>
+        <li>모바일 360px 대응</li>
+      </ul>
+      <noscript><p class="noscript-note">이 계산기는 브라우저에서 도는 자바스크립트로 동작합니다. 자바스크립트를 켜면 바로 계산됩니다.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <div class="wrap">
+
+      <div class="preset-bar">
+        <span class="preset-label">샘플로 1초 체험</span>
+        <div class="preset-buttons" role="group" aria-label="샘플 프리셋">
+          <button type="button" class="btn btn-soft" data-sample="fashion">패션 · 스마트스토어</button>
+          <button type="button" class="btn btn-soft" data-sample="food">식품 · 쿠팡</button>
+          <button type="button" class="btn btn-soft" data-sample="living">생활용품 · 자사몰</button>
+        </div>
+        <button type="button" class="btn btn-text" id="resetBtn">입력 지우기</button>
+      </div>
+
+      <div class="kpis" id="kpiBoard">
+        <div class="kpi kpi-main" data-tone="profit">
+          <p class="kpi-label">건당 순수익</p>
+          <p class="kpi-value" id="kpiProfit">0원</p>
+          <p class="kpi-hint" id="kpiProfitHint">광고비까지 뺀 한 건 이익</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">실마진율</p>
+          <p class="kpi-value" id="kpiMargin">0%</p>
+          <p class="kpi-hint">순매출 대비</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">손익분기 ROAS</p>
+          <p class="kpi-value" id="kpiBreakeven">—</p>
+          <p class="kpi-hint" id="kpiBreakevenHint">이보다 높아야 광고 흑자</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">광고비 허용 한도</p>
+          <p class="kpi-value" id="kpiCpa">0원</p>
+          <p class="kpi-hint" id="kpiCpaHint">건당 CPA Max (부가세 포함)</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">월 순이익</p>
+          <p class="kpi-value" id="kpiMonthly">0원</p>
+          <p class="kpi-hint" id="kpiMonthlyHint">현재 광고비·수량 기준</p>
+        </div>
+      </div>
+
+      <p class="status" id="statusBanner" role="status" aria-live="polite"><span id="statusText">값을 입력하면 결과가 바로 바뀝니다.</span></p>
+
+      <div class="calc-grid">
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>상품·비용 입력</h2>
+            <p>모든 금액은 <strong>부가세 포함</strong>으로, 실제로 받고 낸 금액을 넣으세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="name">상품명 <span class="opt">(선택)</span></label>
+            <input class="input" id="name" type="text" maxlength="40" placeholder="예: 패션 니트" autocomplete="off">
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>채널 수수료</legend>
+            <div class="field">
+              <label for="channel">판매 채널</label>
+              <select class="input" id="channel">
+                <option value="custom">직접 입력</option>
+                <option value="smartstore-naver">스마트스토어 · 네이버 유입</option>
+                <option value="smartstore-marketing">스마트스토어 · 마케팅 링크 유입</option>
+                <option value="coupang">쿠팡 마켓플레이스</option>
+                <option value="gmarket">G마켓 · 옥션</option>
+                <option value="11st">11번가</option>
+                <option value="own-pg">자사몰 · 카드결제(PG)</option>
+                <option value="own-bank">자사몰 · 무통장·계좌이체</option>
+              </select>
+              <p class="hint" id="channelNote">정산서나 계약서에 적힌 실제 차감 요율을 넣으세요.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="feeRate">수수료율</label>
+                <div class="input-wrap">
+                  <input class="input" id="feeRate" type="number" min="0" max="99" step="0.01" inputmode="decimal" value="0">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <label class="check" for="feeVatSeparate">
+                <input type="checkbox" id="feeVatSeparate">
+                <span>표기 요율이 부가세 별도 (×1.1)</span>
+              </label>
+            </div>
+            <p class="hint strong" id="feeEffectiveLine">실제 차감 요율 0%</p>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>가격과 할인</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="price">판매가</label>
+                <div class="input-wrap">
+                  <input class="input" id="price" type="number" min="0" step="100" inputmode="numeric" value="29000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="discount">할인·쿠폰</label>
+                <div class="input-wrap">
+                  <input class="input" id="discount" type="number" min="0" step="100" inputmode="numeric" value="2000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="buyerShipping">구매자가 낸 배송비</label>
+              <div class="input-wrap">
+                <input class="input" id="buyerShipping" type="number" min="0" step="100" inputmode="numeric" value="2500">
+                <span class="unit">원</span>
+              </div>
+              <p class="hint">무료배송이면 0원. 수수료는 이 금액에도 붙습니다.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>내가 쓰는 돈</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="cost">상품 원가</label>
+                <div class="input-wrap">
+                  <input class="input" id="cost" type="number" min="0" step="100" inputmode="numeric" value="9600">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="shipCost">판매자 배송비</label>
+                <div class="input-wrap">
+                  <input class="input" id="shipCost" type="number" min="0" step="100" inputmode="numeric" value="2800">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">내가 내는 택배비</p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="packCost">포장비</label>
+                <div class="input-wrap">
+                  <input class="input" id="packCost" type="number" min="0" step="10" inputmode="numeric" value="600">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="etcCost">기타 비용</label>
+                <div class="input-wrap">
+                  <input class="input" id="etcCost" type="number" min="0" step="100" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">반품 충당·소모품 등</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>부가세</legend>
+            <div class="field">
+              <label for="vatMode">사업자 유형</label>
+              <select class="input" id="vatMode">
+                <option value="general">일반과세 (매입세액 공제)</option>
+                <option value="simplified">간이과세 (업종 부가율)</option>
+                <option value="exempt">면세 (부가세 없음)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field" id="simplifiedWrap" hidden>
+                <label for="simplifiedRate">부가세율</label>
+                <div class="input-wrap">
+                  <input class="input" id="simplifiedRate" type="number" min="0" max="10" step="0.1" inputmode="decimal" value="1.5">
+                  <span class="unit">%</span>
+                </div>
+                <p class="hint">소매업 1.5% · 음식점 1.0% · 제조업 2.0%</p>
+              </div>
+              <label class="check" id="vatCreditWrap" for="vatCredit">
+                <input type="checkbox" id="vatCredit" checked>
+                <span>원가·비용의 부가세를 공제받음</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>광고와 월 기준</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="adSpend">건당 광고비</label>
+                <div class="input-wrap">
+                  <input class="input" id="adSpend" type="number" min="0" step="100" inputmode="numeric" value="3500">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">한 건을 팔 때 쓰는 광고비</p>
+              </div>
+              <div class="field">
+                <label for="monthlyQty">월 판매 수량</label>
+                <div class="input-wrap">
+                  <input class="input" id="monthlyQty" type="number" min="0" step="1" inputmode="numeric" value="200">
+                  <span class="unit">건</span>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fixedCost">월 고정비</label>
+              <div class="input-wrap">
+                <input class="input" id="fixedCost" type="number" min="0" step="10000" inputmode="numeric" value="150000">
+                <span class="unit">원</span>
+              </div>
+              <p class="hint">툴·임대·인건비처럼 판매량과 상관없이 나가는 돈 (월 순이익에서 뺍니다)</p>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="panel detail-panel">
+          <div class="panel-head">
+            <h2>건당 손익 상세</h2>
+            <p>결제금액에서 시작해 한 건에 남는 돈까지.</p>
+          </div>
+
+          <dl class="mini-stats">
+            <div class="mini">
+              <dt>고객 결제금액</dt>
+              <dd id="statPayment">0원</dd>
+            </div>
+            <div class="mini">
+              <dt>채널 정산 예정액</dt>
+              <dd id="statSettlement">0원</dd>
+            </div>
+            <div class="mini">
+              <dt id="statVatLabel">부가세(매출분)</dt>
+              <dd id="statVat">0원</dd>
+            </div>
+          </dl>
+
+          <table class="table breakdown">
+            <caption class="sr-only">건당 손익 항목별 금액</caption>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+
+          <div class="compare-cta">
+            <button type="button" class="btn btn-primary" id="addCompare">이 상품을 비교표에 추가</button>
+            <p class="hint">지금 입력한 조건을 그대로 담습니다. 여러 상품을 나란히 볼 수 있어요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sim">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>목표 ROAS별 월 순이익 시뮬레이션</h2>
+        <p>같은 조건에서 광고 ROAS를 바꿔 보면 남는 돈이 어떻게 달라지는지 보입니다. 빨간 막대는 손해 구간입니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="chart-wrap">
+          <div class="chart" id="simChart" role="img" aria-label="목표 ROAS별 건당 순수익 막대 차트"></div>
+          <div class="chart-x" id="simXAxis" aria-hidden="true"></div>
+          <p class="chart-legend"><span class="dot dot-ok"></span> 흑자 <span class="dot dot-bad"></span> 적자 <span class="chart-note">막대 높이 = 건당 순수익</span></p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="table sim-table">
+            <caption class="sr-only">목표 ROAS별 광고비와 건당·월 순이익</caption>
+            <thead>
+              <tr>
+                <th scope="col">목표 ROAS</th>
+                <th scope="col">건당 광고비</th>
+                <th scope="col">건당 순수익</th>
+                <th scope="col">실마진율</th>
+                <th scope="col">월 순이익</th>
+                <th scope="col">판정</th>
+              </tr>
+            </thead>
+            <tbody id="simBody"></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">표는 옆으로 밀면 나머지 열(실마진율·월 순이익·판정)이 보입니다.</p>
+        <p class="hint">ROAS = 순매출 ÷ 광고비 × 100. 광고 관리 화면의 ROAS와 기준(부가세 포함 여부)이 다를 수 있으니 같은 기준으로 비교하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>상품(SKU) 비교표</h2>
+        <p>조건이 다른 상품을 담아 두고 한눈에 비교합니다. 표는 엑셀에서 바로 열리는 CSV로 내려받을 수 있습니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="compare-tools">
+          <button type="button" class="btn btn-ghost" id="addSamples">샘플 3종 한 번에 추가</button>
+          <button type="button" class="btn btn-ghost" id="csvBtn">CSV 내려받기</button>
+          <button type="button" class="btn btn-text" id="clearCompare">표 비우기</button>
+          <span class="compare-count" id="compareCount">0개</span>
+        </div>
+
+        <div class="table-scroll" id="compareTableWrap" hidden>
+          <table class="table compare-table">
+            <caption class="sr-only">상품별 마진 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">채널</th>
+                <th scope="col">판매가</th>
+                <th scope="col">건당 순수익</th>
+                <th scope="col">실마진율</th>
+                <th scope="col">손익분기 ROAS</th>
+                <th scope="col">광고 한도</th>
+                <th scope="col">월 순이익</th>
+                <th scope="col" class="del-col">삭제</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint" id="compareScrollHint" hidden>표는 옆으로 밀면 나머지 열이 보입니다.</p>
+        <p class="empty" id="compareEmpty">아직 담은 상품이 없습니다. 위 계산기에서 <strong>이 상품을 비교표에 추가</strong>를 누르거나, 샘플 3종을 한 번에 추가해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>3단계 사용법</h2>
+        <p>준비물은 정산서 한 장, 아니면 기억나는 숫자 몇 개입니다.</p>
+      </div>
+      <ol class="steps">
+        <li><b>채널 고르기</b> — 판매 채널을 고르면 대표 수수료율이 채워집니다. 정산서에 찍힌 실제 요율이 다르면 그 숫자로 고치세요. 부가세 별도로 표기된 요율은 체크박스로 환산합니다.</li>
+        <li><b>숫자 넣기</b> — 판매가·할인·원가·택배비·포장비와 건당 광고비를 넣습니다. 사업자 유형(일반·간이·면세)을 고르면 부가세까지 반영해 건당 순이익이 바로 바뀝니다.</li>
+        <li><b>광고 한도 확인</b> — 손익분기 ROAS와 CPA Max를 보고 광고를 켤지 정합니다. 상품이 여러 개면 비교표에 담아 CSV로 내려받아 엑셀에서 정리하세요.</li>
+      </ol>
+
+      <div class="panel formula-panel">
+        <h3>계산 기준 (그대로 검산할 수 있게)</h3>
+        <ul class="formula-list">
+          <li><span>결제금액</span><code>(판매가 − 할인) + 구매자가 낸 배송비</code></li>
+          <li><span>채널 수수료</span><code>결제금액 × 실효 수수료율 (부가세 별도 요율은 ×1.1)</code></li>
+          <li><span>순매출</span><code>일반과세: 결제금액 ÷ 1.1 · 간이과세: 결제금액 − (결제금액 × 부가율×10%) · 면세: 결제금액</code></li>
+          <li><span>공헌이익</span><code>순매출 − 수수료 − 원가 − 판매자 배송비 − 포장비 − 기타비용</code></li>
+          <li><span>건당 순수익</span><code>공헌이익 − 광고비</code></li>
+          <li><span>실마진율</span><code>건당 순수익 ÷ 순매출 × 100</code></li>
+          <li><span>손익분기 ROAS</span><code>순매출 ÷ 공헌이익 × 100</code></li>
+          <li><span>광고비 허용 한도</span><code>공헌이익 (부가세 포함 기준으로 환산해 표시)</code></li>
+          <li><span>월 순이익</span><code>건당 순수익 × 월 판매 수량 − 월 고정비</code></li>
+        </ul>
+        <p class="hint">금액은 1원 단위, 비율은 소수 첫째 자리에서 반올림해 표시합니다. 반품·교환 비용, 로켓그로스 입출고비, 무료반품, 쿠폰 분담, 채널별 정산 주기와 이용료는 반영하지 않습니다. 실제 정산액은 각 채널의 정산서가 기준입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+        <p>계산기가 무엇을 반영하고 무엇을 반영하지 않는지 먼저 확인하세요.</p>
+      </div>
+
+      <details>
+        <summary>손익분기 ROAS가 무엇인가요?</summary>
+        <p>광고비를 써서 겨우 본전이 되는 ROAS입니다. 광고비를 제외하고 한 건에 남는 돈(공헌이익)이 광고비와 같아지는 지점이라, <strong>순매출 ÷ 공헌이익 × 100</strong>으로 계산합니다. 이 값보다 실제 ROAS가 높아야 광고로 돈을 법니다. 예를 들어 손익분기 ROAS가 350%라면 ROAS 400%부터 흑자입니다.</p>
+      </details>
+
+      <details>
+        <summary>부가세는 어떻게 계산하나요?</summary>
+        <p>일반과세자는 판매가에 포함된 부가세를 분리해 순매출을 잡고, 원가·수수료·배송비·광고비에 붙은 매입 부가세를 공제합니다. 간이과세자는 업종 부가율로 낸 부가세(소매업 1.5%)를 비용으로 뺍니다. 면세 품목은 부가세 없이 계산합니다. 매입 부가세를 못 받는 원가(면세 매입 등)는 공제 체크를 끄면 입력값 그대로 반영됩니다.</p>
+      </details>
+
+      <details>
+        <summary>수수료율은 어떤 값을 넣어야 하나요?</summary>
+        <p>정산서에서 실제로 빠져나간 수수료 비율을 넣는 것이 가장 정확합니다. 채널 프리셋은 2026년 12월에 공개된 대표 요율이며, 표기 요율이 부가세 별도인 채널(쿠팡·PG 등)은 계산기가 1.1을 곱해 실제 차감률로 환산합니다. 카테고리·판매자 등급·계약에 따라 다르니 내 요율로 고쳐 쓰세요.</p>
+      </details>
+
+      <details>
+        <summary>광고비는 어디까지 쓸 수 있나요?</summary>
+        <p>한 건 기준 광고비 허용 한도(CPA Max)는 공헌이익과 같습니다. 이 금액을 넘기면 한 건마다 손해이고, 정확히 같으면 본전입니다. 화면의 시뮬레이션 표에서 목표 ROAS별로 남는 돈을 비교해 보세요.</p>
+      </details>
+
+      <details>
+        <summary>입력한 값이 저장되거나 전송되나요?</summary>
+        <p>아니요. 이 계산기는 서버도 DB도 없이 정적 파일로만 동작하며 외부로 요청하는 코드가 없습니다. 입력값은 브라우저 메모리에서만 계산되고 페이지를 닫으면 사라집니다. 결과를 남기려면 CSV로 내려받아 보관하세요.</p>
+      </details>
+
+      <details>
+        <summary>상품 여러 개를 비교할 수 있나요?</summary>
+        <p>네. 입력한 조건을 비교표에 추가하면 상품(SKU)별 순수익·마진율·손익분기 ROAS·월 순이익을 나란히 볼 수 있고, 표 전체를 CSV로 내려받아 엑셀에서 정리할 수 있습니다. 샘플 3종을 한 번에 추가해 비교 화면을 먼저 볼 수도 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="wrap">
+      <div class="panel cta-panel">
+        <h2>광고를 켜기 전에, 숫자부터</h2>
+        <p>같은 판매가라도 채널과 부가세 유형에 따라 남는 돈이 달라집니다. 30초만 넣어 보고 광고 한도를 정하세요.</p>
+        <a class="btn btn-primary" href="#calc">계산기로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://monogrid-lab.github.io/tools/">MonoGrid Lab 도구 모음</a>
+      <a href="#calc">계산기</a>
+      <a href="#guide">계산 기준</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <p>MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. 이 계산기는 정적 파일로만 동작하고 입력값을 서버로 보내지 않습니다.</p>
+    <p class="fine">수수료 프리셋은 각 채널이 공개한 대표 요율(2026-12 확인)이며 카테고리·등급·계약에 따라 다릅니다. 계산 결과는 참고용이고 실제 정산액은 채널 정산서가 기준입니다. 샘플은 모두 가상의 숫자입니다.</p>
+  </div>
+</footer>
+
+<script src="assets/core/channels.js"></script>
+<script src="assets/core/calc.js"></script>
+<script src="assets/core/csv.js"></script>
+<script src="assets/core/samples.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
