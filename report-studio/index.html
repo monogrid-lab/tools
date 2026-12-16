@@ -7,19 +7,25 @@
 <meta name="description" content="스마트스토어·쿠팡·자사몰 주문·리뷰·가격 CSV를 올리면 리뷰 보이스, 채널 정산 마진, 경쟁 가격 리포트를 만들어 줍니다. 설치·회원가입 없이 파일은 브라우저 안에서만 처리합니다.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2557d6">
-<link rel="canonical" href="./">
+<link rel="canonical" href="https://monogrid-lab.github.io/tools/report-studio/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="리포트 스튜디오">
+<meta property="og:site_name" content="MonoGrid Lab">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://monogrid-lab.github.io/tools/report-studio/">
 <meta property="og:title" content="리포트 스튜디오 — 쇼핑몰 리뷰·정산·가격 CSV를 리포트로">
 <meta property="og:description" content="리뷰 별점·내용을 8개 주제로 분류하고, 채널별 마진율·손실 주문·수수료 과다 의심, 최저가 대비 가격 포지션까지 한 화면에 정리합니다. 샘플로 바로 체험.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴 3종">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="리포트 스튜디오 — 쇼핑몰 리뷰·정산·가격 CSV를 리포트로">
 <meta name="twitter:description" content="리뷰 보이스·채널 정산·경쟁 가격 리포트를 브라우저에서만. 설치·회원가입·서버 전송 없음.">
+<meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232557d6'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"SoftwareApplication","name":"리포트 스튜디오","applicationCategory":"BusinessApplication","operatingSystem":"웹 브라우저(Chrome, Edge, Safari)","description":"쇼핑몰 주문·리뷰·가격 CSV를 브라우저에서만 분석해 리뷰 보이스, 채널 정산 마진, 경쟁 가격 리포트를 만드는 무료 웹 도구.","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["리뷰 보이스 리포트(8개 주제 분류)","채널 정산 리포트(마진율·수수료·손실 주문)","경쟁 가격 리포트(최저가 대비 포지션·품절 감지)","PDF 인쇄 저장·요약 CSV 내보내기","서버 전송 없는 브라우저 로컬 처리"]},
+ {"@type":"SoftwareApplication","name":"리포트 스튜디오","applicationCategory":"BusinessApplication","operatingSystem":"웹 브라우저(Chrome, Edge, Safari)","description":"쇼핑몰 주문·리뷰·가격 CSV를 브라우저에서만 분석해 리뷰 보이스, 채널 정산 마진, 경쟁 가격 리포트를 만드는 무료 웹 도구.","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["리뷰 보이스 리포트(8개 주제 분류)","채널 정산 리포트(마진율·수수료·손실 주문)","경쟁 가격 리포트(최저가 대비 포지션·품절 감지)","PDF 인쇄 저장·요약 CSV 내보내기","서버 전송 없는 브라우저 로컬 처리"],"publisher":{"@type":"Organization","name":"MonoGrid Lab"}},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"리포트 스튜디오는 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"지금은 결제 기능 없이 데모로 열려 있어, 샘플 데이터 3종과 내 파일 1,000행까지 무료로 분석할 수 있습니다. 1,000행을 넘는 부분은 잘라서 미리보기로 보여 줍니다."}},
   {"@type":"Question","name":"올린 CSV가 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 파일을 받는 서버와 DB가 없고 외부로 요청하는 코드도 없습니다. 파일은 브라우저 메모리에서만 읽고 계산하며 페이지를 닫으면 남지 않습니다."}},
@@ -218,6 +224,7 @@
     <div class="brandrow">
       <h1 class="brand">리포트 <em>스튜디오</em></h1>
       <span class="tag">리뷰 · 정산 · 가격 자동 분석</span>
+      <p style="font-size:12px;color:#7b8291;margin:0">MonoGrid Lab</p>
     </div>
     <p class="lede">쇼핑몰에서 내려받은 CSV 한 장을 올리면, 별점과 리뷰·주문·정산·경쟁 가격 데이터를 읽어
       <b>고객이 무엇을 불편해 하는지, 돈이 어디로 새는지, 가격을 올릴지 내릴지</b>를 실행 제안까지 붙여 정리해 드립니다.</p>
@@ -417,9 +424,9 @@
 
 <footer class="foot">
   <div class="wrap">
-    <a href="../">전체 도구 보기</a><a href="../reportfit/">ReportFit — 광고 CSV 리포트</a><a href="#faq">자주 묻는 질문</a>
+    <a href="../">전체 도구 보기</a><a href="../reportfit/">ReportFit — 광고 CSV 리포트</a><a href="../agent-receipts/">Agent Receipts</a><a href="#faq">자주 묻는 질문</a>
     <p>리포트 스튜디오는 쇼핑몰 주문·리뷰·가격 CSV를 브라우저에서만 분석해 리포트로 만드는 도구입니다. 결과는 참고용 계산이며 매출·수익을 보장하지 않습니다.</p>
-    <p>샘플 데이터는 가상으로 만든 것이고, 올린 파일은 서버로 전송되지 않습니다. © 2026 리포트 스튜디오</p>
+    <p>샘플 데이터는 가상으로 만든 것이고, 올린 파일은 서버로 전송되지 않습니다. © 2026 MonoGrid Lab · 리포트 스튜디오</p>
   </div>
 </footer>
 
