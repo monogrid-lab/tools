@@ -3,12 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReportFit — 매체별 CSV를 넣으면 광고주 리포트가 나옵니다</title>
-<meta name="description" content="네이버·메타·구글·카카오 광고 CSV를 올리면 채널 비교, 일자별 추이, 캠페인 성과, 체크포인트까지 담은 광고주 리포트를 만듭니다. 설치·회원가입·서버 전송 없이 브라우저에서만 처리합니다.">
-<meta property="og:title" content="ReportFit — 광고 성과 리포트, 파일만 올리면 끝">
-<meta property="og:description" content="매체별 CSV를 브라우저에서만 처리해 광고주 리포트와 엑셀 요약으로 바꿉니다. 광고주 데이터가 외부로 나가지 않습니다.">
+<title>ReportFit — 네이버·메타·구글 광고 CSV를 광고주 리포트로 (무료)</title>
+<meta name="description" content="네이버 검색광고·메타·구글·카카오 광고 리포트 CSV를 올리면 채널 비교, 일자별 추이, 캠페인 성과, 체크포인트를 담은 광고주 리포트와 요약 CSV를 만들어 줍니다. 설치·회원가입·서버 전송 없이 브라우저에서만 처리합니다.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReportFit">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="ReportFit — 매체별 광고 CSV를 광고주 리포트로">
+<meta property="og:description" content="네이버·메타·구글·카카오 CSV를 한 번에 올려 채널 비교·일자별 추이·캠페인 성과·체크포인트를 한 장으로. 광고주 데이터가 외부로 나가지 않습니다.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ReportFit — 매체별 광고 CSV를 광고주 리포트로">
+<meta name="twitter:description" content="광고 CSV를 브라우저에서만 처리해 광고주 리포트와 요약 CSV로. 설치·회원가입·서버 전송 없음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReportFit","applicationCategory":"BusinessApplication","operatingSystem":"웹 브라우저(Chrome, Edge, Safari)","description":"매체별 광고 리포트 CSV를 브라우저에서만 처리해 채널 비교·일자별 추이·캠페인 성과·체크포인트를 담은 광고주 리포트와 요약 CSV로 만드는 무료 웹 도구.","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["네이버·메타·구글·카카오 CSV 열 이름 자동 매핑","채널 비교·일자별 추이·캠페인 상위","규칙 기반 체크포인트와 직전 동기간 대비","인쇄용 리포트 PDF 저장·요약/일자별/캠페인 CSV 내보내기","서버 전송 없는 브라우저 로컬 처리"]}
+</script>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -28,6 +39,7 @@
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#problem">왜 필요한가</a>
       <a href="#how">작동 방식</a>
+      <a href="#guide">샘플·가이드</a>
       <a href="#pricing">요금</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -305,6 +317,39 @@
     </div>
   </section>
 
+  <!-- 샘플·가이드 -->
+  <section class="section section-alt" id="guide">
+    <div class="section-head">
+      <h2>샘플 CSV로 먼저 해보고, 매체별 준비 요령 확인하기</h2>
+      <p class="section-sub">아래 샘플 3개는 실제 매체 리포트와 같은 형식으로 만든 가상 데이터입니다. 내려받아 그대로 올리면 결과가 어떻게 나오는지 3분 안에 볼 수 있습니다.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-icon">1</div>
+        <h3>샘플 CSV 내려받기</h3>
+        <p>네이버 검색광고·메타·구글 애즈 형식의 16일치 일별 데이터입니다. 세 파일을 한꺼번에 올려 비교해 보세요.</p>
+        <div class="btn-row">
+          <a class="btn btn-secondary btn-sm" href="samples/sample-naver-searchad.csv" download>네이버 샘플</a>
+          <a class="btn btn-secondary btn-sm" href="samples/sample-meta-ads.csv" download>메타 샘플</a>
+          <a class="btn btn-ghost btn-sm" href="samples/sample-google-ads.csv" download>구글 샘플</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-icon">2</div>
+        <h3>매체별 파일 받는 곳</h3>
+        <p>각 매체 관리자 화면에서 일별 성과를 <b>보고서 → 내려받기(CSV)</b>로 저장하면 됩니다. 네이버는 맞춤 보고서, 메타는 광고 관리자 보고서 내보내기, 구글은 애즈 보고서, 카카오는 모먼트 보고서에서 받습니다.</p>
+        <p>기간을 넓게 받을수록 직전 동기간 대비 증감까지 함께 나옵니다.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">3</div>
+        <h3>열 이름이 달라도 괜้อ니다</h3>
+        <p>‘비용’과 ‘지출’, ‘전환’과 ‘구매’, ‘전환매출’과 ‘매출’ 같은 차이를 사전으로 자동 매칭합니다. 사전에 없는 이름이면 <b>열 직접 지정</b>에서 골라 주세요. 같은 헤더 조합은 프리셋으로 기억합니다.</p>
+        <p>엑셀은 <b>다른 이름으로 저장 → CSV UTF-8</b>로 저장하거나 표를 복사해 붙여넣으면 됩니다(xlsx 직접 읽기는 미지원).</p>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:20px">사용 팁 — ① 월 단위로 파일을 나누어 올리면 추이·증감이 선명해집니다. ② 기간이 다른 매체 파일을 섮으면 합계가 어긞나므로 가능한 같은 기간으로 맞춰 주세요. ③ 리포트 하단에 집계 기준·매체별 주의사항이 함께 출력됩니다. ④ 광고주 이름을 미리 넣으면 인쇄용 리포트에 그대로 들어갑니다.</p>
+  </section>
+
   <!-- 요금 -->
   <section class="section section-alt" id="pricing">
     <div class="section-head">
@@ -422,8 +467,11 @@
     </div>
     <div class="foot-links">
       <a href="#how">작동 방식</a>
+      <a href="#guide">샘플·가이드</a>
       <a href="#pricing">요금</a>
       <a href="#faq">FAQ</a>
+      <a href="../">전체 도구</a>
+      <a href="../report-studio/">리포트 스튜디오</a>
     </div>
   </div>
   <div class="foot-fine">

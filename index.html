@@ -3,42 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사이드 허슬 데모 — ReportFit · 리포트 스튜디오</title>
-<meta name="description" content="매체별 광고 CSV 리포트(ReportFit)와 쇼핑몰 데이터 리포트(리포트 스튜디오) 정적 데모. 모든 계산은 브라우저 안에서만 이루어집니다.">
-<meta name="robots" content="noindex,nofollow">
+<title>무료 CSV 리포트 웹툴 — ReportFit · 리포트 스튜디오</title>
+<meta name="description" content="광고 CSV를 광고주 리포트로 바꾸는 ReportFit과 쇼핑몰 리뷰·정산·가격을 분석하는 리포트 스튜디오. 설치·회원가입·서버 전송 없이 브라우저에서만 동작하는 무료 웹툴 2종입니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CSV 리포트 웹툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 CSV 리포트 웹툴 — 광고 성과·쇼핑몰 분석">
+<meta property="og:description" content="광고 CSV는 광고주 리포트로, 쇼핑몰 CSV는 리뷰·정산·가격 리포트로. 파일은 브라우저 안에서만 처리하고 서버로 보내지 않습니다.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="무료 CSV 리포트 웹툴 — 광고 성과·쇼핑몰 분석">
+<meta name="twitter:description" content="설치·회원가입 없이 CSV만 올리면 리포트가 나오는 웹툴 2종. 데이터는 브라우저 밖으로 나가지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"CSV 리포트 웹툴","inLanguage":"ko","description":"광고 CSV 리포트 도구 ReportFit과 쇼핑몰 리뷰·정산·가격 분석 도구 리포트 스튜디오를 모아 둔 무료 웹툴 페이지."},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"두 도구 모두 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석합니다."}},
+  {"@type":"Question","name":"올린 파일이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 두 도구 모두 정적 파일로만 동작하고 파일을 받는 서버와 DB가 없습니다. 외부로 요청하는 코드도 없어서 파일은 브라우저 메모리에서만 처리됩니다."}},
+  {"@type":"Question","name":"엑셀 파일(.xlsx)도 되나요?","acceptedAnswer":{"@type":"Answer","text":"CSV·TSV·텍스트만 지원합니다. 엑셀에서 CSV UTF-8로 저장하거나 표를 복사해 붙여넣으면 됩니다."}},
+  {"@type":"Question","name":"회원가입이나 설치가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"필요 없습니다. 링크를 열면 바로 쓰는 웹 페이지이고, 계정·설치·결제 정보를 받지 않습니다."}},
+  {"@type":"Question","name":"어떤 CSV를 준비해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"ReportFit은 날짜와 비용(광고비) 열이 있으면 되고, 리포트 스튜디오는 상품명·별점·리뷰내용 또는 주문·정산·가격 열이 있으면 됩니다. 샘플 CSV를 내려받아 형식을 확인할 수 있습니다."}}
+ ]}
+]}
+</script>
 <style>
-  :root { --ink:#12141a; --sub:#5b6270; --line:#e6e8ee; --brand:#3b5bdb; }
+  :root { --ink:#12141a; --sub:#5b6270; --line:#e6e8ee; --brand:#3b5bdb; --teal:#0e7c6b; --bg:#f7f8fb; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif; color:var(--ink); background:#f7f8fb; }
-  .wrap { max-width:760px; margin:0 auto; padding:56px 20px 80px; }
-  h1 { font-size:26px; letter-spacing:-0.02em; margin:0 0 8px; }
-  p.lede { color:var(--sub); margin:0 0 32px; line-height:1.6; }
-  a.card { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:14px; transition:border-color .15s, box-shadow .15s; }
-  a.card:hover { border-color:var(--brand); box-shadow:0 6px 20px rgba(59,91,219,.10); }
-  .card h2 { font-size:17px; margin:0 0 6px; }
-  .card p { margin:0; color:var(--sub); font-size:14px; line-height:1.55; }
-  .tag { display:inline-block; font-size:12px; color:var(--brand); font-weight:600; margin-bottom:8px; }
-  footer { margin-top:36px; font-size:13px; color:var(--sub); line-height:1.6; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--brand); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:22px; padding-bottom:22px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-0.01em; }
+  .brand-mark { width:26px; height:26px; border-radius:8px; background:var(--brand); display:inline-block; position:relative; }
+  .brand-mark::after { content:""; position:absolute; inset:7px 7px 7px 7px; border-left:3px solid #fff; border-bottom:3px solid #fff; }
+  nav.top-links { display:flex; gap:16px; font-size:14px; }
+  nav.top-links a { color:var(--sub); text-decoration:none; }
+  nav.top-links a:hover { color:var(--brand); }
+
+  .hero { padding:34px 0 8px; }
+  .hero h1 { font-size:32px; line-height:1.32; letter-spacing:-0.02em; margin:0 0 14px; }
+  .hero h1 .hl { color:var(--brand); }
+  .hero p.lede { color:var(--sub); font-size:16px; margin:0 0 22px; max-width:640px; }
+  .facts { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 26px; }
+  .facts li { font-size:13px; color:var(--brand); background:#eef2ff; border-radius:99px; padding:6px 12px; }
+  .cta-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { display:inline-block; text-decoration:none; border-radius:11px; padding:11px 18px; font-size:14px; font-weight:600; border:1px solid transparent; }
+  .btn-primary { background:var(--brand); color:#fff; }
+  .btn-primary:hover { filter:brightness(1.06); }
+  .btn-ghost { background:#fff; color:var(--ink); border-color:var(--line); }
+  .btn-ghost:hover { border-color:var(--brand); color:var(--brand); }
+
+  section { padding:40px 0 8px; }
+  h2 { font-size:21px; letter-spacing:-0.01em; margin:0 0 8px; }
+  .sub { color:var(--sub); font-size:14px; margin:0 0 20px; }
+
+  .cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .card h3 { font-size:17px; margin:0 0 4px; }
+  .card .tagline { font-size:13px; color:var(--brand); font-weight:600; margin:0 0 10px; }
+  .card .tagline.teal { color:var(--teal); }
+  .card p { margin:0 0 12px; font-size:14px; color:var(--sub); }
+  .card ul { margin:0 0 16px; padding-left:18px; font-size:13.5px; color:#3d4a58; }
+  .card ul li { margin-bottom:5px; }
+  .card .card-actions { display:flex; gap:8px; flex-wrap:wrap; }
+
+  .dl { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 0; }
+  .dl a { font-size:13px; text-decoration:none; color:var(--brand); background:#fff; border:1px solid #cdd8ea; border-radius:99px; padding:7px 13px; }
+  .dl a:hover { border-color:var(--brand); background:#f5f8ff; }
+
+  .steps { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .steps li { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 16px 54px; position:relative; font-size:14px; color:#3d4a58; }
+  .steps li::before { counter-increment:s; content:counter(s); position:absolute; left:16px; top:15px; width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .steps b { color:var(--ink); }
+
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 16px; margin-bottom:9px; }
+  summary { cursor:pointer; font-weight:600; font-size:14.5px; }
+  details p { margin:9px 0 0; font-size:13.5px; color:#3d4a58; }
+
+  .cta-final { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; margin:40px 0 8px; }
+  .cta-final h2 { margin-bottom:6px; }
+  .cta-final p { color:var(--sub); font-size:14px; margin:0 0 16px; }
+
+  footer { margin-top:44px; border-top:1px solid var(--line); padding:24px 0 48px; font-size:13px; color:var(--sub); }
+  footer .foot-links { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:12px; }
+  footer .foot-links a { color:var(--brand); text-decoration:none; }
+  footer p { margin:0 0 6px; }
+  .fine { font-size:12.5px; color:#7b8291; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>사이드 허슬 데모</h1>
-  <p class="lede">두 제품 모두 정적 파일만으로 동작합니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
 
-  <a class="card" href="reportfit/">
-    <span class="tag">TRACK 2</span>
-    <h2>ReportFit — 매체별 CSV → 광고주 리포트</h2>
-    <p>네이버·메타·구글 광고 CSV를 올리면 채널 비교, 일자별 추이, 캠페인 성과, 체크포인트까지 한 장으로 정리합니다.</p>
-  </a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="CSV 리포트 웹툴 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>CSV 리포트 웹툴</span>
+    </a>
+    <nav class="top-links" aria-label="주요 메뉴">
+      <a href="#tools">도구 2종</a>
+      <a href="#samples">샘플 CSV</a>
+      <a href="#guide">사용법</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
 
-  <a class="card" href="report-studio/">
-    <span class="tag">TRACK 3</span>
-    <h2>리포트 스튜디오 — 쇼핑몰 데이터 → 셀프서브 리포트</h2>
-    <p>주문·가격·리뷰 CSV로 매출 추이, 상품 기여도, 리뷰 감성을 분석해 리포트로 만들어 줍니다.</p>
-  </a>
+<main class="wrap">
 
-  <footer>정적 데모입니다. 결제·회원가입 기능은 포함되어 있지 않습니다.</footer>
-</div>
+  <div class="hero">
+    <h1>매체 CSV는 <span class="hl">광고주 리포트</span>로,<br>쇼핑몰 CSV는 <span class="hl">리뷰·정산·가격 리포트</span>로</h1>
+    <p class="lede">엑셀로 취합하던 반복 작업을 브라우저에서 끝내는 무료 웹툴 두 개입니다. 파일을 올리는 순간 계산이 끝나고, 올린 파일은 이 컴퓨터를 떠나지 않습니다.</p>
+    <ul class="facts">
+      <li>설치·회원가입 없음</li>
+      <li>서버 전송 없음</li>
+      <li>샘플로 3분 체험</li>
+      <li>PDF·CSV로 저장</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="reportfit/">광고 CSV 리포트 만들기</a>
+      <a class="btn btn-ghost" href="report-studio/">쇼핑몰 데이터 분석하기</a>
+    </div>
+  </div>
+
+  <section id="tools">
+    <h2>도구 2종</h2>
+    <p class="sub">둘 다 같은 원칙으로 만들었습니다 — 서버 없음, 계정 없음, 파일은 브라우저 안에서만.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>ReportFit</h3>
+        <p class="tagline">네이버·메타·구글·카카오 CSV → 광고주 리포트</p>
+        <p>매체마다 다른 열 이름(비용/지출, 전환/구매)을 자동으로 맞추고, 채널 비교와 일자별 추이, 캠페인 상위, 규칙 기반 체크포인트를 한 장으로 정리합니다.</p>
+        <ul>
+          <li>채널별 광고비·노출·클릭·CTR·CPC·전환·CPA·ROAS</li>
+          <li>일자별 추이, 광고비 상위 캠페인, 직전 동기간 대비 증감</li>
+          <li>광고주 이름을 넣고 인쇄용 리포트를 PDF로 저장</li>
+          <li>요약·일자별·캠페인 CSV 내려받기</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="reportfit/">바로 열기</a>
+          <a class="btn btn-ghost" href="reportfit/#guide">샘플·가이드</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>리포트 스튜디오</h3>
+        <p class="tagline teal">쇼핑몰 주문·리뷰·가격 CSV → 셀프서브 리포트</p>
+        <p>리뷰는 8개 주제로 나눠 불만이 몰리는 지점을, 정산은 채널별 마진과 새는 돈을, 가격은 최저가 대비 위치를 정리합니다. 결과마다 실행 제안이 붙습니다.</p>
+        <ul>
+          <li>리뷰 보이스 — 별점 분포, 주제별 우선순위, 부정 리뷰 원문</li>
+          <li>채널 정산 — 마진율·수수료율·손실 주문·수수료 과다 의심</li>
+          <li>경쟁 가격 — 최저가 대비 포지션, 경쟁사 품절 감지</li>
+          <li>샘플 3종 바로 보기, 내 파일 1,000행까지 무료</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="report-studio/">바로 열기</a>
+          <a class="btn btn-ghost" href="report-studio/#guide">샘플·가이드</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="samples">
+    <h2>샘플 CSV 내려받기</h2>
+    <p class="sub">전부 가상 데이터입니다. 내려받아 그대로 올리면 결과 화면을 1분 안에 볼 수 있습니다.</p>
+    <div class="dl">
+      <a href="reportfit/samples/sample-naver-searchad.csv" download>네이버 검색광고 샘플</a>
+      <a href="reportfit/samples/sample-meta-ads.csv" download>메타 광고 샘플</a>
+      <a href="reportfit/samples/sample-google-ads.csv" download>구글 애즈 샘플</a>
+      <a href="report-studio/samples/sample-reviews.csv" download>쇼핑몰 리뷰 샘플</a>
+      <a href="report-studio/samples/sample-orders.csv" download>주문·정산 샘플</a>
+      <a href="report-studio/samples/sample-prices.csv" download>경쟁 가격 샘플</a>
+    </div>
+  </section>
+
+  <section id="guide">
+    <h2>3단계 사용법</h2>
+    <p class="sub">CSV를 내려받는 것부터 리포트 저장까지, 준비물은 파일 하나입니다.</p>
+    <ol class="steps">
+      <li><b>CSV 준비</b> — 매체 관리자 화면이나 쇼핑몰 관리자에서 리포트를 CSV로 내려받습니다. 엑셀이라면 <b>다른 이름으로 저장 → CSV UTF-8</b>로 저장하거나, 표를 복사해 두면 됩니다.</li>
+      <li><b>올리기</b> — 파일을 끌어다 놓거나 붙여넣기. 열 이름은 자동으로 인식하고, 못 찾으면 직접 고를 수 있으며 같은 조합은 다음부터 기억합니다.</li>
+      <li><b>저장·공유</b> — 결과 화면을 인쇄해 PDF로 저장하거나 요약 CSV를 내려받아 보고서·회의자료에 붙입니다.</li>
+    </ol>
+    <p class="fine" style="margin-top:14px">※ 엑셀 파일(.xlsx)은 직접 읽지 못합니다. ※ 결과는 참고용 계산이며 최종 수치는 각 매체·쇼핑몰의 공식 화면이 기준입니다.</p>
+  </section>
+
+  <section id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>두 도구 모두 무료인가요?</summary>
+      <p>지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석합니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다.</p>
+    </details>
+    <details>
+      <summary>올린 파일이 서버로 전송되나요?</summary>
+      <p>아니요. 두 도구 모두 정적 파일로만 동작하고, 파일을 받는 서버와 DB가 없습니다. 외부로 요청하는 코드도 없어서 파일은 브라우저 메모리에서만 읽고 계산한 뒤 페이지를 닫으면 사라집니다. 보관하려면 결과를 직접 내려받아야 합니다.</p>
+    </details>
+    <details>
+      <summary>회원가입이나 설치가 필요한가요?</summary>
+      <p>필요 없습니다. 링크를 열면 바로 쓰는 웹 페이지이고, 계정·설치 파일·결제 정보를 받지 않습니다. PC 크롬·엣지에서 가장 편하게 동작합니다.</p>
+    </details>
+    <details>
+      <summary>엑셀 파일(.xlsx)도 되나요?</summary>
+      <p>CSV·TSV·텍스트만 지원합니다. 엑셀에서 CSV UTF-8로 저장하거나 표를 복사해 붙여넣기로 넣어 주세요. xlsx 직접 읽기는 다음 업데이트 항목입니다.</p>
+    </details>
+    <details>
+      <summary>어떤 CSV를 준비해야 하나요?</summary>
+      <p>ReportFit은 날짜와 비용(광고비) 열이 있으면 되고, 매체·캠페인·노출·클릭·전환·매출은 있으면 함께 계산합니다. 리포트 스튜디오는 상품명·별점·리뷰내용(리뷰), 주문일·채널·판매가·수수료(정산), 기준일·상품명·판매처·가격(가격) 열을 씁니다. 샘플 CSV로 형식을 먼저 확인해 보세요.</p>
+    </details>
+    <details>
+      <summary>고객 이름·연락처가 들어 있는 파일도 괜찮나요?</summary>
+      <p>분석에 쓰지 않는 열은 읽지 않습니다. 리포트 스튜디오는 상품명·별점·작성일·리뷰내용과 주문·정산 숫자 열만 사용합니다. 다만 필요 없는 개인정보 열은 지우고 올리는 편이 안전합니다.</p>
+    </details>
+  </section>
+
+  <div class="cta-final">
+    <h2>이번 주 리포트, 파일만 올리고 끝내세요</h2>
+    <p>샘플 데이터로 먼저 확인해 보세요. 계정도, 결제 정보도 필요 없습니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="reportfit/">ReportFit 열기</a>
+      <a class="btn btn-ghost" href="report-studio/">리포트 스튜디오 열기</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="reportfit/">ReportFit</a>
+      <a href="report-studio/">리포트 스튜디오</a>
+      <a href="#samples">샘플 CSV</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <p>광고·쇼핑몰 CSV를 브라우저에서만 처리해 리포트로 만드는 도구입니다. 결과는 참고용 계산이며 매출·수익을 보장하지 않습니다.</p>
+    <p class="fine">파일은 서버로 전송되지 않습니다 · 샘플 데이터는 가상 데이터입니다 · 최종 업데이트 2026-12-16</p>
+  </div>
+</footer>
+
 </body>
 </html>
