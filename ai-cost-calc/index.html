@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API 비용 계산기 · 토큰·모델 비용 비교 | MonoGrid Lab</title>
+<meta name="description" content="입력·출력 토큰과 월간 요청 수, 캐싱 비율, 배치 할인을 넣으면 GPT·Claude·Gemini·Mistral 등 27개 AI 모델의 1회·월간 API 비용을 비교합니다. 라우팅·캐싱 절감 시뮬레이션과 CSV 내려받기·공유 링크까지, 브라우저에서만 도는 무료 계산기.">
+<meta name="keywords" content="AI API 비용 계산기, 토큰 비용 계산, LLM API 가격 비교, GPT 가격, Claude 가격, Gemini 가격, Mistral 가격, 프롬프트 캐싱, 배치 할인, 모델 라우팅, AI 비용 절감">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MonoGrid Lab">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://monogrid-lab.github.io/tools/ai-cost-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoGrid Lab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://monogrid-lab.github.io/tools/ai-cost-calc/">
+<meta property="og:title" content="AI API 비용 계산기 · 토큰·모델 비용 비교 — MonoGrid Lab">
+<meta property="og:description" content="토큰 수·캐싱·배치 할인만 넣으면 27개 AI 모델의 1회·월간 비용이 바로 나옵니다. 모델 라우팅 절감 시뮬레이션과 CSV 내려받기까지, 서버 전송 없이 브라우저에서만.">
+<meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI API 비용 계산기 · 토큰·모델 비용 비교 — MonoGrid Lab">
+<meta name="twitter:description" content="27개 AI 모델의 1회·월간 API 비용 비교, 프롬프트 캐싱·배치·모델 라우팅 절감 시뮬레이션, CSV 내려받기. 무료 웹툴.">
+<meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AI API 비용 계산기 · 토큰·모델 비용 비교",
+      "url": "https://monogrid-lab.github.io/tools/ai-cost-calc/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "웹 브라우저(Chrome, Edge, Safari)",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "입력·출력 토큰 수(또는 월간 요청 수와 프롬프트 글자 수), 프롬프트 캐싱 비율, 배치 할인을 넣어 GPT·Claude·Gemini·Mistral·DeepSeek·xAI 27개 모델의 1회·월간 API 비용을 비교하고, 모델 라우팅·캐싱 절감을 시뮬레이션하며, CSV·공유 링크로 내보내는 브라우저 전용 무료 도구.",
+      "featureList": [
+        "요청당 입력·출력 토큰 또는 월간 요청 수·프롬프트 글자 수로 사용량 입력",
+        "프롬프트 캐싱 비율과 Batch API 할인 반영",
+        "27개 모델 1회·월간 비용 즉시 비교와 기준 대비 배수",
+        "모델 라우팅·캐싱·배치 절감 시뮬레이션과 항목별 분해",
+        "제공사 필터와 월 비용·입력 단가·출력 단가·이름순 정렬",
+        "비교 결과 CSV 내려받기(UTF-8 BOM)",
+        "설정을 담은 공유 링크(# 프래그먼트, 서버 전송 없음)",
+        "한국어·English 화면 전환과 서버 전송 없는 브라우저 로컬 처리"
+      ],
+      "publisher": { "@type": "Organization", "name": "MonoGrid Lab" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 계산기 결과는 실제 청구서와 같나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "참고용 추정치입니다. 입력·출력·캐시·배치 요금만 계산하며 부가세, 장문 컨텍스트 할증, 이미지·오디오 입력, 추론 토큰, 도구 호출·웹 검색 같은 별도 과금은 빠져 있습니다. 실제 청구는 제공사 콘솔의 사용량 내역을 기준으로 하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "프롬프트 캐싱 비율은 어떻게 정하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "고정된 시스템 프롬프트나 문서가 매 요청에 반복된다면 그 부분의 토큰 비율을 넣습니다. 예를 들어 입력 2,000토큰 중 800토큰이 매번 같으면 40%입니다. 캐시 읽기 단가는 모델마다 다르며, 캐시 단가가 없는 모델(Mistral Small 4)은 입력 단가 그대로 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배치 할인은 캐싱과 함께 적용되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 캐시 단가로 입력을 먼저 계산한 뒤 배치 할인율을 곱합니다. OpenAI·Anthropic·Google·Mistral은 두 할인이 함께 적용되며, DeepSeek과 xAI는 배치 할인이 없어 체크해도 금액이 변하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "모델 라우팅 절감액은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "간단한 요청 비율만큼 저가 모델로 보낸다고 가정합니다. 기준 모델 월 비용의 (1 − 비율)과 저가 모델 월 비용의 비율을 더한 값이 최적화 후 비용이고, 할인 전 기준 비용과의 차이가 총 절감액입니다. 캐싱·배치·라우팅 세 항목의 합과 정확히 같습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "글자 수로 토큰을 어떻게 추정하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "입력 토큰 = 반올림(글자 수 × 계수)입니다. 기본 계수는 한국어 1.2, 한국어+영어 혼합 0.7, English 0.25입니다. 토크나이저와 내용에 따라 실제 토큰 수와 차이가 크므로 정확한 계산에는 제공사 콘솔의 실제 토큰 수를 넣으세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값이 서버로 전송되거나 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 서버·DB·외부 API 없이 정적 파일로만 동작하며 네트워크 요청 코드가 없습니다. 값은 브라우저 메모리에만 있고 페이지를 닫으면 사라집니다. 공유 링크를 만들면 설정이 주소의 # 뒤에 담기는데, # 뒤의 값은 서버로 전송되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "CSV에는 무엇이 들어가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "필터와 상관없이 전체 27개 모델의 제공사, 단가(입력·캐시·출력), 배치 할인율, 요청당 토큰, 1회 비용, 월 비용(USD·KRW), 기준 대비 배수, 기준 모델 여부가 들어갑니다. 엑셀에서 한글이 깨지지 않도록 UTF-8 BOM을 붙입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "가격은 언제 기준인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026-12-18에 각 제공사 공식 요금표에서 확인한 표준 등급 단가입니다. 인상·인하 예고(Gemini 3.8 Flash의 2027-01-01 인상 등)는 계산 방식 안내를 참고하세요. 가격은 언제든 바뀔 수 있으니 예산을 확정하기 전에 공식 페이지에서 다시 확인하세요." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoGrid Lab", "item": "https://monogrid-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 2, "name": "AI API 비용 계산기", "item": "https://monogrid-lab.github.io/tools/ai-cost-calc/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#calculator" data-i18n="skip">계산기로 건너뛰기</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://monogrid-lab.github.io/tools/" aria-label="MonoGrid Lab 도구 모음" data-i18n-aria="brand.aria">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MonoGrid Lab</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴" data-i18n-aria="nav.menuAria">
+      <a href="#calculator" data-i18n="nav.calc">계산기</a>
+      <a href="#compare" data-i18n="nav.compare">모델 비교</a>
+      <a href="#sim" data-i18n="nav.sim">절감 시뮬레이션</a>
+      <a href="#guide" data-i18n="nav.guide">계산 방식</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">에셋 스토어</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어 선택" data-i18n-aria="nav.langLabel">
+      <button type="button" class="lang-btn" id="langKo" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" class="lang-btn" id="langEn" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">무료 웹툴 · 설치·회원가입 없음</p>
+      <h1 data-i18n-html="hero.title">AI API 비용, <span class="hl">모델 바꾸기 전에</span><br>먼저 계산하세요</h1>
+      <p class="lede" data-i18n="hero.lede">입력·출력 토큰 수(또는 월간 요청 수와 프롬프트 글자 수), 프롬프트 캐싱 비율, 배치 할인만 넣으면 GPT·Claude·Gemini·Mistral·DeepSeek·xAI 27개 모델의 1회·월간 비용을 즉시 비교합니다. 모델 라우팅·캐싱·배치로 얼마나 아끼는지 시뮬레이션하고 CSV나 링크로 공유하세요. 서버로 보내는 값은 없습니다.</p>
+      <ul class="facts">
+        <li data-i18n="hero.fact1">서버 전송 없음</li>
+        <li data-i18n="hero.fact2">모델 27종 · 제공사 6곳</li>
+        <li data-i18n="hero.fact3">캐싱 · 배치 · 라우팅 절감</li>
+        <li data-i18n="hero.fact4">CSV · 링크 공유 · 한국어/English</li>
+      </ul>
+      <noscript><p class="hint" style="margin-top:16px;background:#fff6e0;border:1px solid #f1dfb0;border-radius:10px;padding:10px 12px;color:#8a6100">이 도구는 브라우저에서 도는 자바스크립트로 동작합니다. 자바스크립트를 켜면 모델별 비용이 바로 계산됩니다.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+
+      <div class="preset-bar">
+        <span class="preset-label" data-i18n="preset.label">사용 프리셋</span>
+        <div class="preset-buttons" role="group" aria-label="사용 프리셋" data-i18n-aria="preset.label">
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetChat" data-i18n="preset.chatbot">챗봇 상담</button>
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetCode" data-i18n="preset.code">코드 어시스턴트</button>
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetSummary" data-i18n="preset.summary">문서 요약</button>
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetBulk" data-i18n="preset.bulk">대량 분류</button>
+        </div>
+        <div class="tools-right">
+          <button type="button" class="btn btn-text btn-sm" id="resetBtn" data-i18n="preset.reset">초기값으로</button>
+        </div>
+      </div>
+      <p class="hint" style="margin:-8px 0 16px" data-i18n="preset.note">프리셋은 예시 사용량입니다. 실제 요청 수와 토큰 수로 바꿔 계산하세요.</p>
+
+      <div class="builder-grid">
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="calc.panelTitle">사용량과 할인</h2>
+            <p data-i18n="calc.panelSub">값을 바꾸면 오른쪽 요약과 아래 표가 바로 다시 계산됩니다.</p>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="legend.usage">1. 사용량 입력 방식</legend>
+            <div class="seg" role="radiogroup" aria-label="사용량 입력 방식" data-i18n-aria="legend.usage">
+              <label class="seg-opt" for="modeTokens">
+                <input type="radio" id="modeTokens" name="inputMode" value="tokens" checked>
+                <span data-i18n="mode.tokens">토큰으로 입력</span>
+              </label>
+              <label class="seg-opt" for="modeChars">
+                <input type="radio" id="modeChars" name="inputMode" value="chars">
+                <span data-i18n="mode.chars">글자 수로 계산</span>
+              </label>
+            </div>
+
+            <div id="tokensFields">
+              <div class="field-row">
+                <div class="field">
+                  <label for="inputTokens" data-i18n="label.inputTokens">요청당 입력 토큰</label>
+                  <input class="input input-mono" id="inputTokens" type="number" inputmode="numeric" min="0" step="100" value="2000">
+                  <p class="hint" data-i18n="hint.inputTokens">프롬프트·시스템 지시·대화 기록·첨부 문서를 모두 포함한 입력 토큰</p>
+                </div>
+                <div class="field">
+                  <label for="outputTokens" data-i18n="label.outputTokens">요청당 출력 토큰</label>
+                  <input class="input input-mono" id="outputTokens" type="number" inputmode="numeric" min="0" step="50" value="500">
+                  <p class="hint" data-i18n="hint.outputTokens">모델이 생성하는 응답 토큰(생각 토큰 포함)</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="charsFields" hidden>
+              <div class="field-row">
+                <div class="field">
+                  <label for="charsInput" data-i18n="label.chars">평균 프롬프트 글자 수</label>
+                  <input class="input input-mono" id="charsInput" type="number" inputmode="numeric" min="0" step="100" value="1200">
+                  <p class="hint" data-i18n="hint.chars">공백을 포함한 글자 수</p>
+                </div>
+                <div class="field">
+                  <label for="charLang" data-i18n="label.charLang">글자 → 토큰 계수</label>
+                  <select class="input" id="charLang">
+                    <option value="ko" selected data-i18n="opt.charLang.ko">한국어 (×1.2)</option>
+                    <option value="mixed" data-i18n="opt.charLang.mixed">한국어+영어 혼합 (×0.7)</option>
+                    <option value="en" data-i18n="opt.charLang.en">English (×0.25)</option>
+                  </select>
+                  <p class="hint" data-i18n="hint.charLang">토크나이저마다 달라 실제와 차이가 있습니다. 대략적인 추정값입니다.</p>
+                </div>
+              </div>
+              <p class="hint strong" id="charsPreview">예상 입력 토큰/요청: 1,440개</p>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+              <label for="requests" data-i18n="label.requests">월간 요청 수</label>
+              <input class="input input-mono" id="requests" type="number" inputmode="numeric" min="0" step="1000" value="10000">
+              <p class="hint" data-i18n="hint.requests">한 달 동안 보낼 API 호출 수</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="legend.discount">2. 할인 옵션</legend>
+            <div class="field">
+              <label for="cacheRatio" data-i18n="label.cacheRatio">프롬프트 캐싱 비율 (%)</label>
+              <input class="input input-mono" id="cacheRatio" type="number" inputmode="decimal" min="0" max="100" step="5" value="0">
+              <p class="hint" data-i18n="hint.cacheRatio">입력 중 캐시에서 읽히는 비율. 반복되는 시스템 프롬프트·문서·대화 앞부분이 대상입니다.</p>
+            </div>
+            <label class="check" for="batchToggle">
+              <input type="checkbox" id="batchToggle">
+              <span><span data-i18n="label.batch">Batch API 할인 적용</span><small data-i18n="hint.batch">비동기(24시간 이내) 처리로 50% 할인. 배치를 지원하지 않는 모델은 그대로 계산합니다.</small></span>
+            </label>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="legend.display">3. 표시 설정</legend>
+            <div class="field">
+              <label for="fxRate" data-i18n="label.fxRate">환율 (₩/$)</label>
+              <input class="input input-mono" id="fxRate" type="number" inputmode="decimal" min="1" step="10" value="1400">
+              <p class="hint" data-i18n="hint.fxRate">원화 참고 표시용입니다. 실제 청구는 달러이고 부가세는 별도입니다.</p>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head">
+            <h2 data-i18n="panel.resultTitle">한눈에 보기</h2>
+            <p data-i18n="panel.resultSub">현재 입력 기준 요약입니다.</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpi.cheapest">가장 저렴한 모델</span>
+              <strong class="kpi-value" id="kpiCheapName">—</strong>
+              <span class="kpi-sub" id="kpiCheapSub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpi.baseline">기준 모델 월 비용</span>
+              <strong class="kpi-value" id="kpiBaseValue">—</strong>
+              <span class="kpi-sub" id="kpiBaseSub"></span>
+            </div>
+            <div class="kpi kpi-accent">
+              <span class="kpi-label" data-i18n="kpi.saving">월 절감액 (시뮬레이션)</span>
+              <strong class="kpi-value" id="kpiSaveValue">—</strong>
+              <span class="kpi-sub" id="kpiSaveSub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpi.usage">요청당 사용량</span>
+              <strong class="kpi-value" id="kpiUsageValue">—</strong>
+              <span class="kpi-sub" id="kpiUsageSub"></span>
+            </div>
+          </div>
+
+          <p class="usage-line" id="usageSummary" aria-live="polite"></p>
+
+          <div class="alert" id="alertBox" role="alert" hidden></div>
+
+          <div class="link-actions">
+            <button type="button" class="btn btn-primary" id="csvBtn" data-i18n="btn.csv">비교 결과 CSV</button>
+            <button type="button" class="btn btn-ghost" id="copyLinkBtn" data-i18n="btn.copy">공유 링크 복사</button>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label for="shareLink" data-i18n="label.shareLink">공유 링크</label>
+            <input class="input input-mono input-sm" id="shareLink" type="text" readonly spellcheck="false" aria-describedby="shareHint">
+            <p class="hint" id="shareHint" data-i18n="hint.shareLink"># 뒤에 설정이 담기며 서버로 전송되지 않습니다.</p>
+            <p class="hint" id="copyNote" aria-live="polite">&nbsp;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="compare.title">모델별 비용 비교</h2>
+        <p data-i18n="compare.desc">현재 사용량 기준으로 27개 모델의 1회·월간 비용을 낮은 순으로 보여 줍니다. ‘기준’으로 설정한 모델 대비 배수도 함께 표시합니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="table-tools">
+          <div class="field">
+            <label for="provFilter" data-i18n="label.provFilter">제공사</label>
+            <select class="input" id="provFilter">
+              <option value="all" selected data-i18n="opt.allProviders">전체 제공사</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="google">Google</option>
+              <option value="mistral">Mistral</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="xai">xAI</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortMode" data-i18n="label.sortMode">정렬</label>
+            <select class="input" id="sortMode">
+              <option value="cost" selected data-i18n="opt.sort.cost">월 비용 낮은 순</option>
+              <option value="input" data-i18n="opt.sort.input">입력 단가 낮은 순</option>
+              <option value="output" data-i18n="opt.sort.output">출력 단가 낮은 순</option>
+              <option value="name" data-i18n="opt.sort.name">이름순</option>
+            </select>
+          </div>
+          <span class="table-count" id="compareCount" aria-live="polite"></span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="table compare-table">
+            <caption class="sr-only" data-i18n="compare.title">모델별 비용 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col" data-i18n="col.model">모델</th>
+                <th scope="col" class="num" data-i18n="col.input">입력 $/1M</th>
+                <th scope="col" class="num" data-i18n="col.cached">캐시 입력 $/1M</th>
+                <th scope="col" class="num" data-i18n="col.output">출력 $/1M</th>
+                <th scope="col" class="num" data-i18n="col.perReq">1회 비용</th>
+                <th scope="col" class="num" data-i18n="col.monthly">월 비용</th>
+                <th scope="col" class="num" data-i18n="col.krw">월 원화(참고)</th>
+                <th scope="col" class="num" data-i18n="col.vs">기준 대비</th>
+                <th scope="col" data-i18n="col.action">기준 설정</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint" data-i18n="compare.scrollHint">표는 옆으로 밀면 모든 열이 보입니다.</p>
+        <p class="empty" id="compareEmpty" hidden data-i18n="compare.empty">선택한 제공사의 모델이 없습니다.</p>
+        <p class="hint" style="margin-top:12px" data-i18n="compare.note">모든 단가는 USD·1M 토큰 기준입니다. 장문 컨텍스트 할증, 이미지·오디오 입력, 도구 호출, 웹 검색 요금은 포함하지 않았습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sim">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="sim.title">비용 절감 시뮬레이션</h2>
+        <p data-i18n="sim.desc">기준 모델을 정하고 간단한 요청을 저렴한 모델로 돌리는 비율을 조정하세요. 캐싱·배치·라우팅 절감액을 각각 분리해 보여 줍니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="sim-controls">
+          <div class="field">
+            <label for="baseModel" data-i18n="label.baseModel">기준 모델 (지금 쓰는 모델)</label>
+            <select class="input" id="baseModel"></select>
+          </div>
+          <div class="field">
+            <label for="routeModel" data-i18n="label.routeModel">라우팅할 저가 모델</label>
+            <select class="input" id="routeModel"></select>
+          </div>
+          <div class="field">
+            <label for="routeRatio" data-i18n="label.routeRatio">간단한 요청 비율 (%)</label>
+            <input class="input input-mono" id="routeRatio" type="number" inputmode="decimal" min="0" max="100" step="5" value="30">
+            <p class="hint" data-i18n="hint.routeRatio">분류·FAQ·짧은 요약처럼 가벼운 요청을 저가 모델로 보내는 비율</p>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-soft" id="routeCheapestBtn" style="width:100%" data-i18n="btn.routeCheapest">현재 최저가 모델 넣기</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-5">
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.fullPrice">할인 전 기준 비용</span>
+            <strong class="kpi-value" id="simFull">—</strong>
+          </div>
+          <div class="kpi kpi-accent">
+            <span class="kpi-label" data-i18n="sim.optimized">최적화 후 월 비용</span>
+            <strong class="kpi-value" id="simOptimized">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.savingTotal">월 절감액</span>
+            <strong class="kpi-value" id="simSaving">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.savingPct">절감률</span>
+            <strong class="kpi-value" id="simSavingPct">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.annual">연간 절감액</span>
+            <strong class="kpi-value" id="simAnnual">—</strong>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3 data-i18n="sim.breakdownTitle">절감액 분해</h3>
+          <ul class="formula-list breakdown-list">
+            <li>
+              <span id="simCacheLabel">프롬프트 캐싱 (0%)</span>
+              <strong class="breakdown-value" id="simCacheValue">—</strong>
+            </li>
+            <li>
+              <span data-i18n="sim.batchRow">배치 할인</span>
+              <strong class="breakdown-value" id="simBatchValue">—</strong>
+            </li>
+            <li>
+              <span id="simRouteLabel">모델 라우팅</span>
+              <strong class="breakdown-value" id="simRouteValue">—</strong>
+            </li>
+            <li class="breakdown-total">
+              <span data-i18n="sim.totalRow">합계</span>
+              <strong class="breakdown-value" id="simTotalValue">—</strong>
+            </li>
+          </ul>
+          <p class="hint" data-i18n="sim.note">절감액은 ‘할인 전 기준 비용’에서 ‘최적화 후 월 비용’을 뺀 값이며, 캐싱·배치·라우팅 세 항목의 합과 같습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="guide.title">계산 방식과 가정</h2>
+        <p data-i18n="guide.desc">같은 입력이면 같은 결과가 나오도록 비용 공식을 그대로 공개합니다.</p>
+      </div>
+
+      <ol class="steps" style="list-style:none;padding:0;margin:0 0 16px">
+        <li data-i18n-html="guide.step1"><b>사용량 입력</b> — 월 요청 수와 요청당 입력·출력 토큰(또는 프롬프트 글자 수)을 넣습니다.</li>
+        <li data-i18n-html="guide.step2"><b>할인 옵션</b> — 캐시 비율과 배치 할인을 켜서 실제 청구에 가깝게 맞춥니다.</li>
+        <li data-i18n-html="guide.step3"><b>비교·공유</b> — 표에서 모델을 비교하고, 시뮬레이션을 돌린 뒤 CSV나 링크로 공유합니다.</li>
+      </ol>
+
+      <div class="panel formula-panel">
+        <h3 data-i18n="guide.formulaTitle">비용 공식</h3>
+        <ul class="formula-list">
+          <li><span data-i18n="formula.cache">캐시 적용</span><code data-i18n="formula.cacheText">캐시된 입력 × 캐시 단가 + (입력 − 캐시된 입력) × 입력 단가 + 출력 × 출력 단가 (÷ 1,000,000)</code></li>
+          <li><span data-i18n="formula.batch">배치 할인</span><code data-i18n="formula.batchText">합계 × (1 − 모델별 배치 할인율). OpenAI·Anthropic·Google·Mistral 50%, DeepSeek·xAI 미지원</code></li>
+          <li><span data-i18n="formula.chars">글자 → 토큰</span><code data-i18n="formula.charsText">입력 토큰 = 반올림(글자 수 × 계수). 한국어 1.2 · 혼합 0.7 · English 0.25</code></li>
+          <li><span data-i18n="formula.sim">절감 시뮬레이션</span><code data-i18n="formula.simText">할인 전 기준 비용 − [(1 − 라우팅 비율) × 기준 모델 + 라우팅 비율 × 저가 모델]</code></li>
+        </ul>
+      </div>
+
+      <div class="panel formula-panel" style="margin-top:16px">
+        <h3 data-i18n="guide.pricingTitle">가격 데이터 기준 (2026-12-18)</h3>
+        <ul class="note-list">
+          <li data-i18n="guide.pricing1">단가는 각 제공사 공식 요금표의 표준(Standard) 등급, USD·1M 토큰 기준입니다.</li>
+          <li data-i18n="guide.pricing2">DeepSeek는 피크 시간 단가를 사용했고 오프피크는 50% 저렴합니다. DeepSeek과 xAI는 배치 할인이 없습니다.</li>
+          <li data-i18n="guide.pricing3">Gemini 3.8 Flash는 2027-01-01부터 입력 $1.50·출력 $7.50로 인상 예정입니다. Mistral Small 4는 캐시 입력 단가가 공개되지 않아 할인 없이 계산합니다.</li>
+          <li data-i18n="guide.pricing4">가격은 수시로 바뀝니다. 예산을 확정하기 전에 각 제공사 공식 요금표를 다시 확인하세요.</li>
+        </ul>
+        <p class="source-title" data-i18n="guide.sources">출처</p>
+        <ul class="source-list">
+          <li><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceOpenai">OpenAI 요금표</a></li>
+          <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceAnthropic">Anthropic 요금표</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceGoogle">Google Gemini 요금표</a></li>
+          <li><a href="https://docs.mistral.ai/inference/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceMistral">Mistral 요금표</a></li>
+          <li><a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceDeepseek">DeepSeek 요금표</a></li>
+          <li><a href="https://docs.grok.com/developers/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceXai">xAI Grok 요금표</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="faq.title">자주 묻는 질문</h2>
+        <p data-i18n="faq.sub">무엇을 계산하고 무엇을 계산하지 않는지 먼저 확인하세요.</p>
+      </div>
+
+      <details>
+        <summary data-i18n="faq.q1">이 계산기 결과는 실제 청구서와 같나요?</summary>
+        <p data-i18n="faq.a1">참고용 추정치입니다. 입력·출력·캐시·배치 요금만 계산하며 부가세, 장문 컨텍스트 할증, 이미지·오디오 입력, 추론 토큰, 도구 호출·웹 검색 같은 별도 과금은 빠져 있습니다. 실제 청구는 제공사 콘솔의 사용량 내역을 기준으로 하세요.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">프롬프트 캐싱 비율은 어떻게 정하나요?</summary>
+        <p data-i18n="faq.a2">고정된 시스템 프롬프트나 문서가 매 요청에 반복된다면 그 부분의 토큰 비율을 넣습니다. 예를 들어 입력 2,000토큰 중 800토큰이 매번 같으면 40%입니다. 캐시 읽기 단가는 모델마다 다르며, 캐시 단가가 없는 모델(Mistral Small 4)은 입력 단가 그대로 계산합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">배치 할인은 캐싱과 함께 적용되나요?</summary>
+        <p data-i18n="faq.a3">네. 캐시 단가로 입력을 먼저 계산한 뒤 배치 할인율을 곱합니다. OpenAI·Anthropic·Google·Mistral은 두 할인이 함께 적용되며, DeepSeek과 xAI는 배치 할인이 없어 체크해도 금액이 변하지 않습니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">모델 라우팅 절감액은 어떻게 계산하나요?</summary>
+        <p data-i18n="faq.a4">간단한 요청 비율만큼 저가 모델로 보낸다고 가정합니다. 기준 모델 월 비용의 (1 − 비율)과 저가 모델 월 비용의 비율을 더한 값이 최적화 후 비용이고, 할인 전 기준 비용과의 차이가 총 절감액입니다. 캐싱·배치·라우팅 세 항목의 합과 정확히 같습니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">글자 수로 토큰을 어떻게 추정하나요?</summary>
+        <p data-i18n="faq.a5">입력 토큰 = 반올림(글자 수 × 계수)입니다. 기본 계수는 한국어 1.2, 한국어+영어 혼합 0.7, English 0.25입니다. 토크나이저와 내용에 따라 실제 토큰 수와 차이가 크므로 정확한 계산에는 제공사 콘솔의 실제 토큰 수를 넣으세요.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">입력한 값이 서버로 전송되거나 저장되나요?</summary>
+        <p data-i18n="faq.a6">아니요. 서버·DB·외부 API 없이 정적 파일로만 동작하며 네트워크 요청 코드가 없습니다. 값은 브라우저 메모리에만 있고 페이지를 닫으면 사라집니다. 공유 링크를 만들면 설정이 주소의 # 뒤에 담기는데, # 뒤의 값은 서버로 전송되지 않습니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">CSV에는 무엇이 들어가나요?</summary>
+        <p data-i18n="faq.a7">필터와 상관없이 전체 27개 모델의 제공사, 단가(입력·캐시·출력), 배치 할인율, 요청당 토큰, 1회 비용, 월 비용(USD·KRW), 기준 대비 배수, 기준 모델 여부가 들어갑니다. 엑셀에서 한글이 깨지지 않도록 UTF-8 BOM을 붙입니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q8">가격은 언제 기준인가요?</summary>
+        <p data-i18n="faq.a8">2026-12-18에 각 제공사 공식 요금표에서 확인한 표준 등급 단가입니다. 인상·인하 예고(Gemini 3.8 Flash의 2027-01-01 인상 등)는 계산 방식 안내를 참고하세요. 가격은 언제든 바뀔 수 있으니 예산을 확정하기 전에 공식 페이지에서 다시 확인하세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="wrap">
+      <div class="panel cta-panel">
+        <h2 data-i18n="cta.title">비용을 아끼기 전에, 실제로 배포됐는지부터 확인하세요</h2>
+        <p data-i18n="cta.p">AI가 작성한 코드가 정말 돌아가는지 확인하지 않고 ‘완료’를 믿기 쉽습니다. Agent Receipts는 테스트·종료코드·트리 해시로 증거를 남깁니다.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/agent-receipts" target="_blank" rel="noopener noreferrer" data-i18n="cta.primary">Agent Receipts 보기 — $39</a>
+          <a class="btn btn-ghost" href="#calculator" data-i18n="cta.back">계산기로 돌아가기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section store-sec" id="store">
+    <div class="wrap">
+      <div class="panel store-card">
+        <div>
+          <p class="store-kicker" data-i18n="store.kicker">MonoGrid Studio · Agent Receipts</p>
+          <h3 data-i18n="store.title">Claude Code의 ‘완료’를 증거로 검증하는 파이썬 툴 ($39)</h3>
+          <p class="store-line" data-i18n="store.line">검증 테스트 121개가 포함된 키트입니다. 종료코드·테스트 결과·파일 트리 해시가 모두 맞아야 완료로 인정하고, 아니면 실패 사유를 리포트합니다. 풀 ZIP과 라이트 버전을 함께 받습니다.</p>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/agent-receipts" target="_blank" rel="noopener noreferrer">Agent Receipts · $39</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="store.all">스토어 전체 보기</a>
+          <span class="store-note" data-i18n="store.note">$39 · Gumroad에서 결제·다운로드</span>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:26px">
+        <h2 data-i18n="tools.title">MonoGrid Lab 형제 도구</h2>
+        <p data-i18n="tools.desc">같은 원칙(브라우저 안에서 끝나고 입력이 서버로 가지 않음)으로 만든 무료 도구입니다.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="../reportfit/">
+          <strong data-i18n="tool.reportfit.name">ReportFit</strong>
+          <span data-i18n="tool.reportfit.desc">네이버·메타·구글·카카오 광고 CSV를 광고주용 리포트로 변환</span>
+          <em data-i18n="tool.visit">열기</em>
+        </a>
+        <a class="tool-card" href="../report-studio/">
+          <strong data-i18n="tool.reportstudio.name">리포트 스튜디오</strong>
+          <span data-i18n="tool.reportstudio.desc">셀러 CSV로 리뷰·정산·가격 분석과 실행 제안</span>
+          <em data-i18n="tool.visit">열기</em>
+        </a>
+        <a class="tool-card" href="../margin-calc/">
+          <strong data-i18n="tool.margincalc.name">셀러 마진 계산기</strong>
+          <span data-i18n="tool.margincalc.desc">판매가·원가·수수료·배송비로 건당 순수익과 손익분기 ROAS</span>
+          <em data-i18n="tool.visit">열기</em>
+        </a>
+        <a class="tool-card" href="../utm-builder/">
+          <strong data-i18n="tool.utmbuilder.name">UTM 링크 빌더</strong>
+          <span data-i18n="tool.utmbuilder.desc">캠페인 링크·네이밍 규칙·실시간 QR(SVG·PNG)</span>
+          <em data-i18n="tool.visit">열기</em>
+        </a>
+        <a class="tool-card" href="../agent-receipts/">
+          <strong data-i18n="tool.agentreceipts.name">Agent Receipts</strong>
+          <span data-i18n="tool.agentreceipts.desc">AI 코딩 에이전트의 완료를 검증하는 파이썬 툴 ($39)</span>
+          <em data-i18n="tool.visit">열기</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../" data-i18n="foot.home">MonoGrid Lab 도구 모음</a>
+      <a href="#calculator" data-i18n="foot.calc">계산기</a>
+      <a href="#compare" data-i18n="foot.compare">모델 비교</a>
+      <a href="#sim" data-i18n="foot.sim">절감 시뮬레이션</a>
+      <a href="#guide" data-i18n="foot.guide">계산 방식</a>
+      <a href="#faq" data-i18n="foot.faq">FAQ</a>
+      <a href="../reportfit/" data-i18n="foot.reportfit">ReportFit</a>
+      <a href="../report-studio/" data-i18n="foot.reportstudio">리포트 스튜디오</a>
+      <a href="../margin-calc/" data-i18n="foot.margincalc">마진 계산기</a>
+      <a href="../utm-builder/" data-i18n="foot.utmbuilder">UTM 빌더</a>
+      <a href="../agent-receipts/" data-i18n="foot.agentreceipts">Agent Receipts</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">에셋 스토어</a>
+    </div>
+    <p data-i18n="footer.text">MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. 이 페이지는 정적 파일로만 동작하고, 입력한 사용량과 계산 결과를 서버로 보내지 않습니다.</p>
+    <p class="fine" data-i18n="footer.fine">단가는 2026-12-18 기준 각 제공사 공식 요금표의 표준 등급이며 참고용입니다. 최종 업데이트 2026-12-18</p>
+  </div>
+</footer>
+
+<script src="assets/core/models.js"></script>
+<script src="assets/core/i18n.js"></script>
+<script src="assets/core/calc.js"></script>
+<script src="assets/core/csv.js"></script>
+<script src="assets/core/share.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
