@@ -128,6 +128,11 @@ code {
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 .btn-sm { font-size: 13px; padding: 7px 12px; min-height: 36px; }
 
+/* 파일 선택 버튼: 숨긴 input 에 초점이 오면 라벨에 테두리를 보여 줍니다 */
+.file-wrap { display: inline-flex; align-items: center; }
+.file-wrap .btn { cursor: pointer; }
+.file-wrap:focus-within .btn { outline: 3px solid rgba(59, 91, 219, 0.45); outline-offset: 2px; }
+
 /* ── 프리셋 ── */
 .preset-bar {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;

@@ -384,8 +384,10 @@
       <div class="panel">
         <div class="bulk-tools">
           <button type="button" class="btn btn-primary" id="bulkBtn">링크 만들기</button>
-          <label class="btn btn-ghost btn-sm" for="bulkFile" style="cursor:pointer">CSV 파일 열기</label>
-          <input class="sr-only" id="bulkFile" type="file" accept=".csv,.txt,text/csv,text/plain">
+          <span class="file-wrap">
+            <label class="btn btn-ghost btn-sm" for="bulkFile">CSV 파일 열기</label>
+            <input class="sr-only" id="bulkFile" type="file" accept=".csv,.txt,text/csv,text/plain">
+          </span>
           <button type="button" class="btn btn-ghost btn-sm" id="bulkSampleBtn">샘플 5행</button>
           <button type="button" class="btn btn-ghost btn-sm" id="bulkAddCurrent">지금 링크를 목록에 추가</button>
           <div class="right">

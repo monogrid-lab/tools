@@ -188,6 +188,36 @@
     renderQr();
   }
 
+  /* ── URL 붙여넣기 → 기존 UTM 값 채우기 ──────────────── */
+  function syncUtmFromUrl() {
+    var found = MGUTM.utmFromQuery(el.urlInput.value);
+    var map = [
+      ['utm_source', el.fSource],
+      ['utm_medium', el.fMedium],
+      ['utm_campaign', el.fCampaign],
+      ['utm_content', el.fContent],
+      ['utm_term', el.fTerm]
+    ];
+    var filled = 0;
+    for (var i = 0; i < map.length; i++) {
+      var value = found[map[i][0]];
+      if (value && !map[i][1].value.trim()) {
+        map[i][1].value = value;
+        filled++;
+      }
+    }
+    return filled;
+  }
+
+  function onUrlInput() {
+    var filled = syncUtmFromUrl();
+    if (filled) {
+      el.copyNote.textContent = '붙여넣은 링크의 UTM 값 ' + filled + '개를 입력칸에 채웠습니다.';
+    }
+    previewName();
+    update();
+  }
+
   /* ── 캠페인 이름 ─────────────────────────────────────── */
   function updateNamingHint() {
     var value = el.fCampaign.value;
@@ -508,13 +538,12 @@
   }
 
   function bulkCsv() {
-    var rows = [['#', '상태', '캠페인', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', '완성된 링크', '확인 사항']];
+    var rows = [['#', '상태', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', '완성된 링크', '확인 사항']];
     for (var i = 0; i < state.bulk.length; i++) {
       var row = state.bulk[i];
       rows.push([
         String(i + 1),
-        row.ok ? '완성' : '확인 필요',
-        row.campaign,
+        row.ok ? (row.messages.length ? '확인' : '완성') : '오류',
         row.source,
         row.medium,
         row.campaign,
@@ -553,11 +582,13 @@
   }
 
   function bind() {
-    var fields = [el.urlInput, el.fSource, el.fMedium, el.fCampaign, el.fContent, el.fTerm];
+    var fields = [el.fSource, el.fMedium, el.fCampaign, el.fContent, el.fTerm];
     for (var i = 0; i < fields.length; i++) {
       fields[i].addEventListener('input', function () { previewName(); update(); });
       fields[i].addEventListener('change', function () { previewName(); update(); });
     }
+    el.urlInput.addEventListener('input', onUrlInput);
+    el.urlInput.addEventListener('change', onUrlInput);
     var toggles = [el.optLower, el.optSlug, el.optEncode, el.optReplace];
     for (var j = 0; j < toggles.length; j++) {
       toggles[j].addEventListener('change', update);
