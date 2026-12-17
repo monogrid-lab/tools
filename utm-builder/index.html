@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM 링크 빌더 · 캠페인 네이밍 · QR | MonoGrid Lab</title>
+<meta name="description" content="홍보할 주소에 utm_source·utm_medium·utm_campaign을 붙여 캠페인 링크를 만들고, 네이버·카카오·메타·구글 프리셋과 캠페인 이름 규칙, 실시간 QR(SVG·PNG)까지 한 화면에서 처리합니다. 일괄 CSV 생성 지원, 설치·회원가입·서버 전송 없이 브라우저에서만 동작하는 무료 도구입니다.">
+<meta name="keywords" content="UTM 빌더, UTM 링크 생성, utm_source, utm_medium, utm_campaign, 캠페인 네이밍, GA4 유입 분석, QR 코드 생성, 광고 링크 만들기, 마케팅 링크">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MonoGrid Lab">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://monogrid-lab.github.io/tools/utm-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoGrid Lab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://monogrid-lab.github.io/tools/utm-builder/">
+<meta property="og:title" content="UTM 링크 빌더 · 캠페인 네이밍 · QR — MonoGrid Lab">
+<meta property="og:description" content="주소 하나 넣고 소스·매체·캠페인만 정하면 규칙에 맞는 UTM 링크와 QR이 바로 나옵니다. 채널 프리셋, 일괄 CSV, 대소문자·공백 정규화까지. 서버 전송 없음.">
+<meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UTM 링크 · 캠페인 네이밍 · QR 빌더 — MonoGrid Lab">
+<meta name="twitter:description" content="네이버·카카오·메타·구글 프리셋으로 UTM 링크를 만들고, QR은 SVG·PNG로 바로 내려받습니다. 일괄 CSV까지 무료.">
+<meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "UTM 링크 · 캠페인 네이밍 · QR 빌더",
+      "url": "https://monogrid-lab.github.io/tools/utm-builder/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "웹 브라우저(Chrome, Edge, Safari)",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "홍보할 주소에 utm_source·utm_medium·utm_campaign·utm_content·utm_term을 붙여 캠페인 링크를 만들고, URL 검사·대소문자와 공백 정규화·일괄 CSV·실시간 QR(SVG/PNG) 생성을 브라우저 안에서 처리하는 무료 웹 도구.",
+      "featureList": [
+        "단일 링크 UTM 생성과 utm 파라미터 5종 입력",
+        "네이버·카카오·메타·구글·유튜브·뉴스레터·오프라인 QR 프리셋",
+        "URL 형식·도메인 검사와 기존 UTM 덮어쓰기 선택",
+        "대소문자·공백·한글 인코딩 정규화 옵션",
+        "캠페인 이름 규칙 생성과 점검(대문자·공백·날짜 접두어)",
+        "일괄 CSV 생성과 결과 CSV 내려받기",
+        "순수 자바스크립트 QR 생성과 SVG·PNG 내려받기",
+        "서버 전송 없는 브라우저 로컬 처리"
+      ],
+      "publisher": { "@type": "Organization", "name": "MonoGrid Lab" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "UTM 링크가 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주소 끝에 utm_source·utm_medium·utm_campaign 같은 꼬리표를 붙여, 어느 채널·캠페인에서 들어온 방문인지 분석 도구가 알아볼 수 있게 만든 링크입니다. GA4의 트래픽 획득 보고서가 이 값을 그대로 읽습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "대소문자를 섞으면 왜 문제가 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "GA4는 utm_source 값의 대소문자를 다른 값으로 봅니다. Naver와 naver가 각각 따로 집계되어 같은 채널이 두 줄로 갈라집니다. 이 도구는 기본값으로 소문자 통일과 공백→하이픈 변환을 켜 두었고, 옵션에서 끌 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한글 캠페인 이름도 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "쓸 수는 있지만 링크 안에서는 %EA%B2%80 같은 퍼센트 인코딩으로 바뀌어 보고서에서 읽기 어렵습니다. 영문·숫자·하이픈 조합(예: 202612_naver_cpc_brand)을 권장하고, 캠페인 이름 점검에서 한글·대문자·공백을 알려 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이미 UTM이 붙은 링크를 넣으면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "기본값은 기존 utm_* 값을 지우고 새 값으로 바꾸는 것입니다. 옵션을 끄면 기존 값을 남긴 채 덧붙이는데, 같은 파라미터가 두 번 들어가면 분석 도구가 먼저 온 값을 쓰므로 권장하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "QR 코드는 어디서 만들어지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "외부 QR 서비스나 이미지 API를 부르지 않습니다. 이 페이지에 들어 있는 자바스크립트가 표준 규격대로 직접 계산해 SVG로 그리고, PNG는 브라우저 캔버스로 변환합니다. 링크가 서버로 나가지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 링크가 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 서버도 DB도 없이 정적 파일로만 동작하고 외부로 요청하는 코드가 없습니다. 입력값은 브라우저 메모리에서만 쓰이고 페이지를 닫으면 사라집니다. 남기려면 링크 복사나 CSV 내려받기로 보관하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "일괄로 몇 개까지 만들 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "입력 길이 제한 외에는 개수 제한이 없습니다. 수백 줄도 브라우저에서 바로 처리하며, 결과 표를 CSV로 내려받아 엑셀에서 열 수 있습니다. 줄마다 형식 오류를 표시하므로 잘못된 행만 고쳐 다시 돌리면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "QR을 인쇄할 때 주의할 점이 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "UTM이 붙은 링크는 길어서 QR 모듈이 촘촘해집니다. 인쇄물에서는 가로 2cm 이상, 여백 4모듈을 두고, 오류정정을 Q 이상으로 올리면 스캔이 안정적입니다. QR에는 원본 링크 대신 짧은 주소를 넣는 편이 좋습니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoGrid Lab", "item": "https://monogrid-lab.github.io/tools/" },
+        { "@type": "ListItem", "position": 2, "name": "UTM 링크 · 캠페인 네이밍 · QR 빌더", "item": "https://monogrid-lab.github.io/tools/utm-builder/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#builder">빌더로 건너뛰기</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://monogrid-lab.github.io/tools/" aria-label="MonoGrid Lab 도구 모음">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MonoGrid Lab</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#builder">링크 만들기</a>
+      <a href="#qr">QR</a>
+      <a href="#bulk">일괄 만들기</a>
+      <a href="#rules">UTM 규칙</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">에셋 스토어</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">무료 웹툴 · 설치·회원가입 없음</p>
+      <h1>캠페인 링크는 <span class="hl">규칙대로</span>,<br>QR은 <span class="hl">그 자리에서</span></h1>
+      <p class="lede">홍보할 주소 하나를 넣고 소스·매체·캠페인만 정하면 됩니다. 대소문자와 공백은 자동으로 정리하고, 네이버·카카오·메타·구글 표기는 프리셋으로 채우고, 완성된 링크의 QR은 SVG·PNG로 바로 내려받습니다. 서버로 보내는 값은 없습니다.</p>
+      <ul class="facts">
+        <li>서버 전송 없음</li>
+        <li>채널 프리셋 8종</li>
+        <li>일괄 CSV · QR SVG·PNG</li>
+        <li>모바일 360px 대응</li>
+      </ul>
+      <noscript><p class="hint" style="margin-top:16px;background:#fff6e0;border:1px solid #f1dfb0;border-radius:10px;padding:10px 12px;color:#8a6100">이 도구는 브라우저에서 도는 자바스크립트로 동작합니다. 자바스크립트를 켜면 링크와 QR이 바로 만들어집니다.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="builder">
+    <div class="wrap">
+
+      <div class="preset-bar">
+        <span class="preset-label">채널 프리셋</span>
+        <div class="preset-buttons" id="presetButtons" role="group" aria-label="채널 프리셋"></div>
+        <div class="tools-right">
+          <button type="button" class="btn btn-ghost btn-sm" id="sampleBtn">샘플 채우기</button>
+          <button type="button" class="btn btn-text btn-sm" id="resetBtn">입력 지우기</button>
+        </div>
+      </div>
+      <p class="hint" id="presetNote" style="margin:-8px 0 16px">프리셋은 국내 마케터가 흔히 쓰는 표기입니다. 매체 요율·정책이 아니라 이름 규칙만 채우니 그대로 고쳐 쓰세요.</p>
+
+      <div class="builder-grid">
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>링크와 캠페인 정보</h2>
+            <p>왼쪽 위 주소부터 채우면 결과가 바로 바뀝니다.</p>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>1. 홍보할 페이지</legend>
+            <div class="field">
+              <label for="urlInput">랜딩 주소 <span class="opt">(https:// 없이 넣어도 됩니다)</span></label>
+              <input class="input input-lg input-mono" id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="shop.example.com/sale/winter">
+              <p class="hint" id="urlStatus" role="status" aria-live="polite">주소를 넣으면 형식과 기존 UTM을 확인합니다.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>2. UTM 파라미터</legend>
+            <div class="field">
+              <label for="fSource">utm_source <span class="opt">어디서 왔는가</span></label>
+              <input class="input input-mono" id="fSource" type="text" autocomplete="off" spellcheck="false" placeholder="naver">
+              <p class="hint">채널 이름. 예: naver, kakao, facebook, google, newsletter, offline</p>
+            </div>
+            <div class="field">
+              <label for="fMedium">utm_medium <span class="opt">어떤 방식인가</span></label>
+              <input class="input input-mono" id="fMedium" type="text" autocomplete="off" spellcheck="false" list="mediumList" placeholder="cpc">
+              <datalist id="mediumList">
+                <option value="cpc"></option>
+                <option value="display"></option>
+                <option value="paid_social"></option>
+                <option value="social"></option>
+                <option value="email"></option>
+                <option value="video"></option>
+                <option value="qr"></option>
+                <option value="referral"></option>
+                <option value="organic"></option>
+              </datalist>
+              <p class="hint">유료 검색 cpc · 지면 display · 유료 소셜 paid_social · 메일 email · 인쇄 QR qr</p>
+            </div>
+            <div class="field">
+              <label for="fCampaign">utm_campaign <span class="opt">어떤 캠페인인가</span></label>
+              <input class="input input-mono" id="fCampaign" type="text" autocomplete="off" spellcheck="false" placeholder="202612_naver_cpc_brand">
+              <p class="hint" id="campaignHint">캠페인 이름은 아래 ‘이름 만들기’로 규칙에 맞게 뽑을 수 있습니다.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="fContent">utm_content <span class="opt">선택</span></label>
+                <input class="input input-mono" id="fContent" type="text" autocomplete="off" spellcheck="false" placeholder="main-banner-a">
+                <p class="hint">소재·버튼 구분</p>
+              </div>
+              <div class="field">
+                <label for="fTerm">utm_term <span class="opt">선택</span></label>
+                <input class="input input-mono" id="fTerm" type="text" autocomplete="off" spellcheck="false" placeholder="겨울 니트">
+                <p class="hint">검색 키워드</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>3. 캠페인 이름 만들기</legend>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="nameDate">기준일</label>
+                <input class="input" id="nameDate" type="date">
+              </div>
+              <div class="field">
+                <label for="namePattern">규칙</label>
+                <select class="input" id="namePattern">
+                  <option value="month">월 단위</option>
+                  <option value="quarter">분기 단위</option>
+                  <option value="day">일 단위</option>
+                  <option value="simple">채널+목표만</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="nameObjective">목표</label>
+                <select class="input" id="nameObjective">
+                  <option value="brand">브랜드</option>
+                  <option value="conv">전환</option>
+                  <option value="retarget">리타게팅</option>
+                  <option value="launch">신제품</option>
+                  <option value="always">상시</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="nameDetail">구분어 <span class="opt">(일 단위에서 사용)</span></label>
+                <input class="input input-mono" id="nameDetail" type="text" autocomplete="off" spellcheck="false" placeholder="a">
+              </div>
+              <div class="field">
+                <label>&nbsp;</label>
+                <button type="button" class="btn btn-soft" id="nameApply" style="width:100%">이름 만들어 캠페인에 넣기</button>
+              </div>
+            </div>
+            <p class="hint strong" id="nameResult">예: 202612_naver_cpc_brand</p>
+            <ul class="hint" id="nameIssues" aria-live="polite" style="list-style:none;padding:0;margin:6px 0 0"></ul>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>4. 정규화 옵션</legend>
+            <label class="check" for="optLower">
+              <input type="checkbox" id="optLower" checked>
+              <span>소문자로 통일 <small>Naver와 naver가 보고서에서 갈라지지 않게</small></span>
+            </label>
+            <label class="check" for="optSlug">
+              <input type="checkbox" id="optSlug" checked>
+              <span>공백 → 하이픈(-) <small>%20 대신 짧고 읽기 쉬운 형태로</small></span>
+            </label>
+            <label class="check" for="optEncode">
+              <input type="checkbox" id="optEncode" checked>
+              <span>한글·특수문자 퍼센트 인코딩 <small>주소 표준(RFC 3986)에 맞춰 변환</small></span>
+            </label>
+            <label class="check" for="optReplace">
+              <input type="checkbox" id="optReplace" checked>
+              <span>기존 utm_* 값 덮어쓰기 <small>끄면 원래 값을 남기고 덧붙입니다</small></span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head">
+            <h2>완성된 링크</h2>
+            <p>복사해서 광고 관리자·게시물·인쇄물에 그대로 넣으세요.</p>
+          </div>
+
+          <label class="sr-only" for="linkOut">완성된 UTM 링크</label>
+          <textarea class="link-out" id="linkOut" readonly rows="4" spellcheck="false"></textarea>
+
+          <div class="link-actions">
+            <button type="button" class="btn btn-primary" id="copyBtn">링크 복사</button>
+            <button type="button" class="btn btn-ghost" id="copyCleanBtn">UTM 없는 주소 복사</button>
+            <span class="link-meta" id="lengthMeta">0자</span>
+          </div>
+          <p class="hint" id="copyNote" aria-live="polite" style="margin-top:6px">&nbsp;</p>
+
+          <div class="status" id="resultStatus" role="status" aria-live="polite"><span id="statusText">주소를 넣으면 결과가 바로 바뀝니다.</span></div>
+
+          <table class="param-table">
+            <caption class="sr-only">링크에 붙은 UTM 값</caption>
+            <thead>
+              <tr><th scope="col">파라미터</th><th scope="col">값</th></tr>
+            </thead>
+            <tbody id="paramBody"></tbody>
+          </table>
+
+          <div class="qr-block">
+            <div class="qr-frame" id="qrSvg" aria-live="polite"></div>
+            <div>
+              <p class="qr-meta" id="qrMeta">링크를 만들면 QR이 함께 그려집니다.</p>
+              <div class="qr-controls">
+                <div class="field">
+                  <label for="qrEcc">오류정정</label>
+                  <select class="input" id="qrEcc">
+                    <option value="L">L (가장 작음)</option>
+                    <option value="M" selected>M (기본)</option>
+                    <option value="Q">Q (인쇄 권장)</option>
+                    <option value="H">H (가장 강함)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qrScale">내려받기 크기</label>
+                  <select class="input" id="qrScale">
+                    <option value="6">작게 (6px/모듈)</option>
+                    <option value="8" selected>보통 (8px)</option>
+                    <option value="12">크게 (12px)</option>
+                    <option value="20">인쇄용 (20px)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="qr-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="qrSvgBtn">SVG 내려받기</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="qrPngBtn">PNG 내려받기</button>
+              </div>
+            </div>
+          </div>
+          <div class="qr-error" id="qrError" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="qr">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>인쇄용 QR</h2>
+        <p>지금 만든 링크를 그대로 담습니다. 전단·매장 POP·명함에 넣을 때는 아래 기준을 지키면 스캔이 안정적입니다.</p>
+      </div>
+      <div class="panel">
+        <div class="builder-grid">
+          <div>
+            <div class="qr-frame qr-frame-lg" id="qrBigSvg"></div>
+            <p class="hint" id="qrBigMeta" style="text-align:center">링크를 만들면 큰 QR이 함께 그려집니다.</p>
+            <div class="qr-actions" style="justify-content:center">
+              <button type="button" class="btn btn-primary btn-sm" id="qrBigSvgBtn">SVG 내려받기</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="qrBigPngBtn">PNG 내려받기</button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:15px;margin-bottom:8px">인쇄 기준</h3>
+            <ul class="formula-list" style="font-size:13px">
+              <li><span>최소 크기</span>가로 2cm 이상 (모듈 1개가 1mm 아래로 내려가지 않게)</li>
+              <li><span>여백</span>사방 4모듈(흰 여백)을 반드시 남깁니다</li>
+              <li><span>오류정정</span>인쇄물은 Q 이상, 작은 인쇄는 H</li>
+              <li><span>링크 길이</span>UTM이 길면 모듈이 촘촘해집니다. 짧은 주소로 줄인 뒤 UTM을 붙이세요</li>
+              <li><span>색</span>진한 색 위에 흰색으로 뒤집지 말고, 흰 바탕에 검정 계열을 권장합니다</li>
+            </ul>
+            <p class="hint">자동 오류정정 단계는 링크 길이에 따라 QR 버전(1~40)이 자동으로 올라갑니다. 현재 링크의 버전과 모듈 수는 위 카드에 표시됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bulk">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>일괄 만들기</h2>
+        <p>캠페인이 여러 개라면 표로 붙여넣으세요. 열 순서는 <code>주소, 소스, 매체, 캠페인, 콘텐츠, 키워드</code>이고, 머리글 줄이 있으면 이름으로 알아서 맞춥니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="bulk-tools">
+          <button type="button" class="btn btn-primary" id="bulkBtn">링크 만들기</button>
+          <label class="btn btn-ghost btn-sm" for="bulkFile" style="cursor:pointer">CSV 파일 열기</label>
+          <input class="sr-only" id="bulkFile" type="file" accept=".csv,.txt,text/csv,text/plain">
+          <button type="button" class="btn btn-ghost btn-sm" id="bulkSampleBtn">샘플 5행</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="bulkAddCurrent">지금 링크를 목록에 추가</button>
+          <div class="right">
+            <button type="button" class="btn btn-ghost btn-sm" id="bulkDownload" disabled>결과 CSV 내려받기</button>
+            <button type="button" class="btn btn-text btn-sm" id="bulkClear">비우기</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bulkInput">표 붙여넣기 <span class="opt">(엑셀에서 복사한 탭 구분도 됩니다)</span></label>
+          <textarea class="input input-mono" id="bulkInput" rows="7" spellcheck="false" placeholder="https://shop.example.com/sale/winter,naver,cpc,202612_naver_cpc_brand,main-banner-a,겨울 니트"></textarea>
+        </div>
+
+        <p class="hint" id="bulkSummary" role="status" aria-live="polite" style="margin:10px 0 12px">표를 붙여넣고 <b>링크 만들기</b>를 누르세요. 형식이 틀린 줄은 표에 표시됩니다.</p>
+
+        <div class="table-scroll" id="bulkWrap" hidden>
+          <table class="table bulk-table">
+            <caption class="sr-only">일괄 생성 결과</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col">캠페인</th>
+                <th scope="col">완성된 링크</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody id="bulkBody"></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint" id="bulkScrollHint" hidden>표는 옆으로 밀면 링크와 상태가 모두 보입니다.</p>
+        <p class="empty" id="bulkEmpty">아직 만든 링크가 없습니다. 샘플 5행으로 먼저 확인해 보세요.</p>
+
+        <p class="hint" style="margin-top:12px">샘플 파일: <a href="samples/sample-utm-bulk.csv" download>sample-utm-bulk.csv</a> (가상 주소 5행, 엑셀에서 바로 열림)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>UTM 규칙 다섯 가지</h2>
+        <p>같은 링크라도 이름 규칙이 흔들리면 보고서가 갈라집니다. 이 다섯 가지만 지키면 1년 뒤에도 읽을 수 있습니다.</p>
+      </div>
+
+      <div class="rule-grid">
+        <div class="rule">
+          <span class="tag">규칙 1</span>
+          <h3>소문자와 하이픈만</h3>
+          <p>대문자는 다른 값으로 집계됩니다. 공백 대신 하이픈을 쓰고, 한글은 영문 표기로 바꾸는 편이 안전합니다.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">규칙 2</span>
+          <h3>매체(medium)는 짧은 목록으로</h3>
+          <p>cpc · display · paid_social · email · qr · referral 여섯 개면 대부분의 캠페인을 덮습니다. 채널마다 새 단어를 만들면 비교가 어려워집니다.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">규칙 3</span>
+          <h3>캠페인에 날짜를 붙인다</h3>
+          <p><code>202612_naver_cpc_brand</code>처럼 월이나 분기를 앞에 두면 보고서에서 시간순으로 정렬되고, 같은 이름이 재사용되지 않습니다.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">규칙 4</span>
+          <h3>콘텐츠는 소재, 키워드는 검색어</h3>
+          <p>같은 캠페인에서 배너 A/B를 비교할 때는 콘텐츠에, 검색광고 키워드는 키워드에 넣습니다. 두 값을 섞으면 어느 쪽 효과인지 알 수 없습니다.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">규칙 5</span>
+          <h3>한 링크에 한 번만</h3>
+          <p>이미 UTM이 붙은 링크에 다시 붙이면 같은 파라미터가 두 번 들어갑니다. 이 도구는 기본값으로 기존 값을 덮어씁니다.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">주의</span>
+          <h3>자동 태그와 함께 해석</h3>
+          <p>네이버는 n_media·n_query, 구글은 gclid, 메타는 fbclid를 자동으로 붙입니다. UTM과 자동 태그가 모두 있으면 분석 도구가 어느 쪽을 우선하는지 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="panel formula-panel" style="margin-top:16px">
+        <h3>매체 이름 표기 예시</h3>
+        <div class="table-scroll">
+          <table class="table medium-table">
+            <caption class="sr-only">매체 이름과 쓰임</caption>
+            <thead><tr><th scope="col">매체 값</th><th scope="col">쓰는 곳</th><th scope="col">예시 소스</th></tr></thead>
+            <tbody>
+              <tr><td class="mcode">cpc</td><td>검색·디스플레이 유료 클릭</td><td>naver, google, kakao</td></tr>
+              <tr><td class="mcode">display</td><td>지면·배너 노출</td><td>naver, kakao, adnetwork</td></tr>
+              <tr><td class="mcode">paid_social</td><td>유료 소셜 광고</td><td>facebook, instagram</td></tr>
+              <tr><td class="mcode">social</td><td>자연 소셜 게시</td><td>instagram, blog</td></tr>
+              <tr><td class="mcode">email</td><td>뉴스레터·메일</td><td>newsletter, crm</td></tr>
+              <tr><td class="mcode">video</td><td>영상·유튜브</td><td>youtube</td></tr>
+              <tr><td class="mcode">qr</td><td>오프라인 인쇄물</td><td>offline</td></tr>
+              <tr><td class="mcode">referral</td><td>제휴·링크 교환</td><td>partner</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">표는 관례일 뿐 표준이 아닙니다. 팀에서 이미 쓰는 값이 있으면 그 값을 유지하세요.</p>
+      </div>
+
+      <div class="panel formula-panel" style="margin-top:16px">
+        <h3>3단계 사용법</h3>
+        <ol class="steps" style="margin-top:10px">
+          <li><b>주소 넣기</b> — 홍보할 페이지 주소를 넣습니다. https://가 없으면 자동으로 붙고, 형식이 틀리면 이유를 알려 줍니다.</li>
+          <li><b>채널·캠페인 정하기</b> — 프리셋을 누르면 소스·매체가 채워집니다. 캠페인은 ‘이름 만들기’로 날짜+채널+목표 규칙에 맞게 뽑습니다.</li>
+          <li><b>복사하고 QR 내려받기</b> — 링크를 복사해 광고에 넣고, 인쇄물이면 QR을 SVG·PNG로 받아 배치하세요.</li>
+        </ol>
+        <ul class="formula-list">
+          <li><span>링크 구조</span><code>https://도메인/경로?utm_source=…&amp;utm_medium=…&amp;utm_campaign=…&amp;utm_content=…&amp;utm_term=…#앵커</code></li>
+          <li><span>정규화</span><code>앞뒤 공백 제거 → 소문자 → 공백을 하이픈으로 → 퍼센트 인코딩</code></li>
+          <li><span>덮어쓰기</span><code>기존 utm_* 를 지우고 새 값만 남김 (옵션에서 해제 가능)</code></li>
+          <li><span>QR</span><code>바이트 모드 · 오류정정 L/M/Q/H · 버전 1~40 자동 · 마스크 8종 자동 선택</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+        <p>무엇을 자동으로 처리하고 무엇을 하지 않는지 먼저 확인하세요.</p>
+      </div>
+
+      <details>
+        <summary>UTM 링크가 무엇인가요?</summary>
+        <p>주소 끝에 utm_source·utm_medium·utm_campaign 같은 꼬리표를 붙여, 어느 채널·캠페인에서 들어온 방문인지 분석 도구가 알아볼 수 있게 만든 링크입니다. GA4의 트래픽 획득 보고서가 이 값을 그대로 읽습니다.</p>
+      </details>
+
+      <details>
+        <summary>대소문자를 섞으면 왜 문제가 되나요?</summary>
+        <p>GA4는 utm_source 값의 대소문자를 다른 값으로 봅니다. Naver와 naver가 각각 따로 집계되어 같은 채널이 두 줄로 갈라집니다. 이 도구는 기본값으로 소문자 통일과 공백→하이픈 변환을 켜 두었고, 옵션에서 끌 수 있습니다.</p>
+      </details>
+
+      <details>
+        <summary>한글 캠페인 이름도 쓸 수 있나요?</summary>
+        <p>쓸 수는 있지만 링크 안에서는 %EA%B2%80 같은 퍼센트 인코딩으로 바뀌어 보고서에서 읽기 어렵습니다. 영문·숫자·하이픈 조합(예: 202612_naver_cpc_brand)을 권장하고, 캠페인 이름 점검에서 한글·대문자·공백을 알려 드립니다.</p>
+      </details>
+
+      <details>
+        <summary>이미 UTM이 붙은 링크를 넣으면 어떻게 되나요?</summary>
+        <p>기본값은 기존 utm_* 값을 지우고 새 값으로 바꾸는 것입니다. 옵션을 끄면 기존 값을 남긴 채 덧붙이는데, 같은 파라미터가 두 번 들어가면 분석 도구가 먼저 온 값을 쓰므로 권장하지 않습니다.</p>
+      </details>
+
+      <details>
+        <summary>QR 코드는 어디서 만들어지나요?</summary>
+        <p>외부 QR 서비스나 이미지 API를 부르지 않습니다. 이 페이지에 들어 있는 자바스크립트가 표준 규격대로 직접 계산해 SVG로 그리고, PNG는 브라우저 캔버스로 변환합니다. 링크가 서버로 나가지 않습니다.</p>
+      </details>
+
+      <details>
+        <summary>입력한 링크가 저장되거나 전송되나요?</summary>
+        <p>아니요. 서버도 DB도 없이 정적 파일로만 동작하고 외부로 요청하는 코드가 없습니다. 입력값은 브라우저 메모리에서만 쓰이고 페이지를 닫으면 사라집니다. 남기려면 링크 복사나 CSV 내려받기로 보관하세요.</p>
+      </details>
+
+      <details>
+        <summary>일괄로 몇 개까지 만들 수 있나요?</summary>
+        <p>입력 길이 제한 외에는 개수 제한이 없습니다. 수백 줄도 브라우저에서 바로 처리하며, 결과 표를 CSV로 내려받아 엑셀에서 열 수 있습니다. 줄마다 형식 오류를 표시하므로 잘못된 행만 고쳐 다시 돌리면 됩니다.</p>
+      </details>
+
+      <details>
+        <summary>QR을 인쇄할 때 주의할 점이 있나요?</summary>
+        <p>UTM이 붙은 링크는 길어서 QR 모듈이 촘촘해집니다. 인쇄물에서는 가로 2cm 이상, 여백 4모듈을 두고, 오류정정을 Q 이상으로 올리면 스캔이 안정적입니다. QR에는 원본 링크 대신 짧은 주소를 넣는 편이 좋습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="wrap">
+      <div class="panel cta-panel">
+        <h2>캠페인 링크, 규칙부터 맞추고 시작하세요</h2>
+        <p>한 번 만든 규칙은 다음 캠페인에도 그대로 씁니다. 샘플로 30초만 확인해 보세요.</p>
+        <a class="btn btn-primary" href="#builder">빌더로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section store-sec" id="store">
+    <div class="wrap">
+      <div class="panel store-card">
+        <div>
+          <p class="store-kicker">MonoGrid Studio</p>
+          <h3>캠페인 보고서·상세페이지에 쓸 배경과 3D 아이콘 34점</h3>
+          <p class="store-line">마케터용 상업 에셋 번들입니다. 팔레트 하나로 맞춘 그라데이션·메시 배경 12 · 3D 8 · 라인 아이콘 14점을 텍스트·워터마크 없이 PNG·JPG·SVG로 받습니다.</p>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/holo-glass-mesh-icons" target="_blank" rel="noopener noreferrer">Holo Glass × Mesh US$19</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">스토어 전체 보기</a>
+          <span class="store-note">런칭가 · 정가 US$29 · Gumroad에서 결제·다운로드</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://monogrid-lab.github.io/tools/">MonoGrid Lab 도구 모음</a>
+      <a href="#builder">링크 만들기</a>
+      <a href="#rules">UTM 규칙</a>
+      <a href="#faq">FAQ</a>
+      <a href="samples/sample-utm-bulk.csv" download>샘플 CSV</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">디자인 에셋 (Gumroad)</a>
+    </div>
+    <p>MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. 이 페이지는 정적 파일로만 동작하고, 입력한 주소와 UTM 값, QR 이미지를 서버로 보내지 않습니다.</p>
+    <p class="fine">프리셋은 국내 마케터가 흔히 쓰는 표기이며 각 매체의 공식 규칙이 아닙니다. 샘플 주소는 모두 가상입니다. 최종 업데이트 2026-12-18</p>
+  </div>
+</footer>
+
+<script src="assets/core/qr.js"></script>
+<script src="assets/core/utm.js"></script>
+<script src="assets/core/csv.js"></script>
+<script src="assets/core/presets.js"></script>
+<script src="assets/core/samples.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
