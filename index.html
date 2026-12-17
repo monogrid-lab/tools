@@ -27,14 +27,14 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","name":"MonoGrid Lab","inLanguage":"ko","url":"https://monogrid-lab.github.io/tools/","description":"광고 CSV 리포트 도구 ReportFit, 쇼핑몰 리뷰·정산·가격 분석 도구 리포트 스튜디오, 셀러 마진·손익분기 ROAS 계산기, UTM 링크·캠페인 네이밍·QR 빌더, 코딩 에이전트 세션 기록 도구 Agent Receipts를 모아 둔 무료 웹툴 페이지."},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"다섯 도구 모두 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지 제한 없이 씁니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 준비 중입니다."}},
-  {"@type":"Question","name":"올린 파일이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 다섯 도구 모두 파일을 받는 서버와 DB가 없고, 외부로 요청하는 코드도 없습니다. CSV는 브라우저 메모리에서만 처리되고, 마진 계산기의 입력값과 UTM 빌더의 링크·QR도 화면을 닫으면 사라지며, Agent Receipts의 로그는 내 프로젝트 폴더에만 쌓입니다."}},
-  {"@type":"Question","name":"엑셀 파일(.xlsx)도 되나요?","acceptedAnswer":{"@type":"Answer","text":"CSV·TSV·텍스트만 지원합니다. 엑셀에서 CSV UTF-8로 저장하거나 표를 복사해 붙여넣으면 됩니다."}},
-  {"@type":"Question","name":"회원가입이나 설치가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"필요 없습니다. 링크를 열면 바로 쓰는 웹 페이지이고, 계정·설치·결제 정보를 받지 않습니다."}},
-  {"@type":"Question","name":"어떤 CSV를 준비해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"ReportFit은 날짜와 비용(광고비) 열이 있으면 되고, 리포트 스튜디오는 상품명·별점·리뷰내용 또는 주문·정산·가격 열이 있으면 됩니다. 샘플 CSV를 내려받아 형식을 확인할 수 있습니다."}},
-  {"@type":"Question","name":"고객 이름·연락처가 들어 있는 파일도 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"분석에 쓰지 않는 열은 읽지 않습니다. 리포트 스튜디오는 상품명·별점·작성일·리뷰내용과 주문·정산 숫자 열만 사용합니다. 다만 필요 없는 개인정보 열은 지우고 올리는 편이 안전합니다."}},
-  {"@type":"Question","name":"마진 계산기는 어떤 값을 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"판매가·할인·구매자 배송비, 원가·내가 내는 배송비·포장비·기타비용, 채널 수수료율, 부가세 유형, 건당 광고비면 됩니다. 금액은 부가세 포함으로 넣고, 채널을 고르면 스마트스토어·쿠팡·G마켓·11번가·자사몰 대표 요율이 자동으로 채워집니다. 샘플 3종으로 바로 계산해 볼 수 있습니다."}},
-  {"@type":"Question","name":"UTM 링크와 QR도 만들 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. UTM·QR 빌더에서 홍보할 주소와 채널·캠페인만 넣으면 규칙에 맞는 캠페인 링크가 나오고, 같은 링크의 QR을 SVG·PNG로 내려받습니다. 네이버·카카오·메타·구글 표기 프리셋, 대소문자·공백 정리, 일괄 CSV까지 브라우저 안에서 처리하고 QR은 외부 API 없이 직접 계산합니다."}}
+  {"@type":"Question","name":"다섯 도구 모두 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지 제한 없이 씁니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 $39에 판매 중입니다."}},
+  {"@type":"Question","name":"올린 파일이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 다섯 도구 모두 파일을 받는 서버와 DB가 없습니다. 외부로 요청하는 코드도 없어서 CSV는 브라우저 메모리에서만 읽고 계산한 뒤 페이지를 닫으면 사라지고, Agent Receipts의 로그는 내 프로젝트 폴더에만 쌓입니다. 보관하려면 결과를 직접 내려받아야 합니다."}},
+  {"@type":"Question","name":"회원가입이나 설치가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"필요 없습니다. 링크를 열면 바로 쓰는 웹 페이지이고, 계정·설치 파일·결제 정보를 받지 않습니다. PC 크롬·엣지에서 가장 편하게 동작합니다. Agent Receipts Lite만 개발자용이라 파이썬 3.9 이상이 있으면 zip을 풀어 바로 씁니다."}},
+  {"@type":"Question","name":"엑셀 파일(.xlsx)도 되나요?","acceptedAnswer":{"@type":"Answer","text":"CSV·TSV·텍스트만 지원합니다. 엑셀에서 CSV UTF-8로 저장하거나 표를 복사해 붙여넣기로 넣어 주세요. xlsx 직접 읽기는 다음 업데이트 항목입니다."}},
+  {"@type":"Question","name":"마진 계산기는 어떤 값을 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"판매가·할인·구매자 배송비, 원가·내가 내는 배송비·포장비·기타비용, 채널 수수료율, 부가세 유형, 건당 광고비면 됩니다. 금액은 부가세 포함으로 넣고, 채널을 고르면 스마트스토어·쿠팡·G마켓·11번가·자사몰 대표 요율이 자동으로 채워집니다. 계산기 안의 샘플 3종으로 바로 결과를 볼 수 있습니다."}},
+  {"@type":"Question","name":"UTM 링크와 QR도 만들 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. UTM·QR 빌더에서 홍보할 주소와 채널·캠페인만 넣으면 규칙에 맞는 캠페인 링크가 나오고, 같은 링크의 QR을 SVG·PNG로 내려받습니다. 네이버·카카오·메타·구글 표기 프리셋, 대소문자·공백 정리, 일괄 CSV까지 브라우저 안에서 처리하고 QR은 외부 API 없이 직접 계산합니다."}},
+  {"@type":"Question","name":"어떤 CSV를 준비해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"ReportFit은 날짜와 비용(광고비) 열이 있으면 되고, 매체·캠페인·노출·클릭·전환·매출은 있으면 함께 계산합니다. 리포트 스튜디오는 상품명·별점·리뷰내용(리뷰), 주문일·채널·판매가·수수료(정산), 기준일·상품명·판매처·가격(가격) 열을 씁니다. 샘플 CSV로 형식을 먼저 확인해 보세요."}},
+  {"@type":"Question","name":"고객 이름·연락처가 들어 있는 파일도 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"분석에 쓰지 않는 열은 읽지 않습니다. 리포트 스튜디오는 상품명·별점·작성일·리뷰내용과 주문·정산 숫자 열만 사용합니다. 다만 필요 없는 개인정보 열은 지우고 올리는 편이 안전합니다."}}
  ]}
 ]}
 </script>
@@ -300,7 +300,7 @@
     <h2>자주 묻는 질문</h2>
     <details>
       <summary>다섯 도구 모두 무료인가요?</summary>
-      <p>지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지 제한 없이 씁니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 준비 중입니다.</p>
+      <p>지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지 제한 없이 씁니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 $39에 판매 중입니다.</p>
     </details>
     <details>
       <summary>올린 파일이 서버로 전송되나요?</summary>
