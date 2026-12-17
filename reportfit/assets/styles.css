@@ -442,3 +442,28 @@ svg { display: block; }
   * { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- MonoGrid Studio 디자인 에셋 안내 (무료 도구 → 스토어) ---------- */
+.store-sec { padding-top: 0; }
+.store-wrap { display: block; }
+.store-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 258px;
+  gap: 18px 22px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.store-kicker { font-size: 11.5px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--brand); margin: 0 0 6px; }
+.store-card h3 { font-size: 18px; }
+.store-line { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.store-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.store-actions .btn { text-align: center; }
+.store-note { font-size: 12px; color: var(--muted-2); text-align: center; }
+@media (max-width: 780px) {
+  .store-card { grid-template-columns: 1fr; padding: 20px; }
+}

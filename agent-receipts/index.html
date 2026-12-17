@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴 3종">
+<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴 4종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Receipts — 에이전트가 한 일을 증거로 남기는 무료 로그 도구">
 <meta name="twitter:description" content="도구 호출을 해시 체인으로 기록하고, 로그가 손댔는지 audit으로 검사. 파이썬 파일 하나, 무료 Lite(MIT).">
@@ -99,6 +99,18 @@
   .dl-box p { color:var(--sub); font-size:14px; margin:0 0 16px; }
   .meta { font-size:12.5px; color:#7b8291; margin-top:14px; word-break:break-all; }
   .meta code { background:#f1f3f8; }
+
+  /* MonoGrid Studio 디자인 에셋 안내 */
+  .store-card { background:#101821; color:#eef2f7; border-radius:16px; padding:22px 24px; margin:26px 0 0; display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:16px 20px; align-items:center; }
+  .store-card h3 { font-size:17px; color:#fff; margin:0 0 6px; }
+  .store-card p { color:#b9c6d3; font-size:13.5px; margin:0; }
+  .store-kicker { font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#7fd6c3; margin:0 0 7px; }
+  .store-actions { display:flex; flex-direction:column; gap:8px; }
+  .store-actions .btn { text-align:center; }
+  .store-actions .btn-primary { background:#fff; color:#101821; }
+  .store-actions .btn-ghost { background:transparent; color:#dfe8f5; border-color:rgba(255,255,255,.28); }
+  .store-note { font-size:11.5px; color:#8a97a5; text-align:center; }
+  @media (max-width:700px) { .store-card { grid-template-columns:1fr; padding:18px; } }
 
   details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 16px; margin-bottom:9px; }
   summary { cursor:pointer; font-weight:600; font-size:14.5px; }
@@ -252,6 +264,20 @@ demo.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was e
     </details>
   </section>
 
+  <!-- MonoGrid Studio 디자인 에셋 안내 -->
+  <div class="store-card" id="store">
+    <div>
+      <p class="store-kicker">MonoGrid Studio</p>
+      <h3>개발 문서·블로그에 쓸 다크 배경과 라인 아이콘 34점</h3>
+      <p>Dark Mode SaaS 컬렉션입니다. 코드 스크린샷 뒤에 깔 배경 12 · 크롬 3D 8 · 개발자 라인 아이콘 14점을 텍스트·워터마크 없이 PNG·JPG·SVG로 받습니다.</p>
+    </div>
+    <div class="store-actions">
+      <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/dark-mode-saas" target="_blank" rel="noopener noreferrer">Dark Mode SaaS US$19</a>
+      <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">스토어 전체 보기</a>
+      <span class="store-note">런칭가 · 정가 US$29 · Gumroad에서 결제·다운로드</span>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -262,6 +288,7 @@ demo.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was e
       <a href="../report-studio/">리포트 스튜디오</a>
       <a href="#download">무료 Lite</a>
       <a href="#faq">FAQ</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">디자인 에셋 (Gumroad)</a>
     </div>
     <p>Agent Receipts는 코딩 에이전트 세션의 기록과 무결성 확인을 돕는 개발자 도구입니다. 기록은 판정이 아니며, 최종 확인은 사람이 합니다.</p>
     <p class="fine">Lite는 MIT 라이선스 · 계정·결제 없음 · 최종 업데이트 2026-12-16</p>

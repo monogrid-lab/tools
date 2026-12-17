@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴 3종">
+<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴 4종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="리포트 스튜디오 — 쇼핑몰 리뷰·정산·가격 CSV를 리포트로">
 <meta name="twitter:description" content="리뷰 보이스·채널 정산·경쟁 가격 리포트를 브라우저에서만. 설치·회원가입·서버 전송 없음.">
@@ -213,7 +213,17 @@
   .foot{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px;font-size:12.5px;color:#5c6b7a}
   .foot a{color:#2557d6;text-decoration:none;margin-right:16px}
   .foot p{margin-top:10px;line-height:1.6;max-width:760px}
-  @media print{.guide,.foot{display:none!important}}
+  /* ---------- MonoGrid Studio 디자인 에셋 안내 ---------- */
+  .store-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:16px 20px;align-items:center;margin-top:22px}
+  .store-kicker{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+  .store-card h3{font-size:17px;margin-bottom:6px}
+  .store-line{font-size:13.5px;color:var(--sub)}
+  .store-actions{display:flex;flex-direction:column;gap:8px}
+  .store-actions .btn{text-align:center}
+  .store-note{font-size:11.5px;color:#8a97a5;text-align:center}
+  @media(max-width:780px){.store-card{grid-template-columns:1fr;padding:18px}}
+  @media print{.guide,.foot,.store-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -420,11 +430,25 @@
       <button class="btn small primary" id="pdfBtn">PDF로 저장</button>
     </div>
   </section>
+
+  <!-- MonoGrid Studio 디자인 에셋 안내 -->
+  <div class="store-card" id="store">
+    <div>
+      <p class="store-kicker">MonoGrid Studio</p>
+      <h3>상세페이지·썸네일에 쓸 배경·3D·아이콘 34점</h3>
+      <p class="store-line">셀러용 상업 에셋 번들입니다. 팔레트 하나로 맞춘 배경 12 · 3D 8 · 라인 아이콘 14점을 텍스트·워터마크 없이 PNG·JPG·SVG로 받습니다.</p>
+    </div>
+    <div class="store-actions">
+      <a class="btn primary" href="https://monogridstudiohq.gumroad.com/l/warm-minimal" target="_blank" rel="noopener noreferrer">Warm Minimal US$19</a>
+      <a class="btn" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">스토어 전체 보기</a>
+      <span class="store-note">런칭가 · 정가 US$29 · Gumroad에서 결제·다운로드</span>
+    </div>
+  </div>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <a href="../">전체 도구 보기</a><a href="../reportfit/">ReportFit — 광고 CSV 리포트</a><a href="../agent-receipts/">Agent Receipts</a><a href="#faq">자주 묻는 질문</a>
+    <a href="../">전체 도구 보기</a><a href="../reportfit/">ReportFit — 광고 CSV 리포트</a><a href="../agent-receipts/">Agent Receipts</a><a href="#faq">자주 묻는 질문</a><a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">디자인 에셋 (Gumroad)</a>
     <p>리포트 스튜디오는 쇼핑몰 주문·리뷰·가격 CSV를 브라우저에서만 분석해 리포트로 만드는 도구입니다. 결과는 참고용 계산이며 매출·수익을 보장하지 않습니다.</p>
     <p>샘플 데이터는 가상으로 만든 것이고, 올린 파일은 서버로 전송되지 않습니다. © 2026 MonoGrid Lab · 리포트 스튜디오</p>
   </div>

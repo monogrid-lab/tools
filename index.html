@@ -92,6 +92,23 @@
   summary { cursor:pointer; font-weight:600; font-size:14.5px; }
   details p { margin:9px 0 0; font-size:13.5px; color:#3d4a58; }
 
+  /* MonoGrid Studio 디자인 에셋 안내 (무료 도구 → 스토어) */
+  .store-card { background:#101821; color:#eef2f7; border-radius:18px; padding:26px 28px; display:grid; gap:20px; grid-template-columns:minmax(0,1fr) 236px; align-items:center; }
+  .store-card h3 { font-size:19px; color:#fff; margin:0 0 8px; letter-spacing:-0.01em; }
+  .store-body { min-width:0; }
+  .store-card p { color:#b9c6d3; font-size:14px; margin:0 0 14px; }
+  .store-kicker { font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#8fb0ff; margin:0 0 8px; }
+  .store-chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0; }
+  .store-chips a { display:inline-block; font-size:13px; color:#dfe8f5; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:99px; padding:7px 13px; text-decoration:none; }
+  .store-chips a:hover { background:rgba(255,255,255,.15); border-color:#8fb0ff; color:#fff; }
+  .store-act { display:flex; flex-direction:column; gap:9px; }
+  .store-price { font-size:23px; font-weight:800; color:#fff; }
+  .store-price span { font-size:13px; font-weight:500; color:#9fb0c0; }
+  .store-act .btn { text-align:center; }
+  .store-act .btn-primary { background:#fff; color:#101821; }
+  .store-note { font-size:12px; color:#8a97a5; }
+  @media (max-width:700px) { .store-card { grid-template-columns:1fr; padding:22px; } }
+
   .cta-final { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; margin:40px 0 8px; }
   .cta-final h2 { margin-bottom:6px; }
   .cta-final p { color:var(--sub); font-size:14px; margin:0 0 16px; }
@@ -113,6 +130,7 @@
     </a>
     <nav class="top-links" aria-label="주요 메뉴">
       <a href="#tools">도구 4종</a>
+      <a href="#store">디자인 에셋</a>
       <a href="#samples">샘플 CSV</a>
       <a href="#guide">사용법</a>
       <a href="#faq">FAQ</a>
@@ -209,6 +227,29 @@
     </div>
   </section>
 
+  <section id="store">
+    <h2>도구에 얹을 디자인 에셋</h2>
+    <p class="sub">무료 도구로 만든 리포트·제안서 표지에 바로 쓰는 상업용 에셋 번들입니다. 무료 도구와 별개로 <b>MonoGrid Studio</b>가 Gumroad에서 판매합니다.</p>
+    <div class="store-card">
+      <div class="store-body">
+        <p class="store-kicker">MonoGrid Studio · design assets</p>
+        <h3>팔레트 하나로 맞춘 배경 12 · 3D 8 · 라인 아이콘 14점</h3>
+        <p>컬렉션마다 쓰임이 다릅니다. 텍스트·워터마크·로고 없이 PNG·JPG·SVG로 받아 Figma·Canva·Keynote·PowerPoint에 그대로 넣습니다.</p>
+        <ul class="store-chips">
+          <li><a href="https://monogridstudiohq.gumroad.com/l/corporate-blue" target="_blank" rel="noopener noreferrer">Corporate Blue — 보고서·제안서</a></li>
+          <li><a href="https://monogridstudiohq.gumroad.com/l/warm-minimal" target="_blank" rel="noopener noreferrer">Warm Minimal — 셀러·커머스</a></li>
+          <li><a href="https://monogridstudiohq.gumroad.com/l/dark-mode-saas" target="_blank" rel="noopener noreferrer">Dark Mode SaaS — 개발·제품</a></li>
+          <li><a href="https://monogridstudiohq.gumroad.com/l/holo-glass-mesh-icons" target="_blank" rel="noopener noreferrer">Holo Glass × Mesh — 배너·썸네일</a></li>
+        </ul>
+      </div>
+      <div class="store-act">
+        <span class="store-price">US$19 <span>컬렉션당</span></span>
+        <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad 스토어 열기</a>
+        <span class="store-note">런칭가 · 정가 US$29 · 결제 후 즉시 다운로드</span>
+      </div>
+    </div>
+  </section>
+
   <section id="samples">
     <h2>샘플 CSV 내려받기</h2>
     <p class="sub">전부 가상 데이터입니다. 내려받아 그대로 올리면 결과 화면을 1분 안에 볼 수 있습니다. 계산기에 넣을 숫자가 없다면 <a href="margin-calc/#compare">샘플 3종 한 번에 추가</a>로 바로 볼 수 있습니다.</p>
@@ -286,9 +327,10 @@
       <a href="agent-receipts/">Agent Receipts</a>
       <a href="#samples">샘플 CSV</a>
       <a href="#faq">FAQ</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">디자인 에셋 (Gumroad)</a>
     </div>
     <p>MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. CSV는 브라우저에서만 처리해 리포트로 바꾸고, 마진 계산기 입력값은 화면 밖으로 나가지 않으며, 에이전트 세션은 프로젝트 폴더 안에만 기록합니다. 결과는 참고용 계산이며 매출·수익을 보장하지 않습니다.</p>
-    <p class="fine">파일은 서버로 전송되지 않습니다 · 샘플 데이터는 가상 데이터입니다 · 최종 업데이트 2026-12-16</p>
+    <p class="fine">파일은 서버로 전송되지 않습니다 · 샘플 데이터는 가상 데이터입니다 · 최종 업데이트 2026-12-17</p>
   </div>
 </footer>
 
