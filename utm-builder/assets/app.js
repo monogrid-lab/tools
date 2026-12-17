@@ -214,6 +214,7 @@
     if (filled) {
       el.copyNote.textContent = '붙여넣은 링크의 UTM 값 ' + filled + '개를 입력칸에 채웠습니다.';
     }
+    syncPresetMatch();
     previewName();
     update();
   }
@@ -401,6 +402,7 @@
         btn.className = 'btn btn-soft btn-sm';
         btn.textContent = preset.short;
         btn.setAttribute('data-preset', preset.id);
+        btn.setAttribute('aria-pressed', 'false');
         btn.setAttribute('title', preset.name);
         btn.addEventListener('click', function () { applyPreset(preset); });
         el.presetButtons.appendChild(btn);
@@ -411,14 +413,38 @@
   function applyPreset(preset) {
     el.fSource.value = preset.source;
     el.fMedium.value = preset.medium;
-    var buttons = el.presetButtons.querySelectorAll('button');
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].classList.toggle('btn-primary', buttons[i].getAttribute('data-preset') === preset.id);
-      buttons[i].classList.toggle('btn-soft', buttons[i].getAttribute('data-preset') !== preset.id);
-    }
-    el.presetNote.textContent = preset.name + ' — ' + preset.note;
+    syncPresetMatch();
     previewName();
     update();
+  }
+
+  /* 프리셋 강조·안내를 현재 소스·매체 값에 맞춘다.
+     (샘플 채우기·입력 지우기·직접 입력·UTM 붙여넣기 뒤에도 어긋나지 않게) */
+  function syncPresetMatch() {
+    var src = (el.fSource.value || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+    var med = (el.fMedium.value || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+    var list = MGPRESETS.list;
+    var matched = null;
+    var i;
+    if (src && med) {
+      for (i = 0; i < list.length; i++) {
+        if (list[i].source.toLowerCase() === src && list[i].medium.toLowerCase() === med) { matched = list[i]; break; }
+      }
+    }
+    var buttons = el.presetButtons.querySelectorAll('button');
+    for (i = 0; i < buttons.length; i++) {
+      var on = !!(matched && buttons[i].getAttribute('data-preset') === matched.id);
+      buttons[i].classList.toggle('btn-primary', on);
+      buttons[i].classList.toggle('btn-soft', !on);
+      buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (matched) {
+      el.presetNote.textContent = matched.name + ' — ' + matched.note;
+      el.presetNote.hidden = false;
+    } else {
+      el.presetNote.textContent = '';
+      el.presetNote.hidden = true;
+    }
   }
 
   function fillSample() {
@@ -429,6 +455,7 @@
     el.fCampaign.value = sample.campaign;
     el.fContent.value = sample.content;
     el.fTerm.value = sample.term;
+    syncPresetMatch();
     previewName();
     update();
   }
@@ -440,6 +467,7 @@
     el.fCampaign.value = '';
     el.fContent.value = '';
     el.fTerm.value = '';
+    syncPresetMatch();
     previewName();
     update();
     el.urlInput.focus();
@@ -589,6 +617,10 @@
     }
     el.urlInput.addEventListener('input', onUrlInput);
     el.urlInput.addEventListener('change', onUrlInput);
+    el.fSource.addEventListener('input', syncPresetMatch);
+    el.fSource.addEventListener('change', syncPresetMatch);
+    el.fMedium.addEventListener('input', syncPresetMatch);
+    el.fMedium.addEventListener('change', syncPresetMatch);
     var toggles = [el.optLower, el.optSlug, el.optEncode, el.optReplace];
     for (var j = 0; j < toggles.length; j++) {
       toggles[j].addEventListener('change', update);
