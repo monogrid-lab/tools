@@ -318,6 +318,10 @@ details p { margin-top: 9px; font-size: 13.5px; color: var(--ink-soft); }
 .store-actions { display: flex; flex-direction: column; gap: 8px; }
 .store-actions .btn { text-align: center; }
 .store-note { font-size: 11.5px; color: #6b7280; text-align: center; }
+/* Prompt Guard 로컬 CLI 배너 (Lite $0+ / Pro $19) */
+.cli-banner { margin-bottom: 16px; border-left: 4px solid var(--brand); }
+.cli-banner h3 { font-size: 17.5px; margin-bottom: 6px; }
+.cli-banner .cta-actions { justify-content: flex-start; margin-top: 12px; }
 @media (max-width: 780px) { .store-card { grid-template-columns: 1fr; } }
 @media print { .store-sec { display: none; } }
 
