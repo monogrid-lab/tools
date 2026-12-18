@@ -49,7 +49,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-    background:var(--paper);color:var(--ink);line-height:1.55;font-size:15px}
+    background:var(--paper);color:var(--ink);line-height:1.55;font-size:15px;word-break:keep-all;overflow-wrap:break-word}
   .mono{font-variant-numeric:tabular-nums;font-family:'JetBrains Mono','SF Mono',Consolas,monospace}
 
   /* ---------- header ---------- */
@@ -121,7 +121,7 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media (max-width:760px){.grid2{grid-template-columns:1fr}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
-  .card h3{font-size:15.5px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .card h3{font-size:15.5px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
   .card h3 .hint{font-size:12px;font-weight:400;color:var(--sub)}
 
   .barrow{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
@@ -129,8 +129,17 @@
   .track{background:#edf1f5;border-radius:99px;height:10px;overflow:hidden}
   .fill{display:block;height:100%;border-radius:99px;min-width:2px}
   .barrow .vv{text-align:right;color:var(--sub)}
+  @media (max-width:520px){
+    .barrow{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 48px;gap:4px 8px}
+    .barrow .nm{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+    .barrow .vv{white-space:nowrap}
+  }
 
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 -2px}
   table{width:100%;border-collapse:collapse;font-size:13px}
+  .table-scroll table{width:auto;min-width:100%}
+  .table-scroll td.mono,.table-scroll th{white-space:nowrap}
+  .table-scroll td{white-space:normal}
   th{font-size:12px;color:var(--sub);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
   td{padding:8px;border-bottom:1px solid #eef1f4;vertical-align:top}
   tr:last-child td{border-bottom:none}
@@ -213,7 +222,7 @@
   .faq summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink)}
   .faq details p{margin-top:8px;font-size:13px;color:#3d4a58;line-height:1.65}
   .foot{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px;font-size:12.5px;color:#5c6b7a}
-  .foot a{color:#2557d6;text-decoration:none;margin-right:16px}
+  .foot a{color:#2557d6;text-decoration:none;margin-right:16px;display:inline-block;margin-bottom:4px}
   .foot p{margin-top:10px;line-height:1.6;max-width:760px}
   /* ---------- MonoGrid Studio 디자인 에셋 안내 ---------- */
   .store-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--radius);
@@ -450,7 +459,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <a href="../">전체 도구 보기</a><a href="../reportfit/">ReportFit — 광고 CSV 리포트</a><a href="../ai-cost-calc/">AI 비용 계산기</a><a href="../agent-receipts/">Agent Receipts</a><a href="#faq">자주 묻는 질문</a><a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">디자인 에셋 (Gumroad)</a>
+    <a href="../">전체 도구 보기</a><a href="../reportfit/">ReportFit — 광고 CSV 리포트</a><a href="../ai-cost-calc/">AI 비용 계산기</a><a href="../prompt-guard/">Prompt Guard</a><a href="../agent-receipts/">Agent Receipts</a><a href="#faq">자주 묻는 질문</a><a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">디자인 에셋 (Gumroad)</a>
     <p>리포트 스튜디오는 쇼핑몰 주문·리뷰·가격 CSV를 브라우저에서만 분석해 리포트로 만드는 도구입니다. 결과는 참고용 계산이며 매출·수익을 보장하지 않습니다.</p>
     <p>샘플 데이터는 가상으로 만든 것이고, 올린 파일은 서버로 전송되지 않습니다. © 2026 MonoGrid Lab · 리포트 스튜디오</p>
   </div>
@@ -635,6 +644,8 @@
       }).join('') + labels + '</svg>';
   }
 
+  function wrapTable(html){ return html.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, '</table></div>'); }
+
   function renderCharts(r){
     var h = '';
     if (r.type === 'reviews'){
@@ -682,7 +693,7 @@
           }).join('') + '</tbody></table>' :
           '<p style="font-size:13px;color:var(--sub)">기간 내 뚜렷한 가격 변동이 없었습니다.</p>') + '</div>';
     }
-    $('chartsRow').innerHTML = h;
+    $('chartsRow').innerHTML = wrapTable(h);
   }
 
   function renderTables(r){
@@ -739,7 +750,7 @@
             '<td>' + pill + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     }
-    $('tablesRow').innerHTML = h;
+    $('tablesRow').innerHTML = wrapTable(h);
   }
 
   function renderActions(actions){

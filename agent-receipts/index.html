@@ -40,7 +40,7 @@
 <style>
   :root { --ink:#12141a; --sub:#5b6270; --line:#e6e8ee; --brand:#3b5bdb; --teal:#0e7c6b; --bg:#f7f8fb; --code:#0f172a; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; word-break:keep-all; overflow-wrap:break-word; }
   a { color:var(--brand); }
   .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
   header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:22px; padding-bottom:22px; flex-wrap:wrap; }
@@ -244,6 +244,7 @@ demo.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was e
     <p>파일 하나(<code>agentreceipts_lite.py</code>)와 짧은 README가 든 zip입니다. MIT 라이선스라 회사 안 도구에 넣어도 됩니다.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="agent-receipts-lite-1.0.0.zip" download>agent-receipts-lite-1.0.0.zip (5.2 KB)</a>
+      <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/agent-receipts-lite" target="_blank" rel="noopener noreferrer">Gumroad에서 무료로 받기</a>
       <a class="btn btn-ghost" href="#install">설치 방법</a>
     </div>
     <p class="meta">SHA-256 <code>bfd4f053d99e3e4a25f8f400d059a5f097751d1d9ea8036ae8a7454e06057244</code><br>필요 환경: Python 3.9 이상 · Claude Code(훅 지원) · git은 있으면 변경 파일 목록이 더 정확해집니다.</p>
@@ -302,6 +303,7 @@ demo.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was e
       <a href="../reportfit/">ReportFit</a>
       <a href="../report-studio/">리포트 스튜디오</a>
       <a href="../ai-cost-calc/">AI 비용 계산기</a>
+      <a href="../prompt-guard/">Prompt Guard</a>
       <a href="#download">무료 Lite</a>
       <a href="#faq">FAQ</a>
       <a href="en/" hreflang="en">English</a>

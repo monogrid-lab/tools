@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무료 웹툴 6종 — CSV 리포트·마진/ROAS·UTM·QR·AI 비용 | MonoGrid Lab</title>
-<meta name="description" content="광고 CSV는 광고주 리포트로, 쇼핑몰 CSV는 리뷰·정산·가격 리포트로, 판매가는 마진·손익분기 ROAS로, 캠페인 주소는 UTM·QR로, 토큰 사용량은 AI API 비용으로. 서버 전송 없이 브라우저에서만 도는 무료 도구 6종.">
+<title>무료 웹툴 7종 — CSV 리포트·마진/ROAS·UTM·QR·AI 비용·프롬프트 마스킹 | MonoGrid Lab</title>
+<meta name="description" content="광고 CSV는 광고주 리포트로, 쇼핑몰 CSV는 리뷰·정산·가격 리포트로, 판매가는 마진·손익분기 ROAS로, 캠페인 주소는 UTM·QR로, 토큰은 AI 비용으로, 프롬프트 속 개인정보·API 키는 자리표시자로. 서버 전송 없이 브라우저에서만 도는 무료 도구 7종.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#3b5bdb">
 <link rel="canonical" href="https://monogrid-lab.github.io/tools/">
@@ -12,40 +12,41 @@
 <meta property="og:site_name" content="MonoGrid Lab">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://monogrid-lab.github.io/tools/">
-<meta property="og:title" content="MonoGrid Lab — 무료 웹툴 6종 (CSV 리포트 · 쇼핑몰 분석 · 마진·ROAS · UTM·QR · AI 비용 · 에이전트 검증)">
-<meta property="og:description" content="광고 CSV는 광고주 리포트로, 쇼핑몰 CSV는 리뷰·정산·가격 리포트로, 판매 단가는 마진·손익분기 ROAS로, 캠페인 주소는 UTM 링크와 QR로, 토큰 사용량은 27개 AI 모델 비용 비교로, 코딩 에이전트의 작업은 해시 체인 로그로. 계정도 서버 전송도 없습니다.">
+<meta property="og:title" content="MonoGrid Lab — 무료 웹툴 7종 (CSV 리포트 · 쇼핑몰 분석 · 마진·ROAS · UTM·QR · AI 비용 · 프롬프트 마스킹 · 에이전트 검증)">
+<meta property="og:description" content="광고 CSV는 광고주 리포트로, 쇼핑몰 CSV는 리뷰·정산·가격 리포트로, 판매 단가는 마진·손익분기 ROAS로, 캠페인 주소는 UTM 링크와 QR로, 토큰 사용량은 27개 AI 모델 비용 비교로, 프롬프트 속 개인정보·API 키는 자리표시자로, 코딩 에이전트의 작업은 해시 체인 로그로. 계정도 서버 전송도 없습니다.">
 <meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴 6종">
+<meta property="og:image:alt" content="MonoGrid Lab — 설치 없이 바로 쓰는 무료 웹툴 7종">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MonoGrid Lab — 무료 웹툴 6종">
-<meta name="twitter:description" content="설치·회원가입 없이 CSV만 올리면 리포트가 나오고, 판매 단가로 마진·손익분기 ROAS를 계산하고, UTM 링크와 QR을 만들고, AI API 토큰 비용은 27개 모델로 비교하고, 코딩 에이전트의 작업은 로그로 남습니다. 데이터는 내 컴퓨터 밖으로 나가지 않습니다.">
+<meta name="twitter:title" content="MonoGrid Lab — 무료 웹툴 7종">
+<meta name="twitter:description" content="설치·회원가입 없이 CSV만 올리면 리포트가 나오고, 판매 단가로 마진·손익분기 ROAS를 계산하고, UTM 링크와 QR을 만들고, AI API 토큰 비용은 27개 모델로 비교하고, AI에 붙여넣을 프롬프트 속 개인정보·API 키는 자리표시자로 가리고 원복하며, 코딩 에이전트의 작업은 로그로 남습니다. 데이터는 내 컴퓨터 밖으로 나가지 않습니다.">
 <meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","name":"MonoGrid Lab","inLanguage":"ko","url":"https://monogrid-lab.github.io/tools/","description":"광고 CSV 리포트 도구 ReportFit, 쇼핑몰 리뷰·정산·가격 분석 도구 리포트 스튜디오, 셀러 마진·손익분기 ROAS 계산기, UTM 링크·캠페인 네이밍·QR 빌더, AI API 토큰·모델 비용 계산기, 코딩 에이전트 세션 기록 도구 Agent Receipts를 모아 둔 무료 웹툴 페이지."},
+ {"@type":"WebSite","name":"MonoGrid Lab","inLanguage":"ko","url":"https://monogrid-lab.github.io/tools/","description":"광고 CSV 리포트 도구 ReportFit, 쇼핑몰 리뷰·정산·가격 분석 도구 리포트 스튜디오, 셀러 마진·손익분기 ROAS 계산기, UTM 링크·캠페인 네이밍·QR 빌더, AI API 토큰·모델 비용 계산기, AI 프롬프트 개인정보·API 키 마스킹 도구 Prompt Guard, 코딩 에이전트 세션 기록 도구 Agent Receipts를 모아 둔 무료 웹툴 페이지."},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"여섯 도구 모두 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지, AI 비용 계산기는 모델 27개 비교와 절감 시뮬레이션·CSV·공유 링크까지 제한 없이 씁니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 $39에 판매 중입니다."}},
-  {"@type":"Question","name":"올린 파일이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 여섯 도구 모두 파일을 받는 서버와 DB가 없습니다. 외부로 요청하는 코드도 없어서 CSV는 브라우저 메모리에서만 읽고 계산한 뒤 페이지를 닫으면 사라지고, AI 비용 계산기에 넣은 토큰·단가도 화면 안에서만 쓰이며, Agent Receipts의 로그는 내 프로젝트 폴더에만 쌓입니다. 보관하려면 결과를 직접 내려받아야 합니다."}},
+  {"@type":"Question","name":"일곱 도구 모두 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지, AI 비용 계산기는 모델 27개 비교와 절감 시뮬레이션·CSV·공유 링크까지, Prompt Guard는 카테고리 7종 토글·커스텀 키워드·원복(Unmask)까지 제한 없이 씁니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 $39에 판매 중입니다."}},
+  {"@type":"Question","name":"올린 파일이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 일곱 도구 모두 파일을 받는 서버와 DB가 없습니다. 외부로 요청하는 코드도 없어서 CSV는 브라우저 메모리에서만 읽고 계산한 뒤 페이지를 닫으면 사라지고, AI 비용 계산기에 넣은 토큰·단가, Prompt Guard에 붙여넣은 텍스트와 복원 결과도 화면 안에서만 쓰이며, Agent Receipts의 로그는 내 프로젝트 폴더에만 쌓입니다. 보관하려면 결과를 직접 내려받아야 합니다."}},
   {"@type":"Question","name":"회원가입이나 설치가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"필요 없습니다. 링크를 열면 바로 쓰는 웹 페이지이고, 계정·설치 파일·결제 정보를 받지 않습니다. PC 크롬·엣지에서 가장 편하게 동작합니다. Agent Receipts Lite만 개발자용이라 파이썬 3.9 이상이 있으면 zip을 풀어 바로 씁니다."}},
   {"@type":"Question","name":"엑셀 파일(.xlsx)도 되나요?","acceptedAnswer":{"@type":"Answer","text":"CSV·TSV·텍스트만 지원합니다. 엑셀에서 CSV UTF-8로 저장하거나 표를 복사해 붙여넣기로 넣어 주세요. xlsx 직접 읽기는 다음 업데이트 항목입니다."}},
   {"@type":"Question","name":"마진 계산기는 어떤 값을 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"판매가·할인·구매자 배송비, 원가·내가 내는 배송비·포장비·기타비용, 채널 수수료율, 부가세 유형, 건당 광고비면 됩니다. 금액은 부가세 포함으로 넣고, 채널을 고르면 스마트스토어·쿠팡·G마켓·11번가·자사몰 대표 요율이 자동으로 채워집니다. 계산기 안의 샘플 3종으로 바로 결과를 볼 수 있습니다."}},
   {"@type":"Question","name":"UTM 링크와 QR도 만들 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. UTM·QR 빌더에서 홍보할 주소와 채널·캠페인만 넣으면 규칙에 맞는 캠페인 링크가 나오고, 같은 링크의 QR을 SVG·PNG로 내려받습니다. 네이버·카카오·메타·구글 표기 프리셋, 대소문자·공백 정리, 일괄 CSV까지 브라우저 안에서 처리하고 QR은 외부 API 없이 직접 계산합니다."}},
   {"@type":"Question","name":"어떤 CSV를 준비해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"ReportFit은 날짜와 비용(광고비) 열이 있으면 되고, 매체·캠페인·노출·클릭·전환·매출은 있으면 함께 계산합니다. 리포트 스튜디오는 상품명·별점·리뷰내용(리뷰), 주문일·채널·판매가·수수료(정산), 기준일·상품명·판매처·가격(가격) 열을 씁니다. 샘플 CSV로 형식을 먼저 확인해 보세요."}},
-  {"@type":"Question","name":"고객 이름·연락처가 들어 있는 파일도 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"분석에 쓰지 않는 열은 읽지 않습니다. 리포트 스튜디오는 상품명·별점·작성일·리뷰내용과 주문·정산 숫자 열만 사용합니다. 다만 필요 없는 개인정보 열은 지우고 올리는 편이 안전합니다."}}
+  {"@type":"Question","name":"고객 이름·연락처가 들어 있는 파일도 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"분석에 쓰지 않는 열은 읽지 않습니다. 리포트 스튜디오는 상품명·별점·작성일·리뷰내용과 주문·정산 숫자 열만 사용합니다. 다만 필요 없는 개인정보 열은 지우고 올리는 편이 안전합니다."}},
+  {"@type":"Question","name":"AI에 붙여넣기 전에 개인정보를 가리는 도구도 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. Prompt Guard는 ChatGPT·Claude·Gemini에 문서·로그·코드를 붙여넣기 전에 이메일·전화번호·주민등록번호·카드·계좌·API 키·JWT·IP·커스텀 키워드를 브라우저 안에서만 자동으로 찾아 [EMAIL_1], [API_KEY_1] 같은 자리표시자로 바꿉니다. AI 응답의 자리표시자는 원복(Unmask) 탭에서 원래 값으로 되돌리고, 입력값은 서버로 전송되지 않습니다."}}
  ]}
 ]}
 </script>
 <style>
   :root { --ink:#12141a; --sub:#5b6270; --line:#e6e8ee; --brand:#3b5bdb; --teal:#0e7c6b; --bg:#f7f8fb; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; word-break:keep-all; overflow-wrap:break-word; }
   a { color:var(--brand); }
   .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
   header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:22px; padding-bottom:22px; flex-wrap:wrap; }
-  .brand { display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-0.01em; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-0.01em; color:var(--ink); text-decoration:none; }
   .brand-mark { width:26px; height:26px; border-radius:8px; background:var(--brand); display:inline-block; position:relative; }
   .brand-mark::after { content:""; position:absolute; inset:7px 7px 7px 7px; border-left:3px solid #fff; border-bottom:3px solid #fff; }
   nav.top-links { display:flex; gap:16px; font-size:14px; }
@@ -54,6 +55,8 @@
 
   .hero { padding:34px 0 8px; }
   .hero h1 { font-size:32px; line-height:1.32; letter-spacing:-0.02em; margin:0 0 14px; }
+  br.m-only { display:none; }
+  @media (max-width:620px) { br.m-only { display:block; } }
   .hero h1 .hl { color:var(--brand); }
   .hero p.lede { color:var(--sub); font-size:16px; margin:0 0 22px; max-width:640px; }
   .facts { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 26px; }
@@ -131,7 +134,7 @@
       <span>MonoGrid Lab</span>
     </a>
     <nav class="top-links" aria-label="주요 메뉴">
-      <a href="#tools">도구 6종</a>
+      <a href="#tools">도구 7종</a>
       <a href="#store">디자인 에셋</a>
       <a href="#samples">샘플 CSV</a>
       <a href="#guide">사용법</a>
@@ -143,14 +146,15 @@
 <main class="wrap">
 
   <div class="hero">
-    <h1>매체 CSV는 <span class="hl">광고주 리포트</span>로,<br>캠페인 주소는 <span class="hl">UTM 링크·QR</span>로</h1>
-    <p class="lede">브라우저와 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. CSV를 리포트로 바꾸는 두 도구, 한 건에 얼마 남는지 계산하는 도구, 캠페인 UTM 링크와 QR을 만드는 도구, AI API 토큰 비용을 모델별로 비교하는 도구, 코딩 에이전트가 한 일을 기록으로 남기는 도구 하나입니다. 계정도, 설치도, 파일 전송도 없습니다.</p>
+    <h1>매체 CSV는<br class="m-only"> <span class="hl">광고주 리포트</span>로,<br>캠페인 주소는<br class="m-only"> <span class="hl">UTM 링크·QR</span>로</h1>
+    <p class="lede">브라우저와 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. CSV를 리포트로 바꾸는 두 도구, 한 건에 얼마 남는지 계산하는 도구, 캠페인 UTM 링크와 QR을 만드는 도구, AI API 토큰 비용을 모델별로 비교하는 도구, AI에 붙여넣을 프롬프트 속 개인정보·API 키를 가리는 도구, 코딩 에이전트가 한 일을 기록으로 남기는 도구 하나입니다. 계정도, 설치도, 파일 전송도 없습니다.</p>
     <ul class="facts">
       <li>설치·회원가입 없음</li>
       <li>서버 전송 없음</li>
       <li>샘플로 3분 체험</li>
       <li>PDF·CSV·SVG로 저장</li>
       <li>광고비 한도·UTM 규칙</li>
+      <li>프롬프트 개인정보 마스킹</li>
     </ul>
     <div class="cta-row">
       <a class="btn btn-primary" href="reportfit/">광고 CSV 리포트 만들기</a>
@@ -158,12 +162,13 @@
       <a class="btn btn-ghost" href="margin-calc/">마진·ROAS 계산하기</a>
       <a class="btn btn-ghost" href="utm-builder/">UTM·QR 만들기</a>
       <a class="btn btn-ghost" href="ai-cost-calc/">AI 비용 계산하기</a>
+      <a class="btn btn-ghost" href="prompt-guard/">프롬프트 개인정보 가리기</a>
     </div>
   </div>
 
   <section id="tools">
-    <h2>도구 6종</h2>
-    <p class="sub">여섯 개 모두 같은 원칙으로 만들었습니다 — 서버 없음, 계정 없음, 데이터는 내 컴퓨터 안에서만.</p>
+    <h2>도구 7종</h2>
+    <p class="sub">일곱 개 모두 같은 원칙으로 만들었습니다 — 서버 없음, 계정 없음, 데이터는 내 컴퓨터 안에서만.</p>
     <div class="cards">
       <article class="card">
         <h3>ReportFit</h3>
@@ -265,7 +270,7 @@
 
   <section id="store">
     <h2>도구에 얹을 디자인 에셋</h2>
-    <p class="sub">무료 도구로 만든 리포트·제안서 표지에 바로 쓰는 상업용 에셋 번들입니다. 디자인 에셋 컬렉션 외에 AI 자동화 테마 번들과 Agent Receipts 키트도 같은 스토어에 있습니다. 무료 도구와 별개로 <b>MonoGrid Studio</b>가 Gumroad에서 판매합니다.</p>
+    <p class="sub">무료 도구로 만든 리포트·제안서 표지에 바로 쓰는 상업용 에셋 번들입니다. 디자인 에셋 컬렉션 외에 AI 자동화 테마 번들, Agent Receipts·ReportFit Pro 키트도 같은 스토어에 있습니다. 무료 도구와 별개로 <b>MonoGrid Studio</b>가 Gumroad에서 판매합니다.</p>
     <div class="store-card">
       <div class="store-body">
         <p class="store-kicker">MonoGrid Studio · design assets</p>
@@ -278,6 +283,7 @@
           <li><a href="https://monogridstudiohq.gumroad.com/l/holo-glass-mesh-icons" target="_blank" rel="noopener noreferrer">Holo Glass × Mesh — 배너·썸네일</a></li>
           <li><a href="https://monogridstudiohq.gumroad.com/l/ai-workflow-automation" target="_blank" rel="noopener noreferrer">AI Workflow &amp; Automation — AI·자동화</a></li>
           <li><a href="https://monogridstudiohq.gumroad.com/l/agent-receipts" target="_blank" rel="noopener noreferrer">Agent Receipts — 코딩 에이전트 작업 증명 키트</a></li>
+          <li><a href="https://monogridstudiohq.gumroad.com/l/reportfit-pro" target="_blank" rel="noopener noreferrer">ReportFit Pro — 광고 리포트 CLI</a></li>
         </ul>
       </div>
       <div class="store-act">
@@ -285,6 +291,22 @@
         <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad 스토어 열기</a>
         <span class="store-note">런칭가 · 정가 US$29 · 결제 후 즉시 다운로드</span>
       </div>
+
+      <article class="card">
+        <h3>Prompt Guard</h3>
+        <p class="tagline">AI 프롬프트 → 개인정보·API 키 자동 마스킹</p>
+        <p>ChatGPT·Claude·Gemini에 문서·로그·코드를 붙여넣기 전에 이메일·전화번호·주민등록번호·카드·계좌·API 키·JWT·IP·커스텀 키워드를 브라우저 안에서만 자동으로 찾아 자리표시자로 바꿉니다. AI 응답은 원래 값으로 다시 되돌립니다.</p>
+        <ul>
+          <li>카테고리 토글 7종 — 이메일·전화·주민번호·카드/계좌·API 키·IPv4·커스텀 키워드</li>
+          <li>실시간 마스킹 결과, 탐지 항목 카운트 배지, 원클릭 복사</li>
+          <li>응답 붙여넣기로 원복(Unmask), 같은 값은 같은 자리표시자</li>
+          <li>샘플 2종(회의록·고객 CS / 개발자 로그·.env), 한국어·English</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="prompt-guard/">바로 열기</a>
+          <a class="btn btn-ghost" href="prompt-guard/#how">탐지 규칙</a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -310,18 +332,18 @@
       <li><b>올리기</b> — 파일을 끌어다 놓거나 붙여넣기. 열 이름은 자동으로 인식하고, 못 찾으면 직접 고를 수 있으며 같은 조합은 다음부터 기억합니다.</li>
       <li><b>저장·공유</b> — 결과 화면을 인쇄해 PDF로 저장하거나 요약 CSV를 내려받아 보고서·회의자료에 붙입니다.</li>
     </ol>
-    <p class="fine" style="margin-top:14px">※ 엑셀 파일(.xlsx)은 직접 읽지 못합니다. ※ 마진 계산기는 파일 없이 숫자만 넣으면 되고, 채널 수수료는 정산서에 적힌 실제 요율로 고쳐 쓰면 더 정확합니다. ※ UTM 빌더는 CSV 없이도 주소 한 줄로 링크·QR을 만들고, 여러 캠페인은 표로 붙여넣어 한 번에 처리합니다. ※ 결과는 참고용 계산이며 최종 수치는 각 매체·쇼핑몰의 공식 화면·정산서가 기준입니다.</p>
+    <p class="fine" style="margin-top:14px">※ 엑셀 파일(.xlsx)은 직접 읽지 못합니다. ※ 마진 계산기는 파일 없이 숫자만 넣으면 되고, 채널 수수료는 정산서에 적힌 실제 요율로 고쳐 쓰면 더 정확합니다. ※ UTM 빌더는 CSV 없이도 주소 한 줄로 링크·QR을 만들고, 여러 캠페인은 표로 붙여넣어 한 번에 처리합니다. ※ Prompt Guard는 텍스트를 붙여넣는 즉시 마스킹 결과를 보여 주고, 원복(Unmask) 탭에서 AI 응답의 자리표시자를 원래 값으로 되돌립니다. ※ 결과는 참고용 계산이며 최종 수치는 각 매체·쇼핑몰의 공식 화면·정산서가 기준입니다.</p>
   </section>
 
   <section id="faq">
     <h2>자주 묻는 질문</h2>
     <details>
-      <summary>여섯 도구 모두 무료인가요?</summary>
-      <p>지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지, AI 비용 계산기는 모델 27개 비교와 절감 시뮬레이션·CSV·공유 링크까지 제한 없이 씁니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 $39에 판매 중입니다.</p>
+      <summary>일곱 도구 모두 무료인가요?</summary>
+      <p>지금은 결제 연동 전 데모라 무료로 열려 있습니다. ReportFit은 Free 기준 파일 5개까지, 리포트 스튜디오는 내 파일 1,000행까지 분석하고, 셀러 마진 계산기는 입력·비교·CSV 내려받기까지, UTM·QR 빌더는 링크 생성·일괄 CSV·QR 내려받기까지, AI 비용 계산기는 모델 27개 비교와 절감 시뮬레이션·CSV·공유 링크까지, Prompt Guard는 카테고리 7종 토글·커스텀 키워드·원복(Unmask)까지 제한 없이 씁니다. ReportFit의 ‘Pro 시작하기’는 결제 전이라 기능을 임시로 열어 둡니다. Agent Receipts는 무료 Lite가 MIT 라이선스로 열려 있고, 판정까지 하는 Pro 키트는 $39에 판매 중입니다.</p>
     </details>
     <details>
       <summary>올린 파일이 서버로 전송되나요?</summary>
-      <p>아니요. 여섯 도구 모두 파일을 받는 서버와 DB가 없습니다. 외부로 요청하는 코드도 없어서 CSV는 브라우저 메모리에서만 읽고 계산한 뒤 페이지를 닫으면 사라지고, AI 비용 계산기에 넣은 토큰·단가도 화면 안에서만 쓰이며, Agent Receipts의 로그는 내 프로젝트 폴더에만 쌓입니다. 보관하려면 결과를 직접 내려받아야 합니다.</p>
+      <p>아니요. 일곱 도구 모두 파일을 받는 서버와 DB가 없습니다. 외부로 요청하는 코드도 없어서 CSV는 브라우저 메모리에서만 읽고 계산한 뒤 페이지를 닫으면 사라지고, AI 비용 계산기에 넣은 토큰·단가, Prompt Guard에 붙여넣은 텍스트와 복원 결과도 화면 안에서만 쓰이며, Agent Receipts의 로그는 내 프로젝트 폴더에만 쌓입니다. 보관하려면 결과를 직접 내려받아야 합니다.</p>
     </details>
     <details>
       <summary>회원가입이나 설치가 필요한가요?</summary>
@@ -348,6 +370,10 @@
       <summary>고객 이름·연락처가 들어 있는 파일도 괜찮나요?</summary>
       <p>분석에 쓰지 않는 열은 읽지 않습니다. 리포트 스튜디오는 상품명·별점·작성일·리뷰내용과 주문·정산 숫자 열만 사용합니다. 다만 필요 없는 개인정보 열은 지우고 올리는 편이 안전합니다.</p>
     </details>
+    <details>
+      <summary>AI에 붙여넣기 전에 개인정보를 가리는 도구도 있나요?</summary>
+      <p>네. Prompt Guard는 ChatGPT·Claude·Gemini에 문서·로그·코드를 붙여넣기 전에 이메일·전화번호·주민등록번호·카드·계좌·API 키·JWT·IP·커스텀 키워드를 브라우저 안에서만 자동으로 찾아 [EMAIL_1], [API_KEY_1] 같은 자리표시자로 바꿉니다. AI 응답의 자리표시자는 원복(Unmask) 탭에서 원래 값으로 되돌리고, 입력값은 서버로 전송되지 않습니다.</p>
+    </details>
   </section>
 
   <div class="cta-final">
@@ -359,6 +385,7 @@
       <a class="btn btn-ghost" href="margin-calc/">마진 계산기 열기</a>
       <a class="btn btn-ghost" href="utm-builder/">UTM·QR 빌더 열기</a>
       <a class="btn btn-ghost" href="ai-cost-calc/">AI 비용 계산기 열기</a>
+      <a class="btn btn-ghost" href="prompt-guard/">Prompt Guard 열기</a>
     </div>
   </div>
 
@@ -372,12 +399,13 @@
       <a href="margin-calc/">셀러 마진 계산기</a>
       <a href="utm-builder/">UTM·QR 빌더</a>
       <a href="ai-cost-calc/">AI 비용 계산기</a>
+      <a href="prompt-guard/">Prompt Guard</a>
       <a href="agent-receipts/">Agent Receipts</a>
       <a href="#samples">샘플 CSV</a>
       <a href="#faq">FAQ</a>
       <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">디자인 에셋 (Gumroad)</a>
     </div>
-    <p>MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. CSV는 브라우저에서만 처리해 리포트로 바꾸고, 마진 계산기 입력값과 UTM 빌더의 링크·QR, AI 비용 계산기의 토큰 입력값은 화면 밖으로 나가지 않으며, 에이전트 세션은 프로젝트 폴더 안에만 기록합니다. 결과는 참고용 계산이며 매출·수익을 보장하지 않습니다.</p>
+    <p>MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. CSV는 브라우저에서만 처리해 리포트로 바꾸고, 마진 계산기 입력값과 UTM 빌더의 링크·QR, AI 비용 계산기의 토큰 입력값, Prompt Guard에 붙여넣은 프롬프트와 복원 결과는 화면 밖으로 나가지 않으며, 에이전트 세션은 프로젝트 폴더 안에만 기록합니다. 결과는 참고용 계산이며 매출·수익을 보장하지 않습니다.</p>
     <p class="fine">파일은 서버로 전송되지 않습니다 · 샘플 데이터는 가상 데이터입니다 · 최종 업데이트 2026-12-18</p>
   </div>
 </footer>

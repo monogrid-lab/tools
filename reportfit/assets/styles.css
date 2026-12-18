@@ -201,8 +201,8 @@ svg { display: block; }
 
 /* ---------- 워크스페이스 ---------- */
 .workspace-section { padding-bottom: 96px; }
-.ws { display: grid; gap: 16px; }
-.ws-card { padding: 20px; }
+.ws { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.ws-card { padding: 20px; min-width: 0; }
 .ws-head { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
 .ws-title { font-size: 15.5px; font-weight: 720; display: flex; align-items: center; gap: 9px; }
 .ws-num {
@@ -294,7 +294,7 @@ svg { display: block; }
 .empty-art { display: grid; place-items: center; margin-bottom: 10px; }
 .empty strong { color: var(--ink-2); }
 
-.results { display: grid; gap: 16px; }
+.results { display: grid; gap: 16px; min-width: 0; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 12px; }
 .kpi {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
@@ -309,7 +309,7 @@ svg { display: block; }
 .delta.down { color: var(--danger); }
 .delta.flat { color: var(--muted-2); }
 
-.table-wrap { overflow-x: auto; margin: 0 -4px; }
+.table-wrap { overflow-x: auto; margin: 0 -4px; max-width: 100%; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 13.2px; font-variant-numeric: tabular-nums; }
 .data-table th {
   text-align: right; font-size: 12px; font-weight: 650; color: var(--muted);
@@ -398,7 +398,7 @@ svg { display: block; }
   display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start;
 }
 .foot-brand p { color: var(--muted); font-size: 13px; margin-top: 6px; }
-.foot-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--muted); }
 .foot-links a:hover { color: var(--ink); }
 .foot-fine { max-width: var(--max); margin: 22px auto 0; padding: 0 24px; color: var(--muted-2); font-size: 12px; display: grid; gap: 4px; }
 
@@ -445,7 +445,7 @@ svg { display: block; }
 
 /* ---------- MonoGrid Studio 디자인 에셋 안내 (무료 도구 → 스토어) ---------- */
 .store-sec { padding-top: 0; }
-.store-wrap { display: block; }
+.store-wrap { display: grid; gap: 14px; }
 .store-card {
   background: var(--surface);
   border: 1px solid var(--line);
