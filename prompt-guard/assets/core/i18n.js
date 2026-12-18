@@ -164,6 +164,11 @@ var MGI18N = (function () {
       "store.line": "검증 테스트 121개가 포함된 키트입니다. 종료코드·테스트 결과·파일 트리 해시가 모두 맞아야 완료로 인정하고, 아니면 실패 사유를 리포트합니다. 풀 ZIP과 라이트 버전을 함께 받습니다.",
       "store.all": "스토어 전체 보기",
       "store.note": "$39 · Gumroad에서 결제·다운로드",
+      "cli.kicker": "MonoGrid Studio · Prompt Guard 로컬 CLI",
+      "cli.title": "웹툴 말고 터미널에서도 — 로컬 CLI 패키지",
+      "cli.line": "파일·폴더·파이프의 .env와 로그를 한 명령으로 마스킹하고, AI 응답의 자리표시자는 저장한 복원맵으로 되돌립니다. Python 3.8+ 표준 라이브러리만 쓰고 네트워크 요청이 없는 로컬 CLI입니다.",
+      "cli.pro": "Prompt Guard Pro ($19 · Git pre-commit 훅·암호화 복원맵)",
+      "cli.lite": "Prompt Guard Lite ($0+)",
       "tools.title": "MonoGrid Lab 형제 도구",
       "tools.desc": "같은 원칙(브라우저 안에서 끝나고 입력이 서버로 가지 않음)으로 만든 무료 도구입니다.",
       "tool.reportfit.name": "ReportFit",
@@ -192,7 +197,7 @@ var MGI18N = (function () {
       "foot.aicostcalc": "AI 비용 계산기",
       "foot.agentreceipts": "Agent Receipts",
       "footer.text": "MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. 이 페이지는 정적 파일로만 동작하고, 입력한 텍스트와 마스킹·복원 결과를 서버로 보내거나 저장하지 않습니다.",
-      "footer.fine": "샘플 데이터는 모두 가상의 더미입니다. 자동 탐지는 참고용이며 민감정보 보호를 보장하지 않습니다. 최종 업데이트 2026-12-18"
+      "footer.fine": "샘플 데이터는 모두 가상의 더미입니다. 자동 탐지는 참고용이며 민감정보 보호를 보장하지 않습니다. 최종 업데이트 2026-12-19"
     },
 
     en: {
@@ -357,6 +362,11 @@ var MGI18N = (function () {
       "store.line": "The kit includes 121 verification tests. A task counts as done only when the exit code, test results, and file tree hash all match; otherwise you get a failure report. You receive the full ZIP and the Lite version together.",
       "store.all": "Browse the store",
       "store.note": "$39 · Pay and download on Gumroad",
+      "cli.kicker": "MonoGrid Studio · Prompt Guard local CLI",
+      "cli.title": "Prefer the terminal? — local CLI packages",
+      "cli.line": "Mask .env files and logs across files, folders and pipes in one command, then restore placeholders in the AI reply from a saved restore map. A local CLI that uses only the Python 3.8+ standard library and makes no network requests.",
+      "cli.pro": "Prompt Guard Pro ($19 · Git pre-commit hook · encrypted restore map)",
+      "cli.lite": "Prompt Guard Lite ($0+)",
       "tools.title": "MonoGrid Lab sibling tools",
       "tools.desc": "Free tools built on the same principle: they finish inside your browser and never send your input to a server.",
       "tool.reportfit.name": "ReportFit",
@@ -385,7 +395,7 @@ var MGI18N = (function () {
       "foot.aicostcalc": "AI Cost Calculator",
       "foot.agentreceipts": "Agent Receipts",
       "footer.text": "MonoGrid Lab builds free tools that finish inside your computer. This page runs as static files and never sends or stores your text, masked result, or restored text on a server.",
-      "footer.fine": "All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-18"
+      "footer.fine": "All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-19"
     }
   };
 
