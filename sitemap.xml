@@ -1,58 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  MonoGrid Lab 무료 웹툴 — XML 사이트맵
-  라이브: https://monogrid-lab.github.io/tools/sitemap.xml
-  배포 위치: monogrid-lab/tools 저장소 루트(사이트 루트 = /tools/), GitHub Pages 가 그대로 서빙합니다.
-  갱신 규칙: 페이지를 새로 배포하면 <url> 한 건을 추가하고 lastmod 를 실제 배포일(YYYY-MM-DD)로 적습니다.
-  lastmod 근거: monogrid-lab/tools 커밋 날짜(2026-12-18 기준, deploy/side-hustle-apps 로그와 동일).
-  대상 확인: 2026-12-18 01:15 일곱 주소 — 6페이지 라이브 200, /agent-receipts/en/ 은 같은 날 배포.
-  영문: /agent-receipts/ ↔ /agent-receipts/en/ 은 <url> 양쪽에 xhtml:link 로 상호 hreflang 을 넣었습니다(한쪽만이면 무시됨).
--->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://monogrid-lab.github.io/tools/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>1.0</priority>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/reportfit/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/report-studio/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/margin-calc/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/utm-builder/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/ai-cost-calc/</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/prompt-guard/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/agent-receipts/</loc>
     <lastmod>2026-12-19</lastmod>
@@ -61,7 +43,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/agent-receipts/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/agent-receipts/"/>
   </url>
-
   <url>
     <loc>https://monogrid-lab.github.io/tools/agent-receipts/en/</loc>
     <lastmod>2026-12-18</lastmod>
@@ -70,22 +51,4 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/agent-receipts/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/agent-receipts/"/>
   </url>
-
-  <!--
-  ── 사이트 전체 영문 랜딩(/tools/en/)을 만들 때만 아래 주석을 풀어 쓰십시오 ──────────────
-  global-launch-posts.md §1-1 (A)안대로 /en/ 을 배포하면,
-  ① 해당 <url> 의 lastmod 를 실제 배포일로 바꾸고
-  ② 한국어 페이지 <url> 안에도 xhtml:link 로 상호 hreflang 을 함께 넣습니다.
-  (한쪽만 넣으면 Search Console 이 "다른 언어 페이지 없음"으로 무시합니다.)
-
-  <url>
-    <loc>https://monogrid-lab.github.io/tools/en/</loc>
-    <lastmod>YYYY-MM-DD</lastmod>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/en/"/>
-  </url>
-  ────────────────────────────────────────────────────────────────────────────
-  -->
 </urlset>
