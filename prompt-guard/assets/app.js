@@ -302,16 +302,21 @@
     }
   }
 
+  function initialLang() {
+    return document.documentElement.getAttribute("data-ui-lang") === "en" ? "en" : "ko";
+  }
+
   function init() {
     bindEvents();
     var boxIds = ["catEmail", "catPhone", "catRrn", "catFinance", "catSecret", "catIp", "catKeyword"];
     for (var i = 0; i < boxIds.length; i++) {
       if (el(boxIds[i])) { el(boxIds[i]).checked = true; }
     }
-    el("inputText").value = MGSAMPLES.meeting.ko;
-    el("customKeywords").value = MGSAMPLES.keywords.meeting.ko;
+    var start = initialLang();
+    el("inputText").value = MGSAMPLES.meeting[start];
+    el("customKeywords").value = MGSAMPLES.keywords.meeting[start];
     setTab("mask");
-    applyLang("ko");
+    applyLang(start);
   }
 
   init();

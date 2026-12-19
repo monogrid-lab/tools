@@ -24,16 +24,49 @@
     <loc>https://monogrid-lab.github.io/tools/utm-builder/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/utm-builder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/utm-builder/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/utm-builder/"/>
+  </url>
+  <url>
+    <loc>https://monogrid-lab.github.io/tools/utm-builder/en/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/utm-builder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/utm-builder/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/utm-builder/"/>
   </url>
   <url>
     <loc>https://monogrid-lab.github.io/tools/ai-cost-calc/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/ai-cost-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/ai-cost-calc/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/ai-cost-calc/"/>
+  </url>
+  <url>
+    <loc>https://monogrid-lab.github.io/tools/ai-cost-calc/en/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/ai-cost-calc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/ai-cost-calc/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/ai-cost-calc/"/>
   </url>
   <url>
     <loc>https://monogrid-lab.github.io/tools/prompt-guard/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/prompt-guard/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/prompt-guard/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/prompt-guard/"/>
+  </url>
+  <url>
+    <loc>https://monogrid-lab.github.io/tools/prompt-guard/en/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/prompt-guard/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/prompt-guard/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/prompt-guard/"/>
   </url>
   <url>
     <loc>https://monogrid-lab.github.io/tools/agent-receipts/</loc>

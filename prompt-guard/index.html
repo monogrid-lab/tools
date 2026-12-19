@@ -10,6 +10,9 @@
 <meta name="author" content="MonoGrid Lab">
 <meta name="theme-color" content="#3b5bdb">
 <link rel="canonical" href="https://monogrid-lab.github.io/tools/prompt-guard/">
+<link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/prompt-guard/">
+<link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/prompt-guard/en/">
+<link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/prompt-guard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoGrid Lab">
 <meta property="og:locale" content="ko_KR">
@@ -396,10 +399,11 @@
   <section class="section final-cta">
     <div class="wrap">
       <div class="panel cta-panel">
-        <h2 data-i18n="cta.title">AI에 붙여넣기 전에, 한 번 더 가리세요</h2>
-        <p data-i18n="cta.p">마스킹 결과를 AI에 보내기 전에 원문이 섞여 있지 않은지 한 번 더 확인하세요. 코딩 에이전트가 ‘완료’라고 할 때 그 작업을 증거로 남기는 도구는 Agent Receipts입니다.</p>
+        <h2 data-i18n="cta.title">터미널에서도 같은 규칙으로 가리세요 — Prompt Guard CLI</h2>
+        <p data-i18n="cta.p">웹툴은 브라우저 안에서, CLI는 .env와 로그 파일을 한 명령으로 마스킹합니다. 무료 Lite로 먼저 써 보고, Pro에서 Git pre-commit 훅과 암호화 복원맵을 더하세요.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/agent-receipts" target="_blank" rel="noopener noreferrer" data-i18n="cta.primary">Agent Receipts 보기 — $39</a>
+          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-pro" target="_blank" rel="noopener noreferrer" data-i18n="cta.primary">Prompt Guard Pro 보기 — $19</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-lite" target="_blank" rel="noopener noreferrer" data-i18n="cta.lite">Prompt Guard Lite ($0+)</a>
           <a class="btn btn-ghost" href="#tool" data-i18n="cta.back">마스킹 도구로 돌아가기</a>
         </div>
       </div>
@@ -408,24 +412,18 @@
 
   <section class="section store-sec" id="store">
     <div class="wrap">
-      <div class="panel cli-banner" id="cli">
-        <p class="store-kicker" data-i18n="cli.kicker">MonoGrid Studio · Prompt Guard 로컬 CLI</p>
-        <h3 data-i18n="cli.title">웹툴 말고 터미널에서도 — 로컬 CLI 패키지</h3>
-        <p class="store-line" data-i18n="cli.line">파일·폴더·파이프의 .env와 로그를 한 명령으로 마스킹하고, AI 응답의 자리표시자는 저장한 복원맵으로 되돌립니다. Python 3.8+ 표준 라이브러리만 쓰고 네트워크 요청이 없는 로컬 CLI입니다.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-pro" target="_blank" rel="noopener noreferrer" data-i18n="cli.pro">Prompt Guard Pro ($19 · Git pre-commit 훅·암호화 복원맵)</a>
-          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-lite" target="_blank" rel="noopener noreferrer" data-i18n="cli.lite">Prompt Guard Lite ($0+)</a>
-        </div>
+      <div class="section-head">
+        <h2 data-i18n="store.relatedTitle">함께 쓰면 좋은 것</h2>
+        <p data-i18n="store.relatedDesc">같은 MonoGrid Studio가 만든 도구와 스토어 상품입니다.</p>
       </div>
-
       <div class="panel store-card">
         <div>
-          <p class="store-kicker" data-i18n="store.kicker">MonoGrid Studio · Agent Receipts</p>
-          <h3 data-i18n="store.title">Claude Code의 ‘완료’를 증거로 검증하는 파이썬 툴 ($39)</h3>
-          <p class="store-line" data-i18n="store.line">검증 테스트 121개가 포함된 키트입니다. 종료코드·테스트 결과·파일 트리 해시가 모두 맞아야 완료로 인정하고, 아니면 실패 사유를 리포트합니다. 풀 ZIP과 라이트 버전을 함께 받습니다.</p>
+          <p class="store-kicker" data-i18n="store.kicker">함께 쓰면 좋은 것 · MonoGrid Studio</p>
+          <h3 data-i18n="store.title">AI 코딩 에이전트의 ‘완료’를 증명하는 Agent Receipts ($39)</h3>
+          <p class="store-line" data-i18n="store.line">Claude Code 훅에 붙어 도구 호출을 해시 체인으로 기록하고, 종료코드·테스트 결과·파일 트리 해시로 완료를 검증하는 키트입니다. 검증 테스트 121개와 라이트 버전을 함께 받습니다.</p>
         </div>
         <div class="store-actions">
-          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/agent-receipts" target="_blank" rel="noopener noreferrer">Agent Receipts · $39</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/agent-receipts" target="_blank" rel="noopener noreferrer">Agent Receipts · $39</a>
           <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="store.all">스토어 전체 보기</a>
           <span class="store-note" data-i18n="store.note">$39 · Gumroad에서 결제·다운로드</span>
         </div>
@@ -487,6 +485,7 @@
       <a href="../ai-cost-calc/" data-i18n="foot.aicostcalc">AI 비용 계산기</a>
       <a href="../agent-receipts/" data-i18n="foot.agentreceipts">Agent Receipts</a>
       <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">에셋 스토어</a>
+      <a href="en/" hreflang="en">English</a>
     </div>
     <p data-i18n="footer.text">MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. 이 페이지는 정적 파일로만 동작하고, 입력한 텍스트와 마스킹·복원 결과를 서버로 보내거나 저장하지 않습니다.</p>
     <p class="fine" data-i18n="footer.fine">샘플 데이터는 모두 가상의 더미입니다. 자동 탐지는 참고용이며 민감정보 보호를 보장하지 않습니다. 최종 업데이트 2026-12-19</p>

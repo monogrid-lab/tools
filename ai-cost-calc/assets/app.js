@@ -485,7 +485,12 @@
     });
   }
 
+  function initialLang() {
+    return document.documentElement.getAttribute("data-ui-lang") === "en" ? "en" : "ko";
+  }
+
   function init() {
+    state.uiLang = initialLang();
     populateModelSelects();
     bindEvents();
     var decoded = null;

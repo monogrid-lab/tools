@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM Link Builder — UTM Links, Naming and QR | MonoGrid Lab</title>
+<meta name="description" content="Build UTM campaign links with Naver, Kakao, Meta and Google presets, campaign naming rules, bulk CSV and an instant QR code (SVG, PNG). Free, no sign-up.">
+<meta name="keywords" content="UTM builder, UTM link generator, utm_source, utm_medium, utm_campaign, campaign naming, GA4 traffic attribution, QR code generator, ad link builder, marketing links">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MonoGrid Lab">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://monogrid-lab.github.io/tools/utm-builder/en/">
+<link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/utm-builder/en/">
+<link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/utm-builder/">
+<link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/utm-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoGrid Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:url" content="https://monogrid-lab.github.io/tools/utm-builder/en/">
+<meta property="og:title" content="UTM Link Builder · Campaign Naming · QR — MonoGrid Lab">
+<meta property="og:description" content="Enter a URL and source, medium and campaign to get a rule-compliant UTM link and QR code. Channel presets, bulk CSV, case and space normalization. Nothing is uploaded.">
+<meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MonoGrid Lab — free web tools that need no install">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UTM Link Builder · Campaign Naming · QR — MonoGrid Lab">
+<meta name="twitter:description" content="Build UTM links with Naver, Kakao, Meta and Google presets, then download the QR as SVG or PNG. Bulk CSV included. Free.">
+<meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "UTM Link Builder · Campaign Naming · QR",
+   "url": "https://monogrid-lab.github.io/tools/utm-builder/en/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web browser (Chrome, Edge, Safari)",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "A free browser tool that adds utm_source, utm_medium, utm_campaign, utm_content and utm_term to a URL, validates it, normalizes case and spaces, builds bulk CSV links and generates a QR code (SVG/PNG) in the browser.",
+   "featureList": [
+    "Single-link UTM generation with five UTM parameters",
+    "Presets for Naver, Kakao, Meta, Google, YouTube, newsletter and offline QR",
+    "URL format and domain checks with an option to overwrite existing UTM values",
+    "Normalization options for case, spaces and percent-encoding",
+    "Campaign name rule builder and checks (uppercase, spaces, date prefix)",
+    "Bulk CSV generation and result CSV download",
+    "Pure JavaScript QR generation with SVG and PNG download",
+    "Browser-local processing with no server upload"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "MonoGrid Lab"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a UTM link?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A link with tags like utm_source, utm_medium and utm_campaign appended so analytics tools can tell which channel and campaign a visit came from. GA4 traffic acquisition reports read these values directly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does letter case matter?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GA4 treats utm_source values case-sensitively. Naver and naver count separately, splitting one channel into two rows. This tool turns on lowercase and space-to-hyphen conversion by default; you can turn them off in the options."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use non-English campaign names?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can, but they turn into percent-encoding like %EA%B2%80 inside the link and are hard to read in reports. Use letters, digits and hyphens (e.g. 202612_naver_cpc_brand); the campaign name check flags non-ASCII characters, uppercase and spaces."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens if I paste a link that already has UTM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By default the existing utm_* values are removed and replaced with the new ones. Turn the option off to keep the old values and append — not recommended, because analytics tools use the first value when a parameter appears twice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is the QR code generated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No external QR service or image API is called. JavaScript on this page computes the standard code and draws it as SVG; PNG is converted with the browser canvas. The link never leaves the page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my link stored or sent anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The page is static files only, with no server, database or outbound request code. Input stays in browser memory and disappears when you close the page. To keep a link, copy it or download the CSV."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many links can I build in bulk?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no count limit beyond input length. Hundreds of rows run in the browser and the result table downloads as CSV for Excel. Format errors are marked per row so you can fix only the bad ones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Any tips for printing the QR code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "UTM links are long, so QR modules get dense. For print, keep it at least 2 cm wide with a 4-module quiet zone and error correction Q or higher for reliable scans. A short URL before the UTM tags works better in QR codes."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MonoGrid Lab",
+     "item": "https://monogrid-lab.github.io/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "UTM Link Builder · Campaign Naming · QR",
+     "item": "https://monogrid-lab.github.io/tools/utm-builder/en/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#builder">Skip to the builder</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://monogrid-lab.github.io/tools/" aria-label="MonoGrid Lab tools">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MonoGrid Lab</span>
+    </a>
+    <nav class="nav-links" aria-label="Main menu">
+      <a href="#builder">Build link</a>
+      <a href="#qr">QR</a>
+      <a href="#bulk">Bulk builder</a>
+      <a href="#rules">UTM rules</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free web tool · no install, no sign-up</p>
+      <h1>Campaign links <span class="hl">by the rules</span>,<br>and a QR code <span class="hl">on the spot</span></h1>
+      <p class="lede">Paste the URL you want to promote and set the source, medium and campaign. Case and spaces are cleaned up automatically, Naver, Kakao, Meta and Google conventions come from presets, and the finished link's QR code downloads as SVG or PNG right away. Nothing is sent to a server.</p>
+      <ul class="facts">
+        <li>No server upload</li>
+        <li>8 channel presets</li>
+        <li>Bulk CSV · QR SVG & PNG</li>
+        <li>Works on 360px mobile</li>
+      </ul>
+      <noscript><p class="hint" style="margin-top:16px;background:#fff6e0;border:1px solid #f1dfb0;border-radius:10px;padding:10px 12px;color:#8a6100">This tool runs on JavaScript in your browser. Turn JavaScript on and the link and QR code are built right away.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="builder">
+    <div class="wrap">
+
+      <div class="preset-bar">
+        <span class="preset-label">Channel presets</span>
+        <div class="preset-buttons" id="presetButtons" role="group" aria-label="Channel presets"></div>
+        <div class="tools-right">
+          <button type="button" class="btn btn-ghost btn-sm" id="sampleBtn">Fill sample</button>
+          <button type="button" class="btn btn-text btn-sm" id="resetBtn">Clear fields</button>
+        </div>
+      </div>
+      <div style="margin:-8px 0 16px">
+        <p class="hint" id="presetNote" style="margin:0" aria-live="polite" hidden></p>
+        <p class="hint" style="margin:0">Presets use the naming conventions many domestic marketers use. They only fill naming rules, not media rates or policies — edit them freely.</p>
+      </div>
+
+      <div class="builder-grid">
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Link and campaign details</h2>
+            <p>Start from the URL at the top and the result updates immediately.</p>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>1. Page to promote</legend>
+            <div class="field">
+              <label for="urlInput">Landing URL <span class="opt">(https:// is optional)</span></label>
+              <input class="input input-lg input-mono" id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="shop.example.com/sale/winter">
+              <p class="hint" id="urlStatus" role="status" aria-live="polite">Enter a URL to check its format and any existing UTM values.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>2. UTM parameters</legend>
+            <div class="field">
+              <label for="fSource">utm_source <span class="opt">where visitors come from</span></label>
+              <input class="input input-mono" id="fSource" type="text" autocomplete="off" spellcheck="false" placeholder="naver">
+              <p class="hint">Channel name. e.g. naver, kakao, facebook, google, newsletter, offline</p>
+            </div>
+            <div class="field">
+              <label for="fMedium">utm_medium <span class="opt">how it is delivered</span></label>
+              <input class="input input-mono" id="fMedium" type="text" autocomplete="off" spellcheck="false" list="mediumList" placeholder="cpc">
+              <datalist id="mediumList">
+                <option value="cpc"></option>
+                <option value="display"></option>
+                <option value="paid_social"></option>
+                <option value="social"></option>
+                <option value="email"></option>
+                <option value="video"></option>
+                <option value="qr"></option>
+                <option value="referral"></option>
+                <option value="organic"></option>
+              </datalist>
+              <p class="hint">Paid search cpc · display ads display · paid social paid_social · email · print QR qr</p>
+            </div>
+            <div class="field">
+              <label for="fCampaign">utm_campaign <span class="opt">which campaign</span></label>
+              <input class="input input-mono" id="fCampaign" type="text" autocomplete="off" spellcheck="false" placeholder="202612_naver_cpc_brand">
+              <p class="hint" id="campaignHint">You can generate a campaign name from the rules in “Build a name” below.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="fContent">utm_content <span class="opt">optional</span></label>
+                <input class="input input-mono" id="fContent" type="text" autocomplete="off" spellcheck="false" placeholder="main-banner-a">
+                <p class="hint">Creative or button variant</p>
+              </div>
+              <div class="field">
+                <label for="fTerm">utm_term <span class="opt">optional</span></label>
+                <input class="input input-mono" id="fTerm" type="text" autocomplete="off" spellcheck="false" placeholder="winter knit">
+                <p class="hint">Search keyword</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>3. Build a campaign name</legend>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="nameDate">Reference date</label>
+                <input class="input" id="nameDate" type="date">
+              </div>
+              <div class="field">
+                <label for="namePattern">Pattern</label>
+                <select class="input" id="namePattern">
+                  <option value="month">Monthly</option>
+                  <option value="quarter">Quarterly</option>
+                  <option value="day">Daily</option>
+                  <option value="simple">Channel + goal only</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="nameObjective">Goal</label>
+                <select class="input" id="nameObjective">
+                  <option value="brand">Brand</option>
+                  <option value="conv">Conversion</option>
+                  <option value="retarget">Retargeting</option>
+                  <option value="launch">Launch</option>
+                  <option value="always">Always-on</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="nameDetail">Detail <span class="opt">(used with Daily)</span></label>
+                <input class="input input-mono" id="nameDetail" type="text" autocomplete="off" spellcheck="false" placeholder="a">
+              </div>
+              <div class="field">
+                <label>&nbsp;</label>
+                <button type="button" class="btn btn-soft" id="nameApply" style="width:100%">Build name and fill campaign</button>
+              </div>
+            </div>
+            <p class="hint strong" id="nameResult">e.g. 202612_naver_cpc_brand</p>
+            <ul class="hint" id="nameIssues" aria-live="polite" style="list-style:none;padding:0;margin:6px 0 0"></ul>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>4. Normalization options</legend>
+            <label class="check" for="optLower">
+              <input type="checkbox" id="optLower" checked>
+              <span>Lowercase everything <small>so Naver and naver never split in reports</small></span>
+            </label>
+            <label class="check" for="optSlug">
+              <input type="checkbox" id="optSlug" checked>
+              <span>Spaces → hyphen (-) <small>shorter and readable instead of %20</small></span>
+            </label>
+            <label class="check" for="optEncode">
+              <input type="checkbox" id="optEncode" checked>
+              <span>Percent-encode non-ASCII characters <small>follows the URL standard (RFC 3986)</small></span>
+            </label>
+            <label class="check" for="optReplace">
+              <input type="checkbox" id="optReplace" checked>
+              <span>Overwrite existing utm_* values <small>turn off to keep old values and append</small></span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head">
+            <h2>Finished link</h2>
+            <p>Copy it straight into your ad manager, posts or print material.</p>
+          </div>
+
+          <label class="sr-only" for="linkOut">Finished UTM link</label>
+          <textarea class="link-out" id="linkOut" readonly rows="4" spellcheck="false"></textarea>
+
+          <div class="link-actions">
+            <button type="button" class="btn btn-primary" id="copyBtn">Copy link</button>
+            <button type="button" class="btn btn-ghost" id="copyCleanBtn">Copy URL without UTM</button>
+            <span class="link-meta" id="lengthMeta">0 chars</span>
+          </div>
+          <p class="hint" id="copyNote" aria-live="polite" style="margin-top:6px">&nbsp;</p>
+
+          <div class="status" id="resultStatus" role="status" aria-live="polite"><span id="statusText">Enter a URL and the result updates right away.</span></div>
+
+          <table class="param-table">
+            <caption class="sr-only">UTM values on the link</caption>
+            <thead>
+              <tr><th scope="col">Parameter</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody id="paramBody"></tbody>
+          </table>
+
+          <div class="qr-block">
+            <div class="qr-frame" id="qrSvg" aria-live="polite"></div>
+            <div>
+              <p class="qr-meta" id="qrMeta">The QR code is drawn when the link is ready.</p>
+              <div class="qr-controls">
+                <div class="field">
+                  <label for="qrEcc">Error correction</label>
+                  <select class="input" id="qrEcc">
+                    <option value="L">L (smallest)</option>
+                    <option value="M" selected>M (default)</option>
+                    <option value="Q">Q (recommended for print)</option>
+                    <option value="H">H (strongest)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qrScale">Download size</label>
+                  <select class="input" id="qrScale">
+                    <option value="6">Small (6px/module)</option>
+                    <option value="8" selected>Medium (8px)</option>
+                    <option value="12">Large (12px)</option>
+                    <option value="20">Print (20px)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="qr-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="qrSvgBtn">Download SVG</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="qrPngBtn">Download PNG</button>
+              </div>
+            </div>
+          </div>
+          <div class="qr-error" id="qrError" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="qr">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Print QR</h2>
+        <p>Holds the link you just built. For flyers, store POP and business cards, these rules keep scans reliable.</p>
+      </div>
+      <div class="panel">
+        <div class="builder-grid">
+          <div>
+            <div class="qr-frame qr-frame-lg" id="qrBigSvg"></div>
+            <p class="hint" id="qrBigMeta" style="text-align:center">The large QR code is drawn when the link is ready.</p>
+            <div class="qr-actions" style="justify-content:center">
+              <button type="button" class="btn btn-primary btn-sm" id="qrBigSvgBtn">Download SVG</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="qrBigPngBtn">Download PNG</button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:15px;margin-bottom:8px">Print rules</h3>
+            <ul class="formula-list" style="font-size:13px">
+              <li><span>Minimum size</span>At least 2 cm wide (no module below 1 mm)</li>
+              <li><span>Quiet zone</span>Always leave 4 modules of white space on every side</li>
+              <li><span>Error correction</span>Q or higher for print, H for small print</li>
+              <li><span>Link length</span>Long UTM links pack the modules tighter. Shorten the URL first, then add UTM.</li>
+              <li><span>Color</span>Do not invert white on dark; dark modules on a white background work best</li>
+            </ul>
+            <p class="hint">The QR version (1–40) rises automatically with link length. The current version and module count are shown in the card above.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bulk">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Bulk builder</h2>
+        <p>For several campaigns, paste a table. Column order is <code>URL, source, medium, campaign, content, term</code>, and a header row is matched by column name.</p>
+      </div>
+
+      <div class="panel">
+        <div class="bulk-tools">
+          <button type="button" class="btn btn-primary" id="bulkBtn">Build link</button>
+          <span class="file-wrap">
+            <label class="btn btn-ghost btn-sm" for="bulkFile">Open CSV file</label>
+            <input class="sr-only" id="bulkFile" type="file" accept=".csv,.txt,text/csv,text/plain">
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm" id="bulkSampleBtn">Sample 5 rows</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="bulkAddCurrent">Add current link to list</button>
+          <div class="right">
+            <button type="button" class="btn btn-ghost btn-sm" id="bulkDownload" disabled>Download result CSV</button>
+            <button type="button" class="btn btn-text btn-sm" id="bulkClear">Clear</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bulkInput">Paste table <span class="opt">(tab-separated copy from Excel works too)</span></label>
+          <textarea class="input input-mono" id="bulkInput" rows="7" spellcheck="false" placeholder="https://shop.example.com/sale/winter,naver,cpc,202612_naver_cpc_brand,main-banner-a,winter knit"></textarea>
+        </div>
+
+        <p class="hint" id="bulkSummary" role="status" aria-live="polite" style="margin:10px 0 12px">Paste a table and press <b>Build link</b>. Rows with format errors are marked in the table.</p>
+
+        <div class="table-scroll" id="bulkWrap" hidden>
+          <table class="table bulk-table">
+            <caption class="sr-only">Bulk generation results</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col">Campaign</th>
+                <th scope="col">Finished link</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="bulkBody"></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint" id="bulkScrollHint" hidden>Scroll the table sideways to see both link and status.</p>
+        <p class="empty" id="bulkEmpty">No links yet. Try the 5-row sample first.</p>
+
+        <p class="hint" style="margin-top:12px">Sample file: <a href="../samples/sample-utm-bulk.csv" download>sample-utm-bulk.csv</a> (5 fictional rows, opens in Excel)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Five UTM rules</h2>
+        <p>Reports split when naming rules drift, even for the same link. Keep these five rules and the data is still readable a year later.</p>
+      </div>
+
+      <div class="rule-grid">
+        <div class="rule">
+          <span class="tag">Rule 1</span>
+          <h3>Lowercase and hyphens only</h3>
+          <p>Uppercase counts as a different value. Use hyphens instead of spaces, and use ASCII for non-English words where possible.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">Rule 2</span>
+          <h3>Keep the medium list short</h3>
+          <p>Six values — cpc, display, paid_social, email, qr, referral — cover most campaigns. Inventing a new word per channel makes comparison hard.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">Rule 3</span>
+          <h3>Put a date in the campaign name</h3>
+          <p><code>202612_naver_cpc_brand</code> — a month or quarter prefix keeps reports in time order and stops names being reused.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">Rule 4</span>
+          <h3>Content for the creative, term for the keyword</h3>
+          <p>Use content to compare banner A/B in the same campaign, and term for search keywords. Mixing them makes it impossible to tell which one worked.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">Rule 5</span>
+          <h3>Tag each link once</h3>
+          <p>Adding UTM to a link that already has it duplicates parameters. This tool overwrites existing values by default.</p>
+        </div>
+        <div class="rule">
+          <span class="tag">Watch out</span>
+          <h3>Read alongside auto-tags</h3>
+          <p>Naver adds n_media and n_query, Google adds gclid and Meta adds fbclid. When both UTM and auto-tags exist, check which one your analytics tool prefers.</p>
+        </div>
+      </div>
+
+      <div class="panel formula-panel" style="margin-top:16px">
+        <h3>Medium value examples</h3>
+        <div class="table-scroll">
+          <table class="table medium-table">
+            <caption class="sr-only">Medium values and their use</caption>
+            <thead><tr><th scope="col">Medium value</th><th scope="col">Used for</th><th scope="col">Example sources</th></tr></thead>
+            <tbody>
+              <tr><td class="mcode">cpc</td><td>Paid search and display clicks</td><td>naver, google, kakao</td></tr>
+              <tr><td class="mcode">display</td><td>Display and banner impressions</td><td>naver, kakao, adnetwork</td></tr>
+              <tr><td class="mcode">paid_social</td><td>Paid social ads</td><td>facebook, instagram</td></tr>
+              <tr><td class="mcode">social</td><td>Organic social posts</td><td>instagram, blog</td></tr>
+              <tr><td class="mcode">email</td><td>Newsletter and email</td><td>newsletter, crm</td></tr>
+              <tr><td class="mcode">video</td><td>Video and YouTube</td><td>youtube</td></tr>
+              <tr><td class="mcode">qr</td><td>Offline print</td><td>offline</td></tr>
+              <tr><td class="mcode">referral</td><td>Partners and link swaps</td><td>partner</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">The table is convention, not a standard. If your team already uses other values, keep them.</p>
+      </div>
+
+      <div class="panel formula-panel" style="margin-top:16px">
+        <h3>Three-step usage</h3>
+        <ol class="steps" style="margin-top:10px">
+          <li><b>Add the URL</b> — Paste the page URL. https:// is added when missing, and an invalid format tells you why.</li>
+          <li><b>Set channel and campaign</b> — Click a preset to fill source and medium. Use “Build a name” to derive the campaign from date + channel + goal.</li>
+          <li><b>Copy and download the QR</b> — Copy the link into your ads, and for print download the QR as SVG or PNG.</li>
+        </ol>
+        <ul class="formula-list">
+          <li><span>Link structure</span><code>https://domain/path?utm_source=…&amp;utm_medium=…&amp;utm_campaign=…&amp;utm_content=…&amp;utm_term=…#anchor</code></li>
+          <li><span>Normalization</span><code>trim spaces → lowercase → spaces to hyphens → percent-encode</code></li>
+          <li><span>Overwrite</span><code>remove existing utm_* and keep only new values (can be turned off)</code></li>
+          <li><span>QR</span><code>byte mode · error correction L/M/Q/H · version 1–40 automatic · 8 masks auto-selected</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Frequently asked questions</h2>
+        <p>See what is automated and what is not before you start.</p>
+      </div>
+
+      <details>
+        <summary>What is a UTM link?</summary>
+        <p>A link with tags like utm_source, utm_medium and utm_campaign appended so analytics tools can tell which channel and campaign a visit came from. GA4 traffic acquisition reports read these values directly.</p>
+      </details>
+
+      <details>
+        <summary>Why does letter case matter?</summary>
+        <p>GA4 treats utm_source values case-sensitively. Naver and naver count separately, splitting one channel into two rows. This tool turns on lowercase and space-to-hyphen conversion by default; you can turn them off in the options.</p>
+      </details>
+
+      <details>
+        <summary>Can I use non-English campaign names?</summary>
+        <p>You can, but they turn into percent-encoding like %EA%B2%80 inside the link and are hard to read in reports. Use letters, digits and hyphens (e.g. 202612_naver_cpc_brand); the campaign name check flags non-ASCII characters, uppercase and spaces.</p>
+      </details>
+
+      <details>
+        <summary>What happens if I paste a link that already has UTM?</summary>
+        <p>By default the existing utm_* values are removed and replaced with the new ones. Turn the option off to keep the old values and append — not recommended, because analytics tools use the first value when a parameter appears twice.</p>
+      </details>
+
+      <details>
+        <summary>Where is the QR code generated?</summary>
+        <p>No external QR service or image API is called. JavaScript on this page computes the standard code and draws it as SVG; PNG is converted with the browser canvas. The link never leaves the page.</p>
+      </details>
+
+      <details>
+        <summary>Is my link stored or sent anywhere?</summary>
+        <p>No. The page is static files only, with no server, database or outbound request code. Input stays in browser memory and disappears when you close the page. To keep a link, copy it or download the CSV.</p>
+      </details>
+
+      <details>
+        <summary>How many links can I build in bulk?</summary>
+        <p>There is no count limit beyond input length. Hundreds of rows run in the browser and the result table downloads as CSV for Excel. Format errors are marked per row so you can fix only the bad ones.</p>
+      </details>
+
+      <details>
+        <summary>Any tips for printing the QR code?</summary>
+        <p>UTM links are long, so QR modules get dense. For print, keep it at least 2 cm wide with a 4-module quiet zone and error correction Q or higher for reliable scans. A short URL before the UTM tags works better in QR codes.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="wrap">
+      <div class="panel cta-panel">
+        <h2>Start campaign links with rules that stick</h2>
+        <p>Rules you set once carry over to every campaign. Try the sample for 30 seconds.</p>
+        <a class="btn btn-primary" href="#builder">Back to the builder</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section store-sec" id="store">
+    <div class="wrap">
+      <div class="panel store-card">
+        <div>
+          <p class="store-kicker">MonoGrid Studio store</p>
+          <h3>Browse all developer tools and design assets</h3>
+          <p class="store-line">Developer tools like Prompt Guard, Agent Receipts and ReportFit, plus design bundles for campaigns and product pages — all on the Gumroad store.</p>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">Browse the store on Gumroad</a>
+          <span class="store-note">Pay and download on Gumroad</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../../">MonoGrid Lab tools</a>
+      <a href="#builder">Build link</a>
+      <a href="#rules">UTM rules</a>
+      <a href="#faq">FAQ</a>
+      <a href="../samples/sample-utm-bulk.csv" download>Sample CSV</a>
+      <a href="../../reportfit/">ReportFit</a>
+      <a href="../../report-studio/">Report Studio</a>
+      <a href="../../margin-calc/">Margin Calculator</a>
+      <a href="../../ai-cost-calc/en/">AI Cost Calculator</a>
+      <a href="../../prompt-guard/en/">Prompt Guard</a>
+      <a href="../../agent-receipts/en/">Agent Receipts</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer">Design assets (Gumroad)</a>
+      <a href="../" hreflang="ko">Korean version</a>
+    </div>
+    <p>MonoGrid Lab builds free tools that finish inside your computer. This page is static files only and never sends your URL, UTM values or QR image to a server.</p>
+    <p class="fine">Presets are common domestic naming conventions, not the official rules of each media. All sample URLs are fictional. Last updated 2026-12-18</p>
+  </div>
+</footer>
+
+<script src="assets/core/qr.js"></script>
+<script src="assets/core/utm.js"></script>
+<script src="assets/core/csv.js"></script>
+<script src="assets/core/presets.js"></script>
+<script src="assets/core/samples.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

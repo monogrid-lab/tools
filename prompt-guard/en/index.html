@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Guard — Mask PII and API Keys Before AI | MonoGrid</title>
+<meta name="description" content="Mask emails, phones, cards, API keys, JWTs and IPs as [EMAIL_1] placeholders before pasting into ChatGPT, Claude or Gemini. Free, 100% local in your browser.">
+<meta name="keywords" content="prompt masking, PII masking, hide API keys from ChatGPT, mask personal data before AI, redact prompt, JWT masking, IP masking, unmask, Prompt Guard, free web tool">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MonoGrid Lab">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://monogrid-lab.github.io/tools/prompt-guard/en/">
+<link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/prompt-guard/en/">
+<link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/prompt-guard/">
+<link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/prompt-guard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoGrid Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:url" content="https://monogrid-lab.github.io/tools/prompt-guard/en/">
+<meta property="og:title" content="Prompt Guard — Mask PII &amp; API keys before AI prompts — MonoGrid Lab">
+<meta property="og:description" content="Mask emails, phone numbers, cards, API keys, JWTs and IPs into placeholders like [EMAIL_1] before pasting into ChatGPT, Claude or Gemini, then restore the AI reply. Free, 100% local.">
+<meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MonoGrid Lab — free web tools that need no install">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prompt Guard — Mask PII &amp; API keys before AI prompts — MonoGrid Lab">
+<meta name="twitter:description" content="Mask emails, phone numbers, card numbers, API keys, JWTs and IPs in your browser, then unmask the AI reply. Free web tool.">
+<meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Prompt Guard — AI prompt PII & API key masker",
+   "url": "https://monogrid-lab.github.io/tools/prompt-guard/en/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Web browser (Chrome, Edge, Safari)",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "A free browser tool that finds emails, phone numbers, Korean resident registration numbers, card and bank account numbers, API keys, JWTs, secrets, IPv4 addresses and custom keywords before you paste text into ChatGPT, Claude or Gemini, replaces them with placeholders like [EMAIL_1] and [API_KEY_1], and restores the placeholders in the AI reply.",
+   "featureList": [
+    "Automatic detection of emails, phone numbers, card and account numbers, API keys, JWTs, secrets, IPv4 and custom keywords",
+    "Seven category toggles plus custom keywords",
+    "Live masking result with detection count badges and item list",
+    "One-click copy with the same placeholder number for the same value",
+    "Unmask tab that restores placeholders in the AI reply to the original values",
+    "Two fictional dummy samples (meeting notes / customer support, developer logs / .env)",
+    "Korean and English interface with 100% browser-local processing and no upload",
+    "Luhn card check, resident-number birth-date check and URL password detection"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "MonoGrid Lab"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is my text sent to a server?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The page runs as static files with no server, database, or external API, and contains no network request code. Your text is processed only in browser memory and disappears when you close the page. Copied results go only to your clipboard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why mask a prompt before sending it to an AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Emails, phone numbers, national IDs, card numbers, and API keys are replaced with placeholders like [EMAIL_1] and [API_KEY_1], reducing the risk of originals being stored by the model provider or in chat history. The same value keeps the same number, so the AI can still follow the context."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Unmask work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mask the prompt in the Mask tab and send the masked text to the AI. If the response still contains placeholders like [EMAIL_1], paste it into the Unmask tab. The map remembered from your last masking run turns each placeholder back into its original value, entirely inside the browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which API keys and tokens are detected?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OpenAI and Anthropic keys starting with sk-, Google AIza, GitHub ghp_, AWS AKIA, Slack xox, Stripe, Hugging Face hf_, GitLab glpat-, npm keys, JWTs starting with eyJ, and Bearer tokens. Values after names such as PASSWORD, SECRET, or TOKEN in .env files and passwords in postgres://user:pass@host URLs become [SECRET_1]."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are there false positives or misses?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Detection is regex-based and not perfect. National IDs are masked only when the birth date is valid, card numbers only when they pass the Luhn check, and phone patterns are limited so dates and version numbers are not caught. Names, addresses, or internal code names without a pattern should be added as custom keywords."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I add custom keywords?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Enter words in the Custom keywords box separated by commas or line breaks. When the category is on, each word is masked as [KEYWORD_1] regardless of letter case. Longer values already caught by regex detectors, such as email addresses, are kept whole."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work for languages other than Korean?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. International formats such as email, IP, API keys, and JWT work in any language, and custom keywords can mask names or terms in other languages. The interface supports Korean and English via the toggle at the top right."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the sample data real personal information?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, and example keys from public docs. No real person's information is included."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MonoGrid Lab",
+     "item": "https://monogrid-lab.github.io/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prompt Guard",
+     "item": "https://monogrid-lab.github.io/tools/prompt-guard/en/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#tool" data-i18n="skip">Skip to the tool</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://monogrid-lab.github.io/tools/" aria-label="MonoGrid Lab tools home" data-i18n-aria="brand.aria">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MonoGrid Lab</span>
+    </a>
+    <nav class="nav-links" aria-label="Main menu" data-i18n-aria="nav.menuAria">
+      <a href="#tool" data-open-tab="mask" data-i18n="nav.mask">Mask</a>
+      <a href="#tool" data-open-tab="unmask" data-i18n="nav.unmask">Unmask</a>
+      <a href="#how" data-i18n="nav.rules">Detection rules</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">Asset store</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="nav.langLabel">
+      <button type="button" class="lang-btn" id="langKo" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" class="lang-btn" id="langEn" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Free web tool · No install, no sign-up</p>
+      <h1 data-i18n-html="hero.title">Before you paste into AI,<br><span class="hl">mask PII and API keys</span> first</h1>
+      <p class="lede" data-i18n="hero.lede">Before pasting documents, logs, or code into ChatGPT, Claude, or Gemini, Prompt Guard finds emails, phone numbers, national IDs, card and bank numbers, API keys, JWTs, and IP addresses and turns them into placeholders like [EMAIL_1] and [API_KEY_1]. Paste the AI response back to restore the originals. Everything runs inside your browser, and nothing is sent to a server.</p>
+      <ul class="facts">
+        <li data-i18n="hero.fact1">No server transfer · 100% local</li>
+        <li data-i18n="hero.fact2">7 category toggles</li>
+        <li data-i18n="hero.fact3">Live detection · one-click copy</li>
+        <li data-i18n="hero.fact4">Response unmask · Korean/English</li>
+      </ul>
+      <noscript><p class="hint" style="margin-top:16px;background:#fff6e0;border:1px solid #f1dfb0;border-radius:10px;padding:10px 12px;color:#8a6100">This tool runs on JavaScript in your browser. Turn JavaScript on and the masked result appears as you type.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="tool">
+    <div class="wrap">
+
+      <div class="preset-bar">
+        <span class="preset-label" data-i18n="sample.label">Sample data</span>
+        <div class="preset-buttons" role="group" aria-label="Sample data" data-i18n-aria="sample.label">
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="sampleMeeting" data-i18n="sample.meeting">Meeting notes &amp; CS sample</button>
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="sampleDev" data-i18n="sample.dev">Developer log &amp; .env sample</button>
+        </div>
+        <div class="tools-right">
+          <button type="button" class="btn btn-text btn-sm" id="clearBtn" data-i18n="sample.clear">Clear</button>
+        </div>
+      </div>
+      <p class="hint" style="margin:-8px 0 16px" data-i18n="sample.note">All samples are fictional dummy data, not real personal information.</p>
+
+      <div class="tabs" role="tablist" aria-label="Workspace tabs" data-i18n-aria="tab.listAria">
+        <button type="button" class="tab-btn" id="tabMask" role="tab" aria-selected="true" aria-controls="panelMask" data-i18n="tab.mask">1. Mask — make the prompt safe</button>
+        <button type="button" class="tab-btn" id="tabUnmask" role="tab" aria-selected="false" aria-controls="panelUnmask" data-i18n="tab.unmask">2. Unmask — restore the AI response</button>
+      </div>
+
+      <div class="tab-panel" id="panelMask" role="tabpanel" aria-labelledby="tabMask">
+        <div class="builder-grid">
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="mask.inputTitle">1. Original prompt</h2>
+              <p data-i18n="mask.inputSub">Paste the text you plan to send to AI. It is analyzed in your browser the moment you type.</p>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="inputText" data-i18n="label.input">Original text</label>
+                <span class="char-count" id="inputCount" aria-live="polite">0 chars</span>
+              </div>
+              <textarea class="input input-mono prompt-area" id="inputText" spellcheck="false" data-i18n-placeholder="ph.input" placeholder="Paste a document, log, or code containing emails, phone numbers, national IDs, card or bank numbers, API keys, or IP addresses."></textarea>
+            </div>
+
+            <fieldset class="fieldset">
+              <legend data-i18n="legend.categories">2. What to mask (category toggles)</legend>
+              <div class="cat-grid">
+                <label class="cat-toggle" for="catEmail">
+                  <input type="checkbox" id="catEmail" checked>
+                  <span class="cat-body"><strong data-i18n="cat.email.label">Email addresses</strong><small data-i18n="cat.email.hint">Addresses like name@example.com</small></span>
+                </label>
+                <label class="cat-toggle" for="catPhone">
+                  <input type="checkbox" id="catPhone" checked>
+                  <span class="cat-body"><strong data-i18n="cat.phone.label">Korean phone numbers</strong><small data-i18n="cat.phone.hint">010-1234-5678, 02-123-4567, +82 10-…</small></span>
+                </label>
+                <label class="cat-toggle" for="catRrn">
+                  <input type="checkbox" id="catRrn" checked>
+                  <span class="cat-body"><strong data-i18n="cat.rrn.label">Resident registration number</strong><small data-i18n="cat.rrn.hint">900101-1234567 (valid birth date required)</small></span>
+                </label>
+                <label class="cat-toggle" for="catFinance">
+                  <input type="checkbox" id="catFinance" checked>
+                  <span class="cat-body"><strong data-i18n="cat.finance.label">Card &amp; bank account numbers</strong><small data-i18n="cat.finance.hint">15–16 digit cards (Luhn checked), hyphenated accounts</small></span>
+                </label>
+                <label class="cat-toggle" for="catSecret">
+                  <input type="checkbox" id="catSecret" checked>
+                  <span class="cat-body"><strong data-i18n="cat.secret.label">API keys &amp; tokens</strong><small data-i18n="cat.secret.hint">sk-, AIza, ghp_, AKIA, JWT, Bearer, .env secrets</small></span>
+                </label>
+                <label class="cat-toggle" for="catIp">
+                  <input type="checkbox" id="catIp" checked>
+                  <span class="cat-body"><strong data-i18n="cat.ip.label">IPv4 addresses</strong><small data-i18n="cat.ip.hint">Addresses like 192.168.0.10 or 203.0.113.42</small></span>
+                </label>
+                <label class="cat-toggle" for="catKeyword">
+                  <input type="checkbox" id="catKeyword" checked>
+                  <span class="cat-body"><strong data-i18n="cat.keyword.label">Custom keywords</strong><small data-i18n="cat.keyword.hint">Project names, client names, and more</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend data-i18n="label.keywords">Custom keywords</legend>
+              <div class="field">
+                <label for="customKeywords" class="sr-only" data-i18n="label.keywords">Custom keywords</label>
+                <input class="input input-mono" id="customKeywords" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="ph.keywords" placeholder="Separate with commas (,) or line breaks — e.g. ProjectName, ClientName">
+                <p class="hint" data-i18n="hint.keywords">Each word is masked exactly as entered, ignoring letter case. Use it for names, addresses, or code names that have no fixed pattern.</p>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="panel result-panel">
+            <div class="panel-head">
+              <div class="result-head">
+                <h2 data-i18n="mask.resultTitle">3. Masked result</h2>
+                <span class="badge badge-info badge-lg" id="totalBadge" aria-live="polite">0 found</span>
+              </div>
+              <p data-i18n="mask.resultSub">Safe text to send to AI. The same value always keeps the same placeholder.</p>
+            </div>
+
+            <textarea class="input input-mono prompt-area" id="maskedText" readonly spellcheck="false" aria-label="Masked text" data-i18n-aria="aria.masked" data-i18n-placeholder="ph.masked" placeholder="Paste text on the left and the masked result appears here instantly."></textarea>
+
+            <div class="link-actions">
+              <button type="button" class="btn btn-primary" id="copyMaskedBtn" data-i18n="btn.copyMasked">Copy masked result</button>
+            </div>
+            <p class="hint strong" id="copyNoteMasked" aria-live="polite">&nbsp;</p>
+
+            <div class="count-badges" id="countBadges"></div>
+            <div class="alert" id="alertBox" role="alert" hidden></div>
+
+            <div class="items-head">
+              <h3 data-i18n="items.title">Detected items</h3>
+              <span class="items-count" id="itemCount"></span>
+            </div>
+            <div class="items-wrap table-scroll">
+              <table class="table items-table">
+                <caption class="sr-only" data-i18n="items.caption">List of detected sensitive items</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="col.placeholder">Placeholder</th>
+                    <th scope="col" data-i18n="col.type">Type</th>
+                    <th scope="col" data-i18n="col.original">Original</th>
+                    <th scope="col" class="num" data-i18n="col.count">Count</th>
+                  </tr>
+                </thead>
+                <tbody id="itemsBody"></tbody>
+              </table>
+            </div>
+            <p class="empty items-empty" id="itemsEmpty" data-i18n="items.empty">No detected items.</p>
+            <p class="hint" style="margin-top:12px" data-i18n="items.note">This list is shown on screen only and is never sent or saved. The copied masked text contains no originals.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panelUnmask" role="tabpanel" aria-labelledby="tabUnmask" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="unmask.title">Unmask the AI response</h2>
+            <p data-i18n="unmask.sub">Send the masked prompt to AI, then paste its response here if placeholders like [EMAIL_1] remain. They turn back into the original values.</p>
+          </div>
+
+          <div class="map-bar">
+            <strong data-i18n="unmask.mapLabel">Restore map</strong>
+            <span class="map-summary" id="mapSummary" aria-live="polite"></span>
+            <ul class="map-chips" id="mapChips"></ul>
+          </div>
+
+          <div class="unmask-grid">
+            <div class="field">
+              <label for="responseText" data-i18n="label.response">Paste AI response</label>
+              <textarea class="input input-mono prompt-area prompt-area-sm" id="responseText" spellcheck="false" data-i18n-placeholder="ph.response" placeholder="Paste the AI response here. Placeholders are restored to their original values automatically."></textarea>
+            </div>
+            <div class="field">
+              <label for="restoredText" data-i18n="label.restored">Restored result</label>
+              <textarea class="input input-mono prompt-area prompt-area-sm" id="restoredText" readonly spellcheck="false" data-i18n-placeholder="ph.restored" placeholder="The restored text appears here."></textarea>
+            </div>
+          </div>
+
+          <div class="link-actions unmask-actions">
+            <button type="button" class="btn btn-primary" id="restoreBtn" data-i18n="btn.restore">Restore originals</button>
+            <button type="button" class="btn btn-ghost" id="copyRestoredBtn" data-i18n="btn.copyRestored">Copy restored result</button>
+          </div>
+          <p class="hint strong" id="copyNoteRestored" aria-live="polite">&nbsp;</p>
+          <div class="status" id="restoreStatus" data-tone="info" role="status" aria-live="polite"></div>
+          <p class="hint" style="margin-top:10px" data-i18n="unmask.note">Matching ignores letter case and extra spaces inside the brackets. Placeholders not in the map are left as they are and counted for you.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="how.title">How to use it in 3 steps</h2>
+        <p data-i18n="how.desc">Paste, mask, restore. No account and no install.</p>
+      </div>
+
+      <ol class="steps" style="list-style:none;padding:0;margin:0 0 16px">
+        <li data-i18n-html="how.step1"><b>Paste the original</b> — put the document, log, or code you want to send to AI into the left side of the Mask tab.</li>
+        <li data-i18n-html="how.step2"><b>Mask it</b> — the masked result and detected items appear on the right. Turn off categories you do not need and add names or code names as custom keywords.</li>
+        <li data-i18n-html="how.step3"><b>Send and restore</b> — copy the masked result to AI. If its response still has placeholders, paste it in the Unmask tab to get the originals back.</li>
+      </ol>
+
+      <div class="panel formula-panel">
+        <h3 data-i18n="rules.title">Automatic detection rules</h3>
+        <p class="hint" style="margin-bottom:12px" data-i18n="rules.desc">Patterns are regex-based. Information without a fixed pattern, such as real names or street addresses, should be added as custom keywords.</p>
+        <div class="rule-grid">
+          <div class="rule"><h3 data-i18n="rule.email.title">Email → [EMAIL_n]</h3><p data-i18n="rule.email.desc">Standard email addresses. The same address keeps the same number. File names like icon@2x.png are excluded.</p></div>
+          <div class="rule"><h3 data-i18n="rule.phone.title">Phone → [PHONE_n]</h3><p data-i18n="rule.phone.desc">Mobiles such as 010 and 011, area codes such as 02 and 031, 070 and 050x, and +82 international format. Separators must stay consistent.</p></div>
+          <div class="rule"><h3 data-i18n="rule.rrn.title">National ID → [RRN_n]</h3><p data-i18n="rule.rrn.desc">Six birth-date digits, a hyphen, and seven digits starting with 1–8. Masked only when the month and day are valid calendar dates.</p></div>
+          <div class="rule"><h3 data-i18n="rule.finance.title">Card &amp; account → [CARD_n] · [ACCOUNT_n]</h3><p data-i18n="rule.finance.desc">Cards only at 15 or 16 digits passing the Luhn check. Accounts at 10–14 digits split by hyphens, or numbers after the word account or 계좌.</p></div>
+          <div class="rule"><h3 data-i18n="rule.secret.title">API key &amp; token → [API_KEY_n] · [JWT_n] · [SECRET_n]</h3><p data-i18n="rule.secret.desc">Known key formats such as sk-, AIza, ghp_, AKIA, xox, Stripe, hf_, glpat-, and npm_, JWTs starting with eyJ, Bearer tokens, PASSWORD, SECRET, and TOKEN values in .env files, and passwords inside URLs.</p></div>
+          <div class="rule"><h3 data-i18n="rule.ip.title">IPv4 → [IP_n]</h3><p data-i18n="rule.ip.desc">Dotted IPv4 addresses with octets from 0 to 255. Digit and dot boundaries are checked so version numbers do not collide.</p></div>
+          <div class="rule"><h3 data-i18n="rule.keyword.title">Custom keyword → [KEYWORD_n]</h3><p data-i18n="rule.keyword.desc">Words you enter are masked ignoring letter case. Parts of longer values already caught by a regex detector are left whole.</p></div>
+        </div>
+      </div>
+
+      <div class="panel formula-panel" style="margin-top:16px">
+        <h3 data-i18n="limits.title">Good to know (limits)</h3>
+        <ul class="note-list">
+          <li data-i18n="limits.1">Automatic detection is regex-based and never 100% complete. Add names, addresses, company names, or meeting details as custom keywords.</li>
+          <li data-i18n="limits.2">National IDs and card numbers are masked only when they pass format validation. Typos or unusual formats can be missed.</li>
+          <li data-i18n="limits.3">This tool runs inside your browser and never sends or stores your input. Everything disappears when you close the page.</li>
+          <li data-i18n="limits.4">The safest option is not to send sensitive information to AI at all. Give the masked result one more look before you send it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="faq.title">Frequently asked questions</h2>
+        <p data-i18n="faq.sub">Check what gets masked and what stays before you use it.</p>
+      </div>
+
+      <details>
+        <summary data-i18n="faq.q1">Is my text sent to a server?</summary>
+        <p data-i18n="faq.a1">No. The page runs as static files with no server, database, or external API, and contains no network request code. Your text is processed only in browser memory and disappears when you close the page. Copied results go only to your clipboard.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Why mask a prompt before sending it to an AI?</summary>
+        <p data-i18n="faq.a2">Emails, phone numbers, national IDs, card numbers, and API keys are replaced with placeholders like [EMAIL_1] and [API_KEY_1], reducing the risk of originals being stored by the model provider or in chat history. The same value keeps the same number, so the AI can still follow the context.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">How does Unmask work?</summary>
+        <p data-i18n="faq.a3">Mask the prompt in the Mask tab and send the masked text to the AI. If the response still contains placeholders like [EMAIL_1], paste it into the Unmask tab. The map remembered from your last masking run turns each placeholder back into its original value, entirely inside the browser.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Which API keys and tokens are detected?</summary>
+        <p data-i18n="faq.a4">OpenAI and Anthropic keys starting with sk-, Google AIza, GitHub ghp_, AWS AKIA, Slack xox, Stripe, Hugging Face hf_, GitLab glpat-, npm keys, JWTs starting with eyJ, and Bearer tokens. Values after names such as PASSWORD, SECRET, or TOKEN in .env files and passwords in postgres://user:pass@host URLs become [SECRET_1].</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Are there false positives or misses?</summary>
+        <p data-i18n="faq.a5">Detection is regex-based and not perfect. National IDs are masked only when the birth date is valid, card numbers only when they pass the Luhn check, and phone patterns are limited so dates and version numbers are not caught. Names, addresses, or internal code names without a pattern should be added as custom keywords.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">How do I add custom keywords?</summary>
+        <p data-i18n="faq.a6">Enter words in the Custom keywords box separated by commas or line breaks. When the category is on, each word is masked as [KEYWORD_1] regardless of letter case. Longer values already caught by regex detectors, such as email addresses, are kept whole.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">Does it work for languages other than Korean?</summary>
+        <p data-i18n="faq.a7">Yes. International formats such as email, IP, API keys, and JWT work in any language, and custom keywords can mask names or terms in other languages. The interface supports Korean and English via the toggle at the top right.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q8">Is the sample data real personal information?</summary>
+        <p data-i18n="faq.a8">No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, and example keys from public docs. No real person's information is included.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="wrap">
+      <div class="panel cta-panel">
+        <h2 data-i18n="cta.title">Mask in the terminal too — Prompt Guard CLI</h2>
+        <p data-i18n="cta.p">The web tool runs inside your browser; the CLI masks .env files and logs in one command. Start free with Lite, then add the Git pre-commit hook and encrypted restore map in Pro.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-pro" target="_blank" rel="noopener noreferrer" data-i18n="cta.primary">Get Prompt Guard Pro — $19</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-lite" target="_blank" rel="noopener noreferrer" data-i18n="cta.lite">Prompt Guard Lite ($0+)</a>
+          <a class="btn btn-ghost" href="#tool" data-i18n="cta.back">Back to the masking tool</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section store-sec" id="store">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="store.relatedTitle">Good to pair with</h2>
+        <p data-i18n="store.relatedDesc">Tools and store products from the same studio, MonoGrid Studio.</p>
+      </div>
+      <div class="panel store-card">
+        <div>
+          <p class="store-kicker" data-i18n="store.kicker">Good to pair with · MonoGrid Studio</p>
+          <h3 data-i18n="store.title">Agent Receipts — prove what your coding agent finished ($39)</h3>
+          <p class="store-line" data-i18n="store.line">Claude Code hooks record every tool call in a hash-chained log, and the kit verifies completion with exit codes, test results and a file-tree hash. Includes 121 verification tests and the Lite version.</p>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/agent-receipts" target="_blank" rel="noopener noreferrer">Agent Receipts · $39</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="store.all">Browse the store</a>
+          <span class="store-note" data-i18n="store.note">$39 · Pay and download on Gumroad</span>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:26px">
+        <h2 data-i18n="tools.title">MonoGrid Lab sibling tools</h2>
+        <p data-i18n="tools.desc">Free tools built on the same principle: they finish inside your browser and never send your input to a server.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="../../reportfit/">
+          <strong data-i18n="tool.reportfit.name">ReportFit</strong>
+          <span data-i18n="tool.reportfit.desc">Turn Naver, Meta, Google, and Kakao ad CSVs into an advertiser report</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../report-studio/">
+          <strong data-i18n="tool.reportstudio.name">Report Studio</strong>
+          <span data-i18n="tool.reportstudio.desc">Seller CSV review, settlement, and price analysis with action items</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../margin-calc/">
+          <strong data-i18n="tool.margincalc.name">Seller Margin Calculator</strong>
+          <span data-i18n="tool.margincalc.desc">Unit profit and break-even ROAS from price, cost, fees, and shipping</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../utm-builder/en/">
+          <strong data-i18n="tool.utmbuilder.name">UTM Link Builder</strong>
+          <span data-i18n="tool.utmbuilder.desc">Campaign links, naming rules, and live QR codes (SVG, PNG)</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../ai-cost-calc/en/">
+          <strong data-i18n="tool.aicostcalc.name">AI Cost Calculator</strong>
+          <span data-i18n="tool.aicostcalc.desc">Compare per-call and monthly costs of 27 AI models from token usage</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../agent-receipts/en/">
+          <strong data-i18n="tool.agentreceipts.name">Agent Receipts</strong>
+          <span data-i18n="tool.agentreceipts.desc">Python kit that verifies an AI coding agent's completion ($39)</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../../" data-i18n="foot.home">MonoGrid Lab tools</a>
+      <a href="#tool" data-i18n="foot.mask">Mask</a>
+      <a href="#tool" data-open-tab="unmask" data-i18n="foot.unmask">Unmask</a>
+      <a href="#how" data-i18n="foot.rules">Detection rules</a>
+      <a href="#faq" data-i18n="foot.faq">FAQ</a>
+      <a href="../../reportfit/" data-i18n="foot.reportfit">ReportFit</a>
+      <a href="../../report-studio/" data-i18n="foot.reportstudio">Report Studio</a>
+      <a href="../../margin-calc/" data-i18n="foot.margincalc">Margin Calculator</a>
+      <a href="../../utm-builder/en/" data-i18n="foot.utmbuilder">UTM Builder</a>
+      <a href="../../ai-cost-calc/en/" data-i18n="foot.aicostcalc">AI Cost Calculator</a>
+      <a href="../../agent-receipts/en/" data-i18n="foot.agentreceipts">Agent Receipts</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">Asset store</a>
+      <a href="../" hreflang="ko">Korean version</a>
+    </div>
+    <p data-i18n="footer.text">MonoGrid Lab builds free tools that finish inside your computer. This page runs as static files and never sends or stores your text, masked result, or restored text on a server.</p>
+    <p class="fine" data-i18n="footer.fine">All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-19</p>
+  </div>
+</footer>
+
+<script src="../assets/core/patterns.js"></script>
+<script src="../assets/core/i18n.js"></script>
+<script src="../assets/core/samples.js"></script>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API Cost Calculator — Compare 27 AI Models | MonoGrid Lab</title>
+<meta name="description" content="Compare per-call and monthly API costs of 27 models — GPT, Claude, Gemini, Mistral, DeepSeek, xAI — with caching, batch and routing savings. Free.">
+<meta name="keywords" content="AI API cost calculator, token cost calculator, LLM API pricing comparison, GPT pricing, Claude pricing, Gemini pricing, Mistral pricing, prompt caching, batch discount, model routing, AI cost savings">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MonoGrid Lab">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://monogrid-lab.github.io/tools/ai-cost-calc/en/">
+<link rel="alternate" hreflang="en" href="https://monogrid-lab.github.io/tools/ai-cost-calc/en/">
+<link rel="alternate" hreflang="ko" href="https://monogrid-lab.github.io/tools/ai-cost-calc/">
+<link rel="alternate" hreflang="x-default" href="https://monogrid-lab.github.io/tools/ai-cost-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoGrid Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:url" content="https://monogrid-lab.github.io/tools/ai-cost-calc/en/">
+<meta property="og:title" content="AI API Cost Calculator · Token &amp; Model Costs — MonoGrid Lab">
+<meta property="og:description" content="Enter tokens or monthly requests, prompt cache rate and batch discount to compare per-call and monthly API costs of 27 models, with routing savings and CSV export. No upload.">
+<meta property="og:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MonoGrid Lab — free web tools that need no install">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI API Cost Calculator · Token &amp; Model Costs — MonoGrid Lab">
+<meta name="twitter:description" content="Compare per-call and monthly API costs of 27 models, simulate prompt caching, batch and routing savings, and export CSV. Free web tool.">
+<meta name="twitter:image" content="https://monogrid-lab.github.io/tools/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='17' width='3.6' height='8'/%3E%3Crect x='14.2' y='12' width='3.6' height='13'/%3E%3Crect x='20.4' y='8' width='3.6' height='17'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "AI API Cost Calculator · Token & Model Cost Comparison",
+   "url": "https://monogrid-lab.github.io/tools/ai-cost-calc/en/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Web browser (Chrome, Edge, Safari)",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "A free browser-only calculator that compares per-call and monthly API costs across 27 models from GPT, Claude, Gemini, Mistral, DeepSeek and xAI using input/output tokens (or monthly requests and prompt length), prompt cache ratio and batch discount, simulates model routing and caching savings, and exports CSV or a share link.",
+   "featureList": [
+    "Enter usage as input/output tokens per request or as monthly requests and prompt characters",
+    "Prompt cache ratio and Batch API discount",
+    "Instant comparison of per-call and monthly costs across 27 models with a baseline multiplier",
+    "Model routing, caching and batch savings simulation with per-item breakdown",
+    "Provider filter and sort by monthly cost, input rate, output rate or name",
+    "Download comparison CSV (UTF-8 BOM)",
+    "Shareable link carrying settings in the URL # fragment (never sent to a server)",
+    "Korean and English interface with 100% browser-local processing"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "MonoGrid Lab"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will this match my actual invoice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is an estimate for planning. Only input, output, cached and batch rates are modeled; tax, long-context surcharges, image/audio input, reasoning tokens, tool-call and web-search fees are not included. Always reconcile against your provider's usage dashboard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I estimate the prompt cache hit rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If a fixed system prompt or document repeats on every call, enter that portion of your input as a percentage. For example, 800 of 2,000 input tokens repeating is 40%. Cache-read rates vary by model; a model with no cache rate (Mistral Small 4) is billed at the full input rate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does batch pricing stack with caching?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The calculator prices cached input first and then applies the batch discount. OpenAI, Anthropic, Google and Mistral apply both; DeepSeek and xAI have no batch tier, so the checkbox does not change their cost."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is model-routing savings calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It assumes that share of simple requests goes to the cheaper model: optimized cost = (1 − share) × baseline + share × cheaper. Total savings is the no-discount baseline cost minus optimized cost, and equals the sum of the caching, batch and routing lines exactly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How are tokens estimated from characters?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Input tokens = round(characters × factor), with defaults of 1.2 for Korean, 0.7 for mixed Korean/English and 0.25 for English. Real token counts vary widely by tokenizer and content, so use your provider's actual token counts for precise budgeting."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is anything I enter sent or stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The page is static files with no server, database or external API, and contains no network request code. Values live only in browser memory and disappear when you close the page. A share link puts your settings after the # in the URL, and browsers never send the fragment to a server."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What's in the CSV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "All 27 models regardless of the filter: provider, input/cached/output rates, batch discount, tokens per request, per-request and monthly cost (USD and KRW), multiple vs baseline, and whether it is the baseline. It includes a UTF-8 BOM so Korean opens cleanly in Excel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "As of when are the prices?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Standard-tier rates checked on December 18, 2026 on each provider's official pricing page. Watch the pricing notes for announced changes (e.g., Gemini 3.8 Flash rising on Jan 1, 2027). Prices can change at any time, so verify on the official pages before finalizing a budget."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MonoGrid Lab",
+     "item": "https://monogrid-lab.github.io/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "AI API Cost Calculator",
+     "item": "https://monogrid-lab.github.io/tools/ai-cost-calc/en/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#calculator" data-i18n="skip">Skip to calculator</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://monogrid-lab.github.io/tools/" aria-label="MonoGrid Lab tools" data-i18n-aria="brand.aria">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MonoGrid Lab</span>
+    </a>
+    <nav class="nav-links" aria-label="Main menu" data-i18n-aria="nav.menuAria">
+      <a href="#calculator" data-i18n="nav.calc">Calculator</a>
+      <a href="#compare" data-i18n="nav.compare">Compare</a>
+      <a href="#sim" data-i18n="nav.sim">Savings</a>
+      <a href="#guide" data-i18n="nav.guide">How it works</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">Asset store</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-aria="nav.langLabel">
+      <button type="button" class="lang-btn" id="langKo" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" class="lang-btn" id="langEn" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Free web tool · No install or sign-up</p>
+      <h1 data-i18n-html="hero.title">Know your <span class="hl">AI API bill</span><br>before you switch models</h1>
+      <p class="lede" data-i18n="hero.lede">Enter input/output tokens (or monthly requests and average prompt length), your prompt cache hit rate, and whether you use batch pricing — and compare per-request and monthly costs across 27 models from OpenAI, Anthropic, Google, Mistral, DeepSeek and xAI instantly. Simulate savings from routing, caching and batch, then export CSV or share a link. Nothing is sent to a server.</p>
+      <ul class="facts">
+        <li data-i18n="hero.fact1">No server upload</li>
+        <li data-i18n="hero.fact2">27 models · 6 providers</li>
+        <li data-i18n="hero.fact3">Cache · batch · routing savings</li>
+        <li data-i18n="hero.fact4">CSV · share link · KO/EN</li>
+      </ul>
+      <noscript><p class="hint" style="margin-top:16px;background:#fff6e0;border:1px solid #f1dfb0;border-radius:10px;padding:10px 12px;color:#8a6100">This tool runs on JavaScript in your browser. Turn JavaScript on and per-model costs are calculated immediately.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+
+      <div class="preset-bar">
+        <span class="preset-label" data-i18n="preset.label">Usage presets</span>
+        <div class="preset-buttons" role="group" aria-label="Usage presets" data-i18n-aria="preset.label">
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetChat" data-i18n="preset.chatbot">Support chatbot</button>
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetCode" data-i18n="preset.code">Coding assistant</button>
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetSummary" data-i18n="preset.summary">Doc summarizer</button>
+          <button type="button" class="btn btn-soft btn-sm preset-btn" id="presetBulk" data-i18n="preset.bulk">Bulk classify</button>
+        </div>
+        <div class="tools-right">
+          <button type="button" class="btn btn-text btn-sm" id="resetBtn" data-i18n="preset.reset">Reset to default</button>
+        </div>
+      </div>
+      <p class="hint" style="margin:-8px 0 16px" data-i18n="preset.note">Presets are example workloads. Replace them with your real traffic and token counts.</p>
+
+      <div class="builder-grid">
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="calc.panelTitle">Usage &amp; discounts</h2>
+            <p data-i18n="calc.panelSub">Change any value and the summary and table recalculate instantly.</p>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="legend.usage">1. How you enter usage</legend>
+            <div class="seg" role="radiogroup" aria-label="1. How you enter usage" data-i18n-aria="legend.usage">
+              <label class="seg-opt" for="modeTokens">
+                <input type="radio" id="modeTokens" name="inputMode" value="tokens" checked>
+                <span data-i18n="mode.tokens">Enter tokens</span>
+              </label>
+              <label class="seg-opt" for="modeChars">
+                <input type="radio" id="modeChars" name="inputMode" value="chars">
+                <span data-i18n="mode.chars">Estimate from characters</span>
+              </label>
+            </div>
+
+            <div id="tokensFields">
+              <div class="field-row">
+                <div class="field">
+                  <label for="inputTokens" data-i18n="label.inputTokens">Input tokens per request</label>
+                  <input class="input input-mono" id="inputTokens" type="number" inputmode="numeric" min="0" step="100" value="2000">
+                  <p class="hint" data-i18n="hint.inputTokens">All prompt, system instruction, conversation history and attached document tokens</p>
+                </div>
+                <div class="field">
+                  <label for="outputTokens" data-i18n="label.outputTokens">Output tokens per request</label>
+                  <input class="input input-mono" id="outputTokens" type="number" inputmode="numeric" min="0" step="50" value="500">
+                  <p class="hint" data-i18n="hint.outputTokens">Response tokens the model generates (including reasoning tokens)</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="charsFields" hidden>
+              <div class="field-row">
+                <div class="field">
+                  <label for="charsInput" data-i18n="label.chars">Average prompt length (characters)</label>
+                  <input class="input input-mono" id="charsInput" type="number" inputmode="numeric" min="0" step="100" value="1200">
+                  <p class="hint" data-i18n="hint.chars">Characters including spaces</p>
+                </div>
+                <div class="field">
+                  <label for="charLang" data-i18n="label.charLang">Characters-to-tokens factor</label>
+                  <select class="input" id="charLang">
+                    <option value="ko" selected data-i18n="opt.charLang.ko">Korean (×1.2)</option>
+                    <option value="mixed" data-i18n="opt.charLang.mixed">Korean + English mix (×0.7)</option>
+                    <option value="en" data-i18n="opt.charLang.en">English (×0.25)</option>
+                  </select>
+                  <p class="hint" data-i18n="hint.charLang">Tokenizers differ, so this is only a rough estimate.</p>
+                </div>
+              </div>
+              <p class="hint strong" id="charsPreview">Estimated input tokens/request: 1,440</p>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+              <label for="requests" data-i18n="label.requests">Requests per month</label>
+              <input class="input input-mono" id="requests" type="number" inputmode="numeric" min="0" step="1000" value="10000">
+              <p class="hint" data-i18n="hint.requests">API calls you send in a month</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="legend.discount">2. Discount options</legend>
+            <div class="field">
+              <label for="cacheRatio" data-i18n="label.cacheRatio">Prompt cache hit rate (%)</label>
+              <input class="input input-mono" id="cacheRatio" type="number" inputmode="decimal" min="0" max="100" step="5" value="0">
+              <p class="hint" data-i18n="hint.cacheRatio">Share of input tokens served from cache — usually a repeated system prompt, document or conversation prefix.</p>
+            </div>
+            <label class="check" for="batchToggle">
+              <input type="checkbox" id="batchToggle">
+              <span><span data-i18n="label.batch">Apply Batch API discount</span><small data-i18n="hint.batch">50% off for async processing (within 24 hours). Models without batch pricing are left unchanged.</small></span>
+            </label>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="legend.display">3. Display</legend>
+            <div class="field">
+              <label for="fxRate" data-i18n="label.fxRate">Exchange rate (KRW per USD)</label>
+              <input class="input input-mono" id="fxRate" type="number" inputmode="decimal" min="1" step="10" value="1400">
+              <p class="hint" data-i18n="hint.fxRate">For reference only. Providers bill in USD and tax is excluded.</p>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head">
+            <h2 data-i18n="panel.resultTitle">At a glance</h2>
+            <p data-i18n="panel.resultSub">Summary for the current inputs.</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpi.cheapest">Cheapest model</span>
+              <strong class="kpi-value" id="kpiCheapName">—</strong>
+              <span class="kpi-sub" id="kpiCheapSub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpi.baseline">Baseline monthly cost</span>
+              <strong class="kpi-value" id="kpiBaseValue">—</strong>
+              <span class="kpi-sub" id="kpiBaseSub"></span>
+            </div>
+            <div class="kpi kpi-accent">
+              <span class="kpi-label" data-i18n="kpi.saving">Monthly savings (simulated)</span>
+              <strong class="kpi-value" id="kpiSaveValue">—</strong>
+              <span class="kpi-sub" id="kpiSaveSub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label" data-i18n="kpi.usage">Usage per request</span>
+              <strong class="kpi-value" id="kpiUsageValue">—</strong>
+              <span class="kpi-sub" id="kpiUsageSub"></span>
+            </div>
+          </div>
+
+          <p class="usage-line" id="usageSummary" aria-live="polite"></p>
+
+          <div class="alert" id="alertBox" role="alert" hidden></div>
+
+          <div class="link-actions">
+            <button type="button" class="btn btn-primary" id="csvBtn" data-i18n="btn.csv">Download comparison CSV</button>
+            <button type="button" class="btn btn-ghost" id="copyLinkBtn" data-i18n="btn.copy">Copy share link</button>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label for="shareLink" data-i18n="label.shareLink">Share link</label>
+            <input class="input input-mono input-sm" id="shareLink" type="text" readonly spellcheck="false" aria-describedby="shareHint">
+            <p class="hint" id="shareHint" data-i18n="hint.shareLink">Settings live after the # and are never sent to a server.</p>
+            <p class="hint" id="copyNote" aria-live="polite">&nbsp;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="compare.title">Model cost comparison</h2>
+        <p data-i18n="compare.desc">Per-request and monthly costs for all 27 models under your current usage, lowest first. The multiple vs the baseline model is shown alongside.</p>
+      </div>
+
+      <div class="panel">
+        <div class="table-tools">
+          <div class="field">
+            <label for="provFilter" data-i18n="label.provFilter">Provider</label>
+            <select class="input" id="provFilter">
+              <option value="all" selected data-i18n="opt.allProviders">All providers</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="google">Google</option>
+              <option value="mistral">Mistral</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="xai">xAI</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortMode" data-i18n="label.sortMode">Sort</label>
+            <select class="input" id="sortMode">
+              <option value="cost" selected data-i18n="opt.sort.cost">Lowest monthly cost</option>
+              <option value="input" data-i18n="opt.sort.input">Lowest input price</option>
+              <option value="output" data-i18n="opt.sort.output">Lowest output price</option>
+              <option value="name" data-i18n="opt.sort.name">Name</option>
+            </select>
+          </div>
+          <span class="table-count" id="compareCount" aria-live="polite"></span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="table compare-table">
+            <caption class="sr-only" data-i18n="compare.title">Model cost comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col" data-i18n="col.model">Model</th>
+                <th scope="col" class="num" data-i18n="col.input">Input $/1M</th>
+                <th scope="col" class="num" data-i18n="col.cached">Cached $/1M</th>
+                <th scope="col" class="num" data-i18n="col.output">Output $/1M</th>
+                <th scope="col" class="num" data-i18n="col.perReq">Per request</th>
+                <th scope="col" class="num" data-i18n="col.monthly">Monthly</th>
+                <th scope="col" class="num" data-i18n="col.krw">Monthly KRW (ref.)</th>
+                <th scope="col" class="num" data-i18n="col.vs">vs baseline</th>
+                <th scope="col" data-i18n="col.action">Baseline</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint" data-i18n="compare.scrollHint">Swipe the table sideways to see every column.</p>
+        <p class="empty" id="compareEmpty" hidden data-i18n="compare.empty">No models for the selected provider.</p>
+        <p class="hint" style="margin-top:12px" data-i18n="compare.note">All rates are USD per 1M tokens. Long-context surcharges, image/audio input, tool calls and web-search fees are not included.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sim">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="sim.title">Cost-saving simulator</h2>
+        <p data-i18n="sim.desc">Pick a baseline model and choose what share of simple requests you route to a cheaper one. Caching, batch and routing savings are broken out separately.</p>
+      </div>
+
+      <div class="panel">
+        <div class="sim-controls">
+          <div class="field">
+            <label for="baseModel" data-i18n="label.baseModel">Baseline model (what you use now)</label>
+            <select class="input" id="baseModel"></select>
+          </div>
+          <div class="field">
+            <label for="routeModel" data-i18n="label.routeModel">Cheaper model to route to</label>
+            <select class="input" id="routeModel"></select>
+          </div>
+          <div class="field">
+            <label for="routeRatio" data-i18n="label.routeRatio">Share of simple requests (%)</label>
+            <input class="input input-mono" id="routeRatio" type="number" inputmode="decimal" min="0" max="100" step="5" value="30">
+            <p class="hint" data-i18n="hint.routeRatio">Share of light requests (classification, FAQ, short summaries) sent to the cheaper model</p>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-soft" id="routeCheapestBtn" style="width:100%" data-i18n="btn.routeCheapest">Use current cheapest model</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-5">
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.fullPrice">Baseline cost, no discounts</span>
+            <strong class="kpi-value" id="simFull">—</strong>
+          </div>
+          <div class="kpi kpi-accent">
+            <span class="kpi-label" data-i18n="sim.optimized">Optimized monthly cost</span>
+            <strong class="kpi-value" id="simOptimized">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.savingTotal">Monthly savings</span>
+            <strong class="kpi-value" id="simSaving">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.savingPct">Savings rate</span>
+            <strong class="kpi-value" id="simSavingPct">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-i18n="sim.annual">Annual savings</span>
+            <strong class="kpi-value" id="simAnnual">—</strong>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3 data-i18n="sim.breakdownTitle">Savings breakdown</h3>
+          <ul class="formula-list breakdown-list">
+            <li>
+              <span id="simCacheLabel">Prompt caching (0%)</span>
+              <strong class="breakdown-value" id="simCacheValue">—</strong>
+            </li>
+            <li>
+              <span data-i18n="sim.batchRow">Batch discount</span>
+              <strong class="breakdown-value" id="simBatchValue">—</strong>
+            </li>
+            <li>
+              <span id="simRouteLabel">Model routing</span>
+              <strong class="breakdown-value" id="simRouteValue">—</strong>
+            </li>
+            <li class="breakdown-total">
+              <span data-i18n="sim.totalRow">Total</span>
+              <strong class="breakdown-value" id="simTotalValue">—</strong>
+            </li>
+          </ul>
+          <p class="hint" data-i18n="sim.note">Savings = baseline cost with no discounts minus optimized monthly cost, and equals the sum of the caching, batch and routing lines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="guide.title">Formulas and assumptions</h2>
+        <p data-i18n="guide.desc">The exact formulas are published here so the same inputs always produce the same result.</p>
+      </div>
+
+      <ol class="steps" style="list-style:none;padding:0;margin:0 0 16px">
+        <li data-i18n-html="guide.step1"><b>Enter usage</b> — monthly requests and input/output tokens per request (or prompt length in characters).</li>
+        <li data-i18n-html="guide.step2"><b>Set discounts</b> — add your cache hit rate and toggle batch to match the real bill.</li>
+        <li data-i18n-html="guide.step3"><b>Compare & share</b> — compare models in the table, run the simulation, then export CSV or share the link.</li>
+      </ol>
+
+      <div class="panel formula-panel">
+        <h3 data-i18n="guide.formulaTitle">Cost formulas</h3>
+        <ul class="formula-list">
+          <li><span data-i18n="formula.cache">With caching</span><code data-i18n="formula.cacheText">cached input × cached rate + (input − cached input) × input rate + output × output rate (÷ 1,000,000)</code></li>
+          <li><span data-i18n="formula.batch">Batch discount</span><code data-i18n="formula.batchText">total × (1 − model batch discount). 50% for OpenAI, Anthropic, Google and Mistral; not offered for DeepSeek or xAI</code></li>
+          <li><span data-i18n="formula.chars">Characters to tokens</span><code data-i18n="formula.charsText">input tokens = round(characters × factor). Korean 1.2 · mixed 0.7 · English 0.25</code></li>
+          <li><span data-i18n="formula.sim">Savings simulation</span><code data-i18n="formula.simText">baseline cost with no discounts − [(1 − routing share) × baseline model + routing share × cheaper model]</code></li>
+        </ul>
+      </div>
+
+      <div class="panel formula-panel" style="margin-top:16px">
+        <h3 data-i18n="guide.pricingTitle">Pricing data notes (Dec 18, 2026)</h3>
+        <ul class="note-list">
+          <li data-i18n="guide.pricing1">Rates are standard-tier USD per 1M tokens from each provider's official pricing page.</li>
+          <li data-i18n="guide.pricing2">DeepSeek uses peak-hour rates; off-peak is 50% cheaper. DeepSeek and xAI do not offer batch discounts.</li>
+          <li data-i18n="guide.pricing3">Gemini 3.8 Flash is scheduled to rise to $1.50 input / $7.50 output on Jan 1, 2027. Mistral Small 4 has no published cached-input rate, so it is calculated without a cache discount.</li>
+          <li data-i18n="guide.pricing4">Prices change often. Check the official pricing pages again before locking a budget.</li>
+        </ul>
+        <p class="source-title" data-i18n="guide.sources">Sources</p>
+        <ul class="source-list">
+          <li><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceOpenai">OpenAI pricing</a></li>
+          <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceAnthropic">Anthropic pricing</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceGoogle">Google Gemini pricing</a></li>
+          <li><a href="https://docs.mistral.ai/inference/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceMistral">Mistral pricing</a></li>
+          <li><a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceDeepseek">DeepSeek pricing</a></li>
+          <li><a href="https://docs.grok.com/developers/pricing" target="_blank" rel="noopener noreferrer" data-i18n="guide.sourceXai">xAI Grok pricing</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="faq.title">Frequently asked questions</h2>
+        <p data-i18n="faq.sub">See what is and is not included in the calculation.</p>
+      </div>
+
+      <details>
+        <summary data-i18n="faq.q1">Will this match my actual invoice?</summary>
+        <p data-i18n="faq.a1">It is an estimate for planning. Only input, output, cached and batch rates are modeled; tax, long-context surcharges, image/audio input, reasoning tokens, tool-call and web-search fees are not included. Always reconcile against your provider's usage dashboard.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">How do I estimate the prompt cache hit rate?</summary>
+        <p data-i18n="faq.a2">If a fixed system prompt or document repeats on every call, enter that portion of your input as a percentage. For example, 800 of 2,000 input tokens repeating is 40%. Cache-read rates vary by model; a model with no cache rate (Mistral Small 4) is billed at the full input rate.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Does batch pricing stack with caching?</summary>
+        <p data-i18n="faq.a3">Yes. The calculator prices cached input first and then applies the batch discount. OpenAI, Anthropic, Google and Mistral apply both; DeepSeek and xAI have no batch tier, so the checkbox does not change their cost.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">How is model-routing savings calculated?</summary>
+        <p data-i18n="faq.a4">It assumes that share of simple requests goes to the cheaper model: optimized cost = (1 − share) × baseline + share × cheaper. Total savings is the no-discount baseline cost minus optimized cost, and equals the sum of the caching, batch and routing lines exactly.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">How are tokens estimated from characters?</summary>
+        <p data-i18n="faq.a5">Input tokens = round(characters × factor), with defaults of 1.2 for Korean, 0.7 for mixed Korean/English and 0.25 for English. Real token counts vary widely by tokenizer and content, so use your provider's actual token counts for precise budgeting.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">Is anything I enter sent or stored?</summary>
+        <p data-i18n="faq.a6">No. The page is static files with no server, database or external API, and contains no network request code. Values live only in browser memory and disappear when you close the page. A share link puts your settings after the # in the URL, and browsers never send the fragment to a server.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">What's in the CSV?</summary>
+        <p data-i18n="faq.a7">All 27 models regardless of the filter: provider, input/cached/output rates, batch discount, tokens per request, per-request and monthly cost (USD and KRW), multiple vs baseline, and whether it is the baseline. It includes a UTF-8 BOM so Korean opens cleanly in Excel.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q8">As of when are the prices?</summary>
+        <p data-i18n="faq.a8">Standard-tier rates checked on December 18, 2026 on each provider's official pricing page. Watch the pricing notes for announced changes (e.g., Gemini 3.8 Flash rising on Jan 1, 2027). Prices can change at any time, so verify on the official pages before finalizing a budget.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="wrap">
+      <div class="panel cta-panel">
+        <h2 data-i18n="cta.title">Share the numbers with your team — link or CSV</h2>
+        <p data-i18n="cta.p">Compare models on the same usage first, then keep the result as a shareable link or CSV. Other tools and design assets are on the MonoGrid Studio store.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#calculator" data-i18n="cta.primary">Back to calculator</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="cta.store">Browse the store on Gumroad</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section store-sec" id="store">
+    <div class="wrap">
+      <div class="panel store-card">
+        <div>
+          <p class="store-kicker" data-i18n="store.kicker">MonoGrid Studio store</p>
+          <h3 data-i18n="store.title">Browse all developer tools and design assets</h3>
+          <p class="store-line" data-i18n="store.line">Developer tools like Prompt Guard, Agent Receipts and ReportFit, plus design bundles for SaaS decks — all on the Gumroad store.</p>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="store.all">Browse the store on Gumroad</a>
+          <span class="store-note" data-i18n="store.note">Pay and download on Gumroad</span>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:26px">
+        <h2 data-i18n="tools.title">More MonoGrid Lab tools</h2>
+        <p data-i18n="tools.desc">Free tools built on the same rule: everything runs in your browser and nothing is uploaded.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="../../reportfit/">
+          <strong data-i18n="tool.reportfit.name">ReportFit</strong>
+          <span data-i18n="tool.reportfit.desc">Turns Naver, Meta, Google and Kakao ad CSVs into client-ready reports</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../report-studio/">
+          <strong data-i18n="tool.reportstudio.name">Report Studio</strong>
+          <span data-i18n="tool.reportstudio.desc">Review, payout and pricing analysis with action items from seller CSVs</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../margin-calc/">
+          <strong data-i18n="tool.margincalc.name">Seller Margin Calculator</strong>
+          <span data-i18n="tool.margincalc.desc">Per-order profit and break-even ROAS from price, cost, fees and shipping</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../utm-builder/en/">
+          <strong data-i18n="tool.utmbuilder.name">UTM Link Builder</strong>
+          <span data-i18n="tool.utmbuilder.desc">Campaign links, naming rules and instant QR (SVG/PNG)</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+        <a class="tool-card" href="../../agent-receipts/en/">
+          <strong data-i18n="tool.agentreceipts.name">Agent Receipts</strong>
+          <span data-i18n="tool.agentreceipts.desc">Python kit that verifies AI coding agents' “done” ($39)</span>
+          <em data-i18n="tool.visit">Open</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../../" data-i18n="foot.home">MonoGrid Lab tools</a>
+      <a href="#calculator" data-i18n="foot.calc">Calculator</a>
+      <a href="#compare" data-i18n="foot.compare">Compare</a>
+      <a href="#sim" data-i18n="foot.sim">Savings simulator</a>
+      <a href="#guide" data-i18n="foot.guide">How it works</a>
+      <a href="#faq" data-i18n="foot.faq">FAQ</a>
+      <a href="../../reportfit/" data-i18n="foot.reportfit">ReportFit</a>
+      <a href="../../report-studio/" data-i18n="foot.reportstudio">Report Studio</a>
+      <a href="../../margin-calc/" data-i18n="foot.margincalc">Margin Calculator</a>
+      <a href="../../utm-builder/en/" data-i18n="foot.utmbuilder">UTM Builder</a>
+      <a href="../../prompt-guard/en/">Prompt Guard</a>
+      <a href="../../agent-receipts/en/" data-i18n="foot.agentreceipts">Agent Receipts</a>
+      <a href="https://monogridstudiohq.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">Asset store</a>
+      <a href="../" hreflang="ko">Korean version</a>
+    </div>
+    <p data-i18n="footer.text">MonoGrid Lab builds free tools that finish inside your computer. This page is static files only and never sends your usage inputs or results to a server.</p>
+    <p class="fine" data-i18n="footer.fine">Rates are standard-tier list prices from official provider pages as of Dec 18, 2026, for reference only. Last updated 2026-12-18</p>
+  </div>
+</footer>
+
+<script src="../assets/core/models.js"></script>
+<script src="../assets/core/i18n.js"></script>
+<script src="../assets/core/calc.js"></script>
+<script src="../assets/core/csv.js"></script>
+<script src="../assets/core/share.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
