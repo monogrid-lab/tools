@@ -167,6 +167,11 @@ var MGI18N = (function () {
       "store.line": "Claude Code 훅에 붙어 도구 호출을 해시 체인으로 기록하고, 종료코드·테스트 결과·파일 트리 해시로 완료를 검증하는 키트입니다. 검증 테스트 121개와 라이트 버전을 함께 받습니다.",
       "store.all": "스토어 전체 보기",
       "store.note": "$39 · Gumroad에서 결제·다운로드",
+
+      "rescta.kicker": "Prompt Guard CLI · MonoGrid Studio",
+      "rescta.line": ".env 파일·로그·폴더를 매일 가리신다면? Prompt Guard CLI는 같은 규칙을 터미널에서 한 명령으로 실행합니다. 무료 Lite로 시작하고, $19 Pro에서 Git pre-commit 훅과 암호화 복원맵을 더하세요.",
+      "rescta.lite": "Prompt Guard Lite ($0+)",
+      "rescta.pro": "Prompt Guard Pro — $19",
       "cli.kicker": "MonoGrid Studio · Prompt Guard 로컬 CLI",
       "cli.title": "웹툴 말고 터미널에서도 — 로컬 CLI 패키지",
       "cli.line": "파일·폴더·파이프의 .env와 로그를 한 명령으로 마스킹하고, AI 응답의 자리표시자는 저장한 복원맵으로 되돌립니다. Python 3.8+ 표준 라이브러리만 쓰고 네트워크 요청이 없는 로컬 CLI입니다.",
@@ -368,6 +373,11 @@ var MGI18N = (function () {
       "store.line": "Claude Code hooks record every tool call in a hash-chained log, and the kit verifies completion with exit codes, test results and a file-tree hash. Includes 121 verification tests and the Lite version.",
       "store.all": "Browse the store",
       "store.note": "$39 · Pay and download on Gumroad",
+
+      "rescta.kicker": "Prompt Guard CLI · MonoGrid Studio",
+      "rescta.line": "Masking .env files, logs or a whole folder every day? Prompt Guard CLI runs the same rules from the terminal in one command. Start free with Lite, or add the Git pre-commit hook and encrypted restore maps with Pro ($19).",
+      "rescta.lite": "Prompt Guard Lite ($0+)",
+      "rescta.pro": "Prompt Guard Pro — $19",
       "cli.kicker": "MonoGrid Studio · Prompt Guard local CLI",
       "cli.title": "Prefer the terminal? — local CLI packages",
       "cli.line": "Mask .env files and logs across files, folders and pipes in one command, then restore placeholders in the AI reply from a saved restore map. A local CLI that uses only the Python 3.8+ standard library and makes no network requests.",

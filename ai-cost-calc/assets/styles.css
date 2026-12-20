@@ -318,8 +318,13 @@ details p { margin-top: 9px; font-size: 13.5px; color: var(--ink-soft); }
 .store-actions { display: flex; flex-direction: column; gap: 8px; }
 .store-actions .btn { text-align: center; }
 .store-note { font-size: 11.5px; color: #6b7280; text-align: center; }
+/* 결과 화면의 다음 단계 안내 (Prompt Guard — 같은 텍스트를 AI로 보내기 전에) */
+.next-step { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; background: var(--brand-soft); }
+.next-kicker { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; }
+.next-line { font-size: 13px; color: var(--ink-soft); }
+.next-step .cta-actions { justify-content: flex-start; margin-top: 10px; }
 @media (max-width: 780px) { .store-card { grid-template-columns: 1fr; } }
-@media print { .store-sec { display: none; } }
+@media print { .store-sec, .next-step { display: none; } }
 
 /* ── 반응형 ── */
 @media (max-width: 980px) {
