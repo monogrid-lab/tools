@@ -4,6 +4,8 @@
    - IP: RFC 5737 문서용 대역(192.0.2.x, 198.51.100.x, 203.0.113.x)과 사설 대역(10.x)
    - 카드: 4242 4242 4242 4242 (결제 테스트용 공개 번호, Luhn 통과)
    - 주민등록번호: 900101-1234567 (흔히 쓰이는 가짜 예시)
+   - 사업자등록번호: 123-45-67891 / 1234567891 (체크 디지트만 맞춘 가상 번호)
+   - 하이픈 없는 전화번호: 01098765432 (가상 번호)
    - API 키: 공개 문서에 쓰이는 자리표시자/가짜 문자열 */
 var MGSAMPLES = {
   keywords: {
@@ -18,11 +20,14 @@ var MGSAMPLES = {
       "\n" +
       "1. 지난주 고객 문의 요약\n" +
       "- 담당자 연락처: 김민지 010-2345-6789, 내선 02-555-0198\n" +
+      "- 문자 수신 번호(하이픈 없음): 01098765432\n" +
       "- 대표 메일: minji.kim@example.com / 고객지원 cs-team@example.kr\n" +
       "- VIP 고객 문의가 많아 개인 응대 비중이 높음.\n" +
       "\n" +
       "2. 정산·환불 처리\n" +
       "- 환불 계좌 예시: 110-234-567890 (예금주 예시)\n" +
+      "- 거래처 사업자등록번호 예시: 123-45-67891 (가상 번호)\n" +
+      "- 사업자등록번호(하이픈 없음): 1234567891 (같은 가상 번호)\n" +
       "- 법인카드 결제 건 확인용 번호: 4242 4242 4242 4242 (테스트 카드)\n" +
       "- 고객 확인용 주민등록번호 예시: 900101-1234567\n" +
       "\n" +
@@ -37,11 +42,14 @@ var MGSAMPLES = {
       "\n" +
       "1. Last week's customer inquiries\n" +
       "- Contact: Minji Kim 010-2345-6789, desk 02-555-0198\n" +
+      "- Text number (no hyphens): 01098765432\n" +
       "- Main inbox: minji.kim@example.com / support cs-team@example.kr\n" +
       "- Many VIP customers wrote in, so personal replies take most of the time.\n" +
       "\n" +
       "2. Refunds and billing\n" +
       "- Refund account example: 110-234-567890 (holder: example)\n" +
+      "- Vendor business registration number: 123-45-67891 (fictional)\n" +
+      "- Business registration number (no hyphens): 1234567891 (same fictional number)\n" +
       "- Corporate card used for test: 4242 4242 4242 4242 (test card)\n" +
       "- Customer identity example: 900101-1234567\n" +
       "\n" +

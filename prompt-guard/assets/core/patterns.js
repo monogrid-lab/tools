@@ -4,13 +4,14 @@ var MGGuard = (function () {
   "use strict";
 
   var CATEGORIES = ["email", "phone", "rrn", "finance", "secret", "ip", "keyword"];
-  var TOKEN_ORDER = ["EMAIL", "PHONE", "RRN", "CARD", "ACCOUNT", "API_KEY", "JWT", "SECRET", "IP", "KEYWORD"];
+  var TOKEN_ORDER = ["EMAIL", "PHONE", "RRN", "CARD", "ACCOUNT", "BIZ_NO", "API_KEY", "JWT", "SECRET", "IP", "KEYWORD"];
   var TOKEN_CATEGORY = {
     EMAIL: "email",
     PHONE: "phone",
     RRN: "rrn",
     CARD: "finance",
     ACCOUNT: "finance",
+    BIZ_NO: "finance",
     API_KEY: "secret",
     JWT: "secret",
     SECRET: "secret",
@@ -47,6 +48,8 @@ var MGGuard = (function () {
   var RE_PHONE_DOM = /\b0(?:10|1[16789]|2|3[1-3]|4[1-4]|5[1-4]|6[1-4]|70|50[3-8])([- .]?)\d{3,4}\1\d{4}\b/g;
   var RE_PHONE_INTL = /\+82[- .]?0?(?:10|1[16789]|2|3[1-3]|4[1-4]|5[1-4]|6[1-4]|70|50[3-8])([- .]?)\d{3,4}\1\d{4}\b/g;
   var RE_ACCOUNT = /\b\d{2,6}(?:-\d{2,6}){1,3}\b/g;
+  var RE_BIZ_NO = /\b\d{3}-\d{2}-\d{5}\b/g;
+  var RE_BIZ_NO_PLAIN = /\b\d{10}\b/g;
   var RE_ACCOUNT_CTX = /(?:계좌(?:번호)?|입금\s*계좌|account(?:\s*(?:number|no\.?))?|acct\.?)\s*(?:은|는|이|가|[:：#])?\s*([0-9][0-9 -]{7,18}[0-9])/gi;
   var RE_EMAIL = /[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){0,8}\.[A-Za-z]{2,24}\b/g;
   var RE_IPV4 = /\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/g;
@@ -147,6 +150,25 @@ var MGGuard = (function () {
     var mid = groups[1], last = groups[groups.length - 1];
     if (groups.length === 2) { return last.length === 4; }
     return (mid.length === 3 || mid.length === 4) && last.length === 4;
+  }
+
+  /* 사업자등록번호(국세청 체크 디지트): 앞 9자리에 [1,3,7,1,3,7,1,3,5]를 곱해 더하고,
+     9번째 자리×5의 십의 자리를 한 번 더한 뒤 (10 - 합 mod 10) mod 10 == 마지막 자리인지 본다. */
+  function validBizNo(digits) {
+    if (!digits || digits.length !== 10) { return false; }
+    var first = digits.charCodeAt(0) - 48;
+    if (first < 1 || first > 9) { return false; }
+    var weights = [1, 3, 7, 1, 3, 7, 1, 3, 5];
+    var sum = 0;
+    for (var i = 0; i < 9; i++) {
+      var n = digits.charCodeAt(i) - 48;
+      if (n < 0 || n > 9) { return false; }
+      sum += n * weights[i];
+    }
+    var ninth = digits.charCodeAt(8) - 48;
+    sum += Math.floor((ninth * 5) / 10);
+    var check = (10 - (sum % 10)) % 10;
+    return check === digits.charCodeAt(9) - 48;
   }
 
   function insideUrlCredentials(text, start) {
@@ -286,6 +308,19 @@ var MGGuard = (function () {
 
     /* 5) 계좌번호 */
     if (enabled.finance) {
+      /* 사업자등록번호 — 하이픈 형식이 계좌번호보다 먼저 잡히도록 우선순위 55 */
+      scanRe(RE_BIZ_NO, "BIZ_NO", 55, {
+        check: function (m, s, e, v) {
+          if (!numericBoundary(text, s, e)) { return false; }
+          return validBizNo(v.replace(/-/g, ""));
+        }
+      });
+      scanRe(RE_BIZ_NO_PLAIN, "BIZ_NO", 55, {
+        check: function (m, s, e, v) {
+          if (!numericBoundary(text, s, e)) { return false; }
+          return validBizNo(v);
+        }
+      });
       scanRe(RE_ACCOUNT, "ACCOUNT", 60, {
         check: function (m, s, e, v) {
           var groups = v.split("-");
@@ -503,6 +538,7 @@ var MGGuard = (function () {
     normalizeEnabled: normalizeEnabled,
     normalizeKeywords: normalizeKeywords,
     luhnValid: luhnValid,
+    validBizNo: validBizNo,
     analyze: analyze,
     restore: restore
   };

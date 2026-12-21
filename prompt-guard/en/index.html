@@ -103,7 +103,7 @@
      "name": "Are there false positives or misses?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Detection is regex-based and not perfect. National IDs are masked only when the birth date is valid, card numbers only when they pass the Luhn check, and phone patterns are limited so dates and version numbers are not caught. Names, addresses, or internal code names without a pattern should be added as custom keywords."
+      "text": "Detection is regex-based and not perfect. National IDs are masked only when the birth date is valid, card numbers only when they pass the Luhn check, business registration numbers only when the NTS check digit matches, and phone patterns are limited so dates and version numbers are not caught. Names, addresses, or internal code names without a pattern should be added as custom keywords."
      }
     },
     {
@@ -127,7 +127,7 @@
      "name": "Is the sample data real personal information?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, and example keys from public docs. No real person's information is included."
+      "text": "No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, a hyphen-less number 01098765432, a fictional business registration number 123-45-67891 that only satisfies the checksum, and example keys from public docs. No real person's information is included."
      }
     }
    ]
@@ -240,7 +240,7 @@
                 </label>
                 <label class="cat-toggle" for="catPhone">
                   <input type="checkbox" id="catPhone" checked>
-                  <span class="cat-body"><strong data-i18n="cat.phone.label">Korean phone numbers</strong><small data-i18n="cat.phone.hint">010-1234-5678, 02-123-4567, +82 10-…</small></span>
+                  <span class="cat-body"><strong data-i18n="cat.phone.label">Korean phone numbers</strong><small data-i18n="cat.phone.hint">010-1234-5678, 01012345678, 02-123-4567, +82 10-…</small></span>
                 </label>
                 <label class="cat-toggle" for="catRrn">
                   <input type="checkbox" id="catRrn" checked>
@@ -248,7 +248,7 @@
                 </label>
                 <label class="cat-toggle" for="catFinance">
                   <input type="checkbox" id="catFinance" checked>
-                  <span class="cat-body"><strong data-i18n="cat.finance.label">Card &amp; bank account numbers</strong><small data-i18n="cat.finance.hint">15–16 digit cards (Luhn checked), hyphenated accounts</small></span>
+                  <span class="cat-body"><strong data-i18n="cat.finance.label">Card, account &amp; business numbers</strong><small data-i18n="cat.finance.hint">15–16 digit cards (Luhn), hyphenated accounts, business numbers (checksum)</small></span>
                 </label>
                 <label class="cat-toggle" for="catSecret">
                   <input type="checkbox" id="catSecret" checked>
@@ -385,7 +385,7 @@
           <div class="rule"><h3 data-i18n="rule.email.title">Email → [EMAIL_n]</h3><p data-i18n="rule.email.desc">Standard email addresses. The same address keeps the same number. File names like icon@2x.png are excluded.</p></div>
           <div class="rule"><h3 data-i18n="rule.phone.title">Phone → [PHONE_n]</h3><p data-i18n="rule.phone.desc">Mobiles such as 010 and 011, area codes such as 02 and 031, 070 and 050x, and +82 international format. Separators must stay consistent.</p></div>
           <div class="rule"><h3 data-i18n="rule.rrn.title">National ID → [RRN_n]</h3><p data-i18n="rule.rrn.desc">Six birth-date digits, a hyphen, and seven digits starting with 1–8. Masked only when the month and day are valid calendar dates.</p></div>
-          <div class="rule"><h3 data-i18n="rule.finance.title">Card &amp; account → [CARD_n] · [ACCOUNT_n]</h3><p data-i18n="rule.finance.desc">Cards only at 15 or 16 digits passing the Luhn check. Accounts at 10–14 digits split by hyphens, or numbers after the word account or 계좌.</p></div>
+          <div class="rule"><h3 data-i18n="rule.finance.title">Card, account &amp; business number → [CARD_n] · [ACCOUNT_n] · [BIZ_NO_n]</h3><p data-i18n="rule.finance.desc">Cards only at 15 or 16 digits passing the Luhn check. Accounts at 10–14 digits split by hyphens, or numbers after the word account or 계좌. Business registration numbers are 10 digits (123-45-67891 or 1234567891) masked as [BIZ_NO_n] only when the NTS check digit matches.</p></div>
           <div class="rule"><h3 data-i18n="rule.secret.title">API key &amp; token → [API_KEY_n] · [JWT_n] · [SECRET_n]</h3><p data-i18n="rule.secret.desc">Known key formats such as sk-, AIza, ghp_, AKIA, xox, Stripe, hf_, glpat-, and npm_, JWTs starting with eyJ, Bearer tokens, PASSWORD, SECRET, and TOKEN values in .env files, and passwords inside URLs.</p></div>
           <div class="rule"><h3 data-i18n="rule.ip.title">IPv4 → [IP_n]</h3><p data-i18n="rule.ip.desc">Dotted IPv4 addresses with octets from 0 to 255. Digit and dot boundaries are checked so version numbers do not collide.</p></div>
           <div class="rule"><h3 data-i18n="rule.keyword.title">Custom keyword → [KEYWORD_n]</h3><p data-i18n="rule.keyword.desc">Words you enter are masked ignoring letter case. Parts of longer values already caught by a regex detector are left whole.</p></div>
@@ -396,7 +396,7 @@
         <h3 data-i18n="limits.title">Good to know (limits)</h3>
         <ul class="note-list">
           <li data-i18n="limits.1">Automatic detection is regex-based and never 100% complete. Add names, addresses, company names, or meeting details as custom keywords.</li>
-          <li data-i18n="limits.2">National IDs and card numbers are masked only when they pass format validation. Typos or unusual formats can be missed.</li>
+          <li data-i18n="limits.2">National IDs, card numbers, and business registration numbers are masked only when they pass format validation. Typos or unusual formats can be missed.</li>
           <li data-i18n="limits.3">This tool runs inside your browser and never sends or stores your input. Everything disappears when you close the page.</li>
           <li data-i18n="limits.4">The safest option is not to send sensitive information to AI at all. Give the masked result one more look before you send it.</li>
         </ul>
@@ -429,7 +429,7 @@
       </details>
       <details>
         <summary data-i18n="faq.q5">Are there false positives or misses?</summary>
-        <p data-i18n="faq.a5">Detection is regex-based and not perfect. National IDs are masked only when the birth date is valid, card numbers only when they pass the Luhn check, and phone patterns are limited so dates and version numbers are not caught. Names, addresses, or internal code names without a pattern should be added as custom keywords.</p>
+        <p data-i18n="faq.a5">Detection is regex-based and not perfect. National IDs are masked only when the birth date is valid, card numbers only when they pass the Luhn check, business registration numbers only when the NTS check digit matches, and phone patterns are limited so dates and version numbers are not caught. Names, addresses, or internal code names without a pattern should be added as custom keywords.</p>
       </details>
       <details>
         <summary data-i18n="faq.q6">How do I add custom keywords?</summary>
@@ -441,7 +441,7 @@
       </details>
       <details>
         <summary data-i18n="faq.q8">Is the sample data real personal information?</summary>
-        <p data-i18n="faq.a8">No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, and example keys from public docs. No real person's information is included.</p>
+        <p data-i18n="faq.a8">No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, a hyphen-less number 01098765432, a fictional business registration number 123-45-67891 that only satisfies the checksum, and example keys from public docs. No real person's information is included.</p>
       </details>
     </div>
   </section>
@@ -538,7 +538,7 @@
       <a href="../" hreflang="ko">Korean version</a>
     </div>
     <p data-i18n="footer.text">MonoGrid Lab builds free tools that finish inside your computer. This page runs as static files and never sends or stores your text, masked result, or restored text on a server.</p>
-    <p class="fine" data-i18n="footer.fine">All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-19</p>
+    <p class="fine" data-i18n="footer.fine">All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-21</p>
   </div>
 </footer>
 
