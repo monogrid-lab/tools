@@ -154,6 +154,35 @@
     .hero pre { margin-top:10px; padding:10px 13px; font-size:12px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
     main pre { white-space:pre-wrap; overflow-wrap:anywhere; }
   }
+
+  /* ── 모바일 터치 타깃 44px (2026-12-31) — ≤600px 전용, 데스크톱(1280) 영향 0 ── */
+  @media (max-width:600px) {
+    .brand { min-height:44px; }
+    nav.top-links { gap:0 12px; }
+    nav.top-links a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; }
+    /* 인라인 링크는 줄 높이를 유지한 채 위아래로만 탭 영역 확장 */
+    .hero .caption a { display:inline-block; line-height:44px; min-height:44px; margin:-16px 0; padding:0 2px; vertical-align:middle; }
+    #faq summary { padding:11px 0; min-height:44px; }
+    footer .foot-links { gap:0 12px; }
+    footer .foot-links a { display:inline-flex; align-items:center; min-width:44px; min-height:44px; }
+  }
+
+  /* 헤더가 44px 터치 행(브랜드 + 2줄 네비)을 가져도 히어로 출력 pre가 fold 안에 남도록 간격·버튼 압축 */
+  @media (max-width:600px) {
+    .hero { padding-top:12px; }
+    .eyebrow { margin-bottom:6px; padding:4px 11px; }
+    .hero h1 { margin-bottom:8px; }
+    .hero p.lede { font-size:14.5px; line-height:1.5; margin-bottom:10px; }
+    .facts { margin-bottom:8px; }
+    .btn { padding:9px 11px; font-size:13px; }
+    .hero pre { margin-top:8px; padding:8px 11px; }
+  }
+  @media (max-width:380px) {
+    .hero { padding-top:8px; }
+    .hero h1 { font-size:23px; }
+    .facts { font-size:12px; gap:5px; }
+  }
 </style>
 </head>
 <body>

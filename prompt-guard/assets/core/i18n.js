@@ -79,6 +79,7 @@ var MGI18N = (function () {
       "items.empty": "탐지된 항목이 없습니다.",
       "items.occurrences": "{n}회",
       "items.note": "탐지 목록은 이 화면에만 표시되며 서버로 전송·저장되지 않습니다. 복사한 마스킹 결과에는 원문이 들어가지 않습니다.",
+      "items.scrollhint": "← → 표를 옆으로 밀면 원문·횟수 열까지 보입니다.",
 
       "token.EMAIL": "이메일",
       "token.PHONE": "전화번호",
@@ -298,6 +299,7 @@ var MGI18N = (function () {
       "items.empty": "No detected items.",
       "items.occurrences": "×{n}",
       "items.note": "This list is shown on screen only and is never sent or saved. The copied masked text contains no originals.",
+      "items.scrollhint": "← → swipe the table sideways to see the Original and Count columns.",
 
       "token.EMAIL": "Email",
       "token.PHONE": "Phone",

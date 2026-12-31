@@ -487,3 +487,48 @@ svg { display: block; }
 /* 요금 카드의 Gumroad CLI 링크 */
 .price-store-link { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; font-size: 12.5px; font-weight: 650; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-align: center; }
 .price-store-link:hover { color: var(--brand-dark); }
+
+/* 모바일 표 가로 스크롤 힌트 (표 너비가 화면보다 넓을 때만 보임) */
+.scroll-hint, .card .scroll-hint { display: none; margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+/* ── 모바일 터치 타깃 44px (2026-12-31) — ≤760px 전용, 데스크톱(1280) 영향 0 ── */
+@media (max-width: 760px) {
+  .scroll-hint, .card .scroll-hint { display: block; }
+  .brand { min-height: 44px; }
+  .plan-chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; }
+  #navCta { min-height: 44px; }
+  .btn-sm { min-height: 44px; }
+  .hero-store-links a { min-height: 44px; }
+  .linkbtn { display: inline-flex; align-items: center; min-height: 44px; }
+  .iconbtn { min-width: 44px; min-height: 44px; }
+  .chip { min-height: 44px; padding: 0 14px; }
+  .field input, .field select { min-height: 44px; }
+  .license-input-row input { min-height: 44px; }
+  .faq summary { align-items: center; min-height: 44px; padding: 10px 0; }
+  .foot-links { gap: 0 16px; }
+  .foot-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+}
+
+/* ── 모바일 히어로 압축: 목업(.mock)까지 390×844·360×800 fold 안에 (≤620px 전용) ── */
+@media (max-width: 620px) {
+  .hero-inner { padding-top: 18px; padding-bottom: 30px; gap: 14px; }
+  .hero h1 { margin: 10px 0 8px; }
+  .lede { font-size: 15.5px; line-height: 1.55; }
+  .hero .cta-row { flex-wrap: nowrap; gap: 10px; margin-top: 16px; }
+  .hero .cta-row .btn { width: auto; flex: 1 1 0; min-height: 52px; padding: 12px 8px; font-size: 15px; }
+  .hero-facts { margin-top: 12px; font-size: 12.8px; gap: 6px 16px; }
+  .hero-store-links { margin-top: 4px; }
+  .mock { padding: 12px; }
+  .mock-top { margin-bottom: 8px; gap: 5px; }
+  .mock-body { gap: 8px; }
+  .mock-kpis { margin-bottom: 0; }
+  .mock-chart { height: 56px; }
+  .mock-rows { margin-top: 0; }
+  .mock-note { margin-top: 0; }
+  .badge-float { bottom: -14px; }
+}
+@media (max-width: 380px) {
+  .mock-top { gap: 4px; }
+  .mock-file { padding: 2px 5px; font-size: 10.5px; }
+  .mock-chart { height: 48px; }
+}
