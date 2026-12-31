@@ -65,6 +65,9 @@
   .btn-primary:hover { filter:brightness(1.08); }
   .btn-ghost { background:#fff; color:var(--ink); border-color:var(--line); }
   .btn-ghost:hover { border-color:var(--teal); color:var(--teal); }
+  .cta-note { font-size:12.5px; color:#7b8291; }
+  .hero pre { margin:16px 0 6px; padding:13px 16px; font-size:12.5px; line-height:1.55; border-radius:12px; }
+  .hero .caption { margin:0; }
 
   section { padding:40px 0 8px; }
   h2 { font-size:21px; letter-spacing:-0.01em; margin:0 0 8px; }
@@ -139,6 +142,7 @@
       <a href="#what">무엇을 하나요</a>
       <a href="#output">실제 출력</a>
       <a href="#install">설치</a>
+      <a href="https://github.com/monogrid-lab/agent-receipts-lite" target="_blank" rel="noopener">GitHub</a>
       <a href="#download">무료 다운로드</a>
       <a href="#kit">Pro 키트</a>
       <a href="#faq">FAQ</a>
@@ -159,10 +163,17 @@
       <li>MIT 라이선스</li>
     </ul>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#download">무료 Lite 내려받기</a>
+      <a class="btn btn-primary" href="agent-receipts-lite-1.0.0.zip" download>무료 Lite 내려받기 — 5.2 KB zip</a>
+      <a class="btn btn-ghost" href="https://github.com/monogrid-lab/agent-receipts-lite" target="_blank" rel="noopener">GitHub 소스 보기 (MIT) ↗</a>
       <a class="btn btn-ghost" href="#kit">Pro 키트 — $29</a>
       <a class="btn btn-ghost" href="#install">설치 3단계 보기</a>
+      <span class="cta-note">MIT · 가입 없음 · Pro 키트 $29 — 1회 결제 · 7일 환불 보장</span>
     </div>
+    <pre aria-label="무료 Lite 실제 출력"><span class="c">$ python3 agentreceipts_lite.py audit</span>
+demo.jsonl    4 entries  <span class="ok">intact</span>
+<span class="c">$ python3 agentreceipts_lite.py audit   # 로그 2번째 줄을 손으로 고친 뒤</span>
+demo.jsonl    2 entries  <span class="bad">BROKEN - line 2 was edited after writing</span></pre>
+    <p class="caption">무료 Lite를 그대로 돌려 본 실제 출력입니다. 로그는 고칠 수 있어도, 들키지 않고 고칠 수는 없습니다. <a href="#output">전체 출력 ↓</a></p>
   </div>
 
   <section id="what">
@@ -252,12 +263,12 @@ demo.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was e
 
   <div class="dl-box" id="kit">
     <h2>Pro 키트 구매 — $29</h2>
-    <p>같은 훅에 판정을 더한 키트입니다. 에이전트가 턴을 끝내려 할 때 설정한 프로젝트 검사를 대신 실행하고, 결과를 작업 트리 지문에 묶어 영수증으로 남깁니다. 판정은 <code>VERIFIED</code>·<code>FAILED</code>·<code>STALE</code>·<code>UNVERIFIED</code>·<code>NO_CHECKS</code> 다섯 가지이고, <code>RECEIPT.md</code>·JSON 영수증, MCP 서버, 스킬 2종, 읽기 전용 감사 서브에이전트, 자동 테스트 121개, 30초 데모와 문서가 포함됩니다.</p>
+    <p>같은 훅에 판정을 더한 키트입니다. 에이전트가 턴을 끝내려 할 때 설정한 프로젝트 검사를 대신 실행하고, 결과를 작업 트리 지문에 묶어 영수증으로 남깁니다. 판정은 <code>VERIFIED</code>·<code>FAILED</code>·<code>STALE</code>·<code>UNVERIFIED</code>·<code>NO_CHECKS</code> 다섯 가지이고, <code>RECEIPT.md</code>·JSON 영수증, MCP 서버, 스킬 2종, 읽기 전용 감사 서브에이전트, 직접 돌려 볼 수 있는 자동 테스트 121개(키트 포함), 전체 문서가 포함됩니다.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/agent-receipts?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=agent_receipts_ko" target="_blank" rel="noopener">Gumroad에서 Pro 키트 구매 — $29</a>
       <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=agent_receipts_ko" target="_blank" rel="noopener">스토어 전체 보기</a>
     </div>
-    <p class="meta">Gumroad 결제 · 즉시 다운로드 · 1회 결제 $29<br>무료 Lite와 데모로 먼저 확인한 뒤 구매하세요. 결제 후 7일 내 영수증에 답장하면 전액 환불됩니다.</p>
+    <p class="meta">Gumroad 결제 · 즉시 다운로드 · 1회 결제 $29<br>무료 Lite(위 실제 출력 포함)로 먼저 확인한 뒤 구매하세요. 결제 후 7일 내 영수증에 답장하면 전액 환불됩니다.</p>
   </div>
 
   <section id="faq">
