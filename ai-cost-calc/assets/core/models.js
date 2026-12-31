@@ -1,4 +1,4 @@
-/* AI API 모델 단가 데이터 — 2026-12-18 확인, USD / 1M tokens (표준 등급)
+/* AI API 모델 단가 데이터 — 2027-01-01 확인, USD / 1M tokens (표준 등급)
    출처: 각 제공사 공식 요금표 (OpenAI · Anthropic · Google · Mistral · DeepSeek · xAI)
    input  = 입력(캐시 미스) 단가
    cached = 캐시 입력(읽기) 단가. 캐시 할인이 없으면 input 과 같은 값.
@@ -7,7 +7,7 @@
    noteKey = 화면에 덧붙이는 주의 문구의 i18n 키 (선택) */
 
 var MGMODELS = {
-  updated: "2026-12-18",
+  updated: "2027-01-01",
   currency: "USD",
   unit: "1M tokens",
   providers: [
@@ -39,7 +39,7 @@ var MGMODELS = {
     { id: "gemini-4-argon", name: "Gemini 4 Argon", provider: "google", input: 4.00, cached: 0.20, output: 20.00, batch: 0.5 },
     { id: "gemini-4-neon", name: "Gemini 4 Neon", provider: "google", input: 3.00, cached: 0.15, output: 15.00, batch: 0.5 },
     { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", provider: "google", input: 1.50, cached: 0.075, output: 7.50, batch: 0.5 },
-    { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", provider: "google", input: 0.75, cached: 0.075, output: 3.75, batch: 0.5, noteKey: "note.gemini38" },
+    { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", provider: "google", input: 1.50, cached: 0.15, output: 7.50, batch: 0.5, noteKey: "note.gemini38" },
     { id: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash-Lite", provider: "google", input: 0.30, cached: 0.03, output: 2.50, batch: 0.5 },
     { id: "gemini-3.1-flash-lite", name: "Gemini 3.1 Flash-Lite", provider: "google", input: 0.25, cached: 0.025, output: 1.50, batch: 0.5 },
 

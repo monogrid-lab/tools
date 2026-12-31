@@ -532,3 +532,17 @@ svg { display: block; }
   .mock-file { padding: 2px 5px; font-size: 10.5px; }
   .mock-chart { height: 48px; }
 }
+
+/* ═══ (2027-01-01 초안) 형제 도구 교차 판매 — reportfit #store 하단 ═══ */
+.store-related-head { margin: 18px 0 0; }
+.store-related-head h2 { font-size: 20px; font-weight: 780; letter-spacing: -.02em; line-height: 1.28; }
+.store-related-head .section-sub { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tool-card { display: flex; flex-direction: column; gap: 5px; min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow-xs); transition: border-color .15s, box-shadow .15s; }
+.tool-card:hover { border-color: var(--brand); box-shadow: var(--shadow-sm); }
+.tool-card:focus-visible { outline: 3px solid rgba(59, 91, 219, .32); outline-offset: 2px; }
+.tool-card strong { font-size: 14.5px; }
+.tool-card span { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.tool-card em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--brand); margin-top: auto; }
+@media (max-width: 780px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tool-grid { grid-template-columns: minmax(0, 1fr); } }

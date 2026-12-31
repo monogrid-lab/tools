@@ -149,10 +149,10 @@ var MGI18N = (function () {
       "guide.step1": "<b>사용량 입력</b> — 월 요청 수와 요청당 입력·출력 토큰(또는 프롬프트 글자 수)을 넣습니다.",
       "guide.step2": "<b>할인 옵션</b> — 캐시 비율과 배치 할인을 켜서 실제 청구에 가깝게 맞춥니다.",
       "guide.step3": "<b>비교·공유</b> — 표에서 모델을 비교하고, 시뮬레이션을 돌린 뒤 CSV나 링크로 공유합니다.",
-      "guide.pricingTitle": "가격 데이터 기준 (2026-12-18)",
+      "guide.pricingTitle": "가격 데이터 기준 (2027-01-01)",
       "guide.pricing1": "단가는 각 제공사 공식 요금표의 표준(Standard) 등급, USD·1M 토큰 기준입니다.",
       "guide.pricing2": "DeepSeek는 피크 시간 단가를 사용했고 오프피크는 50% 저렴합니다. DeepSeek과 xAI는 배치 할인이 없습니다.",
-      "guide.pricing3": "Gemini 3.8 Flash는 2027-01-01부터 입력 $1.50·출력 $7.50로 인상 예정입니다. Mistral Small 4는 캐시 입력 단가가 공개되지 않아 할인 없이 계산합니다.",
+      "guide.pricing3": "Gemini 3.8 Flash는 2027-01-01부터 입력 $1.50·캐시 $0.15·출력 $7.50로 인상된 단가를 반영했습니다. Mistral Small 4는 캐시 입력 단가가 공개되지 않아 할인 없이 계산합니다.",
       "guide.pricing4": "가격은 수시로 바뀝니다. 예산을 확정하기 전에 각 제공사 공식 요금표를 다시 확인하세요.",
       "guide.sources": "출처",
       "guide.sourceOpenai": "OpenAI 요금표",
@@ -179,7 +179,7 @@ var MGI18N = (function () {
       "faq.q7": "CSV에는 무엇이 들어가나요?",
       "faq.a7": "필터와 상관없이 전체 27개 모델의 제공사, 단가(입력·캐시·출력), 배치 할인율, 요청당 토큰, 1회 비용, 월 비용(USD·KRW), 기준 대비 배수, 기준 모델 여부가 들어갑니다. 엑셀에서 한글이 깨지지 않도록 UTF-8 BOM을 붙입니다.",
       "faq.q8": "가격은 언제 기준인가요?",
-      "faq.a8": "2026-12-18에 각 제공사 공식 요금표에서 확인한 표준 등급 단가입니다. 인상·인하 예고(Gemini 3.8 Flash의 2027-01-01 인상 등)는 계산 방식 안내를 참고하세요. 가격은 언제든 바뀔 수 있으니 예산을 확정하기 전에 공식 페이지에서 다시 확인하세요.",
+      "faq.a8": "2027-01-01에 각 제공사 공식 요금표에서 확인한 표준 등급 단가입니다. Gemini 3.8 Flash는 2027-01-01부터 인상된 단가($1.50/$7.50)를 반영했습니다. 가격은 언제든 바뀔 수 있으니 예산을 확정하기 전에 공식 페이지에서 다시 확인하세요.",
 
       "cta.title": "계산 결과, 링크와 CSV로 팀에 공유하세요",
       "cta.p": "모델을 바꾸기 전에 같은 사용량 조건으로 비교하고, 결과를 공유 링크나 CSV로 남겨 두세요. 다른 도구와 디자인 에셋은 MonoGrid Studio 스토어에서 볼 수 있습니다.",
@@ -212,7 +212,7 @@ var MGI18N = (function () {
       "tool.agentreceipts.desc": "AI 코딩 에이전트의 완료를 검증하는 파이썬 툴 ($29)",
       "tool.visit": "열기",
 
-      "note.gemini38": "2027-01-01부터 $1.50/$7.50 예정",
+      "note.gemini38": "2027-01-01 인상 반영 ($1.50/$7.50)",
       "note.deepseek": "피크 시간 단가 · 오프피크 50% · 배치 없음",
       "note.mistralSmall": "캐시 입력 단가 미공개(할인 없음)",
 
@@ -228,7 +228,7 @@ var MGI18N = (function () {
       "foot.utmbuilder": "UTM 빌더",
       "foot.agentreceipts": "Agent Receipts",
       "footer.text": "MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. 이 페이지는 정적 파일로만 동작하고, 입력한 사용량과 계산 결과를 서버로 보내지 않습니다.",
-      "footer.fine": "단가는 2026-12-18 기준 각 제공사 공식 요금표의 표준 등급이며 참고용입니다. 최종 업데이트 2026-12-18",
+      "footer.fine": "단가는 2027-01-01 기준 각 제공사 공식 요금표의 표준 등급이며 참고용입니다. 최종 업데이트 2027-01-01",
 
       "csv.rank": "순위",
       "csv.provider": "제공사",
@@ -398,10 +398,10 @@ var MGI18N = (function () {
       "guide.step1": "<b>Enter usage</b> — monthly requests and input/output tokens per request (or prompt length in characters).",
       "guide.step2": "<b>Set discounts</b> — add your cache hit rate and toggle batch to match the real bill.",
       "guide.step3": "<b>Compare & share</b> — compare models in the table, run the simulation, then export CSV or share the link.",
-      "guide.pricingTitle": "Pricing data notes (Dec 18, 2026)",
+      "guide.pricingTitle": "Pricing data notes (Jan 1, 2027)",
       "guide.pricing1": "Rates are standard-tier USD per 1M tokens from each provider's official pricing page.",
       "guide.pricing2": "DeepSeek uses peak-hour rates; off-peak is 50% cheaper. DeepSeek and xAI do not offer batch discounts.",
-      "guide.pricing3": "Gemini 3.8 Flash is scheduled to rise to $1.50 input / $7.50 output on Jan 1, 2027. Mistral Small 4 has no published cached-input rate, so it is calculated without a cache discount.",
+      "guide.pricing3": "Gemini 3.8 Flash now reflects its higher rates from Jan 1, 2027: $1.50 input / $0.15 cached / $7.50 output. Mistral Small 4 has no published cached-input rate, so it is calculated without a cache discount.",
       "guide.pricing4": "Prices change often. Check the official pricing pages again before locking a budget.",
       "guide.sources": "Sources",
       "guide.sourceOpenai": "OpenAI pricing",
@@ -428,7 +428,7 @@ var MGI18N = (function () {
       "faq.q7": "What's in the CSV?",
       "faq.a7": "All 27 models regardless of the filter: provider, input/cached/output rates, batch discount, tokens per request, per-request and monthly cost (USD and KRW), multiple vs baseline, and whether it is the baseline. It includes a UTF-8 BOM so Korean opens cleanly in Excel.",
       "faq.q8": "As of when are the prices?",
-      "faq.a8": "Standard-tier rates checked on December 18, 2026 on each provider's official pricing page. Watch the pricing notes for announced changes (e.g., Gemini 3.8 Flash rising on Jan 1, 2027). Prices can change at any time, so verify on the official pages before finalizing a budget.",
+      "faq.a8": "Standard-tier rates checked on January 1, 2027 on each provider's official pricing page. Gemini 3.8 Flash reflects its higher rates from Jan 1, 2027 ($1.50 / $7.50). Prices can change at any time, so verify on the official pages before finalizing a budget.",
 
       "cta.title": "Share the numbers with your team — link or CSV",
       "cta.p": "Compare models on the same usage first, then keep the result as a shareable link or CSV. Other tools and design assets are on the MonoGrid Studio store.",
@@ -461,7 +461,7 @@ var MGI18N = (function () {
       "tool.agentreceipts.desc": "Python kit that verifies AI coding agents' “done” ($29)",
       "tool.visit": "Open",
 
-      "note.gemini38": "Rising to $1.50/$7.50 on Jan 1, 2027",
+      "note.gemini38": "Raised Jan 1, 2027 — now $1.50/$7.50",
       "note.deepseek": "Peak rates · 50% off-peak · no batch",
       "note.mistralSmall": "No published cache-read rate (no cache discount)",
 
@@ -477,7 +477,7 @@ var MGI18N = (function () {
       "foot.utmbuilder": "UTM Builder",
       "foot.agentreceipts": "Agent Receipts",
       "footer.text": "MonoGrid Lab builds free tools that finish inside your computer. This page is static files only and never sends your usage inputs or results to a server.",
-      "footer.fine": "Rates are standard-tier list prices from official provider pages as of Dec 18, 2026, for reference only. Last updated 2026-12-18",
+      "footer.fine": "Rates are standard-tier list prices from official provider pages as of Jan 1, 2027, for reference only. Last updated 2027-01-01",
 
       "csv.rank": "Rank",
       "csv.provider": "Provider",
