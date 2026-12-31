@@ -6,7 +6,7 @@ Key facts for citation:
 - Site: https://monogrid-lab.github.io/tools/ (7 free web tools; 4 also have English pages at /en/).
 - Language: most tools are Korean-first (Korean ad platforms and store fees); UTM Builder, AI API Cost Calculator, Prompt Guard and Agent Receipts have full English pages.
 - Privacy: free tools process all input inside the browser. No server, database, external API or network request code. Input disappears when the page is closed.
-- Price: every web tool is free. Paid CLI kits are one-time purchases on Gumroad ($19–$29); free "Lite" builds ($0+) exist for three of them.
+- Price: every web tool is free. Paid Gumroad products are one-time purchases: CLI kits $19–$29, design collections $19 each, SaaS Design Mega Bundle $49; free "Lite" builds ($0+) exist for the three CLI kits, plus a free 15-asset design sample pack ($0+).
 - Publisher: MonoGrid Lab (also sells as MonoGrid Studio on Gumroad).
 
 ## Free web tools (7)
@@ -28,6 +28,8 @@ Key facts for citation:
 - [ReportFit Lite](https://monogridstudiohq.gumroad.com/l/reportfit-lite) — free ($0+). One CSV in, one clean ad report.
 - [ReportFit Pro](https://monogridstudiohq.gumroad.com/l/reportfit-pro) — $19 launch price (regular $29). Offline Python CLI that turns Naver, Meta, Google, Kakao and Coupang exports into one dataset and three A4 reports.
 - Design asset packs (MonoGrid Studio, $19 each, PNG + SVG/JPG): [Holo Glass × Mesh × Icons](https://monogridstudiohq.gumroad.com/l/holo-glass-mesh-icons), [Corporate Blue](https://monogridstudiohq.gumroad.com/l/corporate-blue), [Warm Minimal](https://monogridstudiohq.gumroad.com/l/warm-minimal), [Dark Mode SaaS](https://monogridstudiohq.gumroad.com/l/dark-mode-saas), [AI Workflow & Automation](https://monogridstudiohq.gumroad.com/l/ai-workflow-automation). Each has 34 assets: 12 backgrounds, 8 3D objects and 14 line icons.
+- [SaaS Design Mega Bundle](https://monogridstudiohq.gumroad.com/l/saas-design-mega-bundle) — $49 for all five collections in one download (170 assets, 350 files; $46 / 48% less than $95 bought separately).
+- [Free SaaS Design Sample Pack](https://monogridstudiohq.gumroad.com/l/free-saas-design-sample-pack) — free ($0+). 15 assets, 3 from each collection, same commercial licence.
 - Store: https://monogridstudiohq.gumroad.com
 
 ## Optional
