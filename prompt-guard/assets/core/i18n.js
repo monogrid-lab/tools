@@ -167,7 +167,7 @@ var MGI18N = (function () {
       "store.title": "AI 코딩 에이전트의 ‘완료’를 증명하는 Agent Receipts ($29)",
       "store.line": "Claude Code 훅에 붙어 도구 호출을 해시 체인으로 기록하고, 종료코드·테스트 결과·파일 트리 해시로 완료를 검증하는 키트입니다. 검증 테스트 121개와 라이트 버전을 함께 받습니다.",
       "store.all": "스토어 전체 보기",
-      "store.note": "$29 · Gumroad에서 결제·다운로드",
+      "store.note": "$29 · Gumroad에서 결제·다운로드 · 7일 환불 보장",
 
       "rescta.kicker": "Prompt Guard CLI · MonoGrid Studio",
       "rescta.line": ".env 파일·로그·폴더를 매일 가리신다면? Prompt Guard CLI는 같은 규칙을 터미널에서 한 명령으로 실행합니다. 무료 Lite로 시작하고, $19 Pro에서 Git pre-commit 훅과 암호화 복원맵을 더하세요.",
@@ -206,11 +206,22 @@ var MGI18N = (function () {
       "foot.aicostcalc": "AI 비용 계산기",
       "foot.agentreceipts": "Agent Receipts",
       "footer.text": "MonoGrid Lab은 내 컴퓨터 안에서 끝나는 무료 도구를 만듭니다. 이 페이지는 정적 파일로만 동작하고, 입력한 텍스트와 마스킹·복원 결과를 서버로 보내거나 저장하지 않습니다.",
-      "footer.fine": "샘플 데이터는 모두 가상의 더미입니다. 자동 탐지는 참고용이며 민감정보 보호를 보장하지 않습니다. 최종 업데이트 2026-12-21"
+      "footer.fine": "샘플 데이터는 모두 가상의 더미입니다. 자동 탐지는 참고용이며 민감정보 보호를 보장하지 않습니다. 최종 업데이트 2026-12-31",
+      "hero.ctaPrimary": "바로 마스킹해 보기 — 무료 ↓",
+      "hero.ctaGitHub": "GitHub — Lite 소스 (MIT) ↗",
+      "hero.ctaPro": "Prompt Guard Pro — $19",
+      "hero.ctaNote": "터미널용 Prompt Guard Pro: $19 1회 결제 · 디지털 다운로드라 환불 불가(파일 손상 시 교체) · 무료 Lite로 먼저 확인하세요",
+      "hero.demoAria": "실제 마스킹 전·후 예시 (가상 더미 데이터)",
+      "hero.demo": "<span class=\"k\">원문</span>\n연락처: 김민지 010-2345-6789 / minji.kim@example.com\nOPENAI_API_KEY=sk-proj-DEMO_FAKE_KEY_0000\n<span class=\"k\">마스킹 결과 · 탐지 3건</span>\n연락처: 김민지 <b>[PHONE_1]</b> / <b>[EMAIL_1]</b>\nOPENAI_API_KEY=<b>[API_KEY_1]</b>",
+      "hero.demoCap": "이 페이지의 도구가 샘플을 실제로 마스킹한 출력입니다. 가상 더미 데이터이고 브라우저 안에서만 처리됩니다.",
+      "rescta.terms": "Gumroad 결제 · 1회 결제 $19 · 디지털 다운로드라 환불 불가(파일 손상 시 교체) · 무료 Lite로 먼저 확인하세요",
+      "cta.github": "Prompt Guard Lite 소스 — GitHub (MIT) ↗",
+      "cta.terms": "Gumroad 결제 · 즉시 다운로드 · 1회 결제 $19 · 디지털 상품이라 환불은 불가하며, ZIP이 손상되었거나 실행되지 않으면 영수증에 답장하면 교체해 드립니다. 무료 Lite와 이 웹툴로 먼저 확인하세요.",
+      "faq.q9": "Prompt Guard Pro 결제와 환불은 어떻게 되나요?",
+      "faq.a9": "이 페이지의 웹툴과 Prompt Guard Lite(CLI·GitHub MIT)는 무료입니다. 터미널용 Prompt Guard Pro는 Gumroad에서 $19를 한 번 결제하는 디지털 다운로드 상품입니다. 받은 파일은 되돌릴 수 없어 환불은 되지 않습니다. ZIP이 손상되었거나 실행되지 않으면 영수증에 답장해 주세요. 고치거나 새 파일로 보내 드립니다. 결제 전에 이 웹툴과 무료 Lite로 먼저 확인하세요.",
     },
-
     en: {
-      "meta.title": "Prompt Guard — Mask PII and API Keys Before AI | MonoGrid",
+      "meta.title": "Prompt Guard — Mask PII and API Keys Before AI | MonoGrid Lab",
 
       "skip": "Skip to the tool",
       "brand.aria": "MonoGrid Lab tools home",
@@ -374,7 +385,7 @@ var MGI18N = (function () {
       "store.title": "Agent Receipts — prove what your coding agent finished ($29)",
       "store.line": "Claude Code hooks record every tool call in a hash-chained log, and the kit verifies completion with exit codes, test results and a file-tree hash. Includes 121 verification tests and the Lite version.",
       "store.all": "Browse the store",
-      "store.note": "$29 · Pay and download on Gumroad",
+      "store.note": "$29 · Pay and download on Gumroad · 7-day money-back guarantee",
 
       "rescta.kicker": "Prompt Guard CLI · MonoGrid Studio",
       "rescta.line": "Masking .env files, logs or a whole folder every day? Prompt Guard CLI runs the same rules from the terminal in one command. Start free with Lite, or add the Git pre-commit hook and encrypted restore maps with Pro ($19).",
@@ -413,7 +424,19 @@ var MGI18N = (function () {
       "foot.aicostcalc": "AI Cost Calculator",
       "foot.agentreceipts": "Agent Receipts",
       "footer.text": "MonoGrid Lab builds free tools that finish inside your computer. This page runs as static files and never sends or stores your text, masked result, or restored text on a server.",
-      "footer.fine": "All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-21"
+      "footer.fine": "All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-31",
+      "hero.ctaPrimary": "Try it now — free ↓",
+      "hero.ctaGitHub": "GitHub — Lite source (MIT) ↗",
+      "hero.ctaPro": "Prompt Guard Pro — $19",
+      "hero.ctaNote": "Terminal Prompt Guard Pro: $19 one-time · digital download, no refunds (corrupt ZIP replaced) · try the free Lite first",
+      "hero.demoAria": "Real masking example, input and output (fictional dummy data)",
+      "hero.demo": "<span class=\"k\">Input</span>\nContact: Minji Kim 010-2345-6789 / minji.kim@example.com\nOPENAI_API_KEY=sk-proj-DEMO_FAKE_KEY_0000\n<span class=\"k\">Masked · 3 found</span>\nContact: Minji Kim <b>[PHONE_1]</b> / <b>[EMAIL_1]</b>\nOPENAI_API_KEY=<b>[API_KEY_1]</b>",
+      "hero.demoCap": "Real masking output from the tool on this page. Fictional dummy data, processed only inside your browser.",
+      "rescta.terms": "Gumroad checkout · $19 one-time · digital download, no refunds (corrupt ZIP replaced) · try the free Lite first",
+      "cta.github": "Prompt Guard Lite source — GitHub (MIT) ↗",
+      "cta.terms": "Gumroad checkout · instant download · $19 one-time · digital download, no refunds; if the ZIP is corrupt or will not start, reply to your receipt for a fix or replacement. Try the free Lite and this web tool first.",
+      "faq.q9": "How do payment and refunds work for Prompt Guard Pro?",
+      "faq.a9": "The web tool on this page and Prompt Guard Lite (the CLI on GitHub, MIT) are free. Prompt Guard Pro for the terminal is a $19 one-time digital download on Gumroad. Because the file cannot be returned once downloaded, it is non-refundable. If the ZIP is corrupt or will not start, reply to your receipt and I will fix it or send a replacement. Try this web tool and the free Lite before paying.",
     }
   };
 

@@ -129,6 +129,14 @@
       "@type": "Answer",
       "text": "No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, a hyphen-less number 01098765432, a fictional business registration number 123-45-67891 that only satisfies the checksum, and example keys from public docs. No real person's information is included."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "How do payment and refunds work for Prompt Guard Pro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The web tool on this page and Prompt Guard Lite (the CLI on GitHub, MIT) are free. Prompt Guard Pro for the terminal is a $19 one-time digital download on Gumroad. Because the file cannot be returned once downloaded, it is non-refundable. If the ZIP is corrupt or will not start, reply to your receipt and I will fix it or send a replacement. Try this web tool and the free Lite before paying."
+     }
     }
    ]
   },
@@ -180,17 +188,34 @@
 <main>
 
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Free web tool · No install, no sign-up</p>
-      <h1 data-i18n-html="hero.title">Before you paste into AI,<br><span class="hl">mask PII and API keys</span> first</h1>
-      <p class="lede" data-i18n="hero.lede">Before pasting documents, logs, or code into ChatGPT, Claude, or Gemini, Prompt Guard finds emails, phone numbers, national IDs, card and bank numbers, API keys, JWTs, and IP addresses and turns them into placeholders like [EMAIL_1] and [API_KEY_1]. Paste the AI response back to restore the originals. Everything runs inside your browser, and nothing is sent to a server.</p>
-      <ul class="facts">
-        <li data-i18n="hero.fact1">No server transfer · 100% local</li>
-        <li data-i18n="hero.fact2">7 category toggles</li>
-        <li data-i18n="hero.fact3">Live detection · one-click copy</li>
-        <li data-i18n="hero.fact4">Response unmask · Korean/English</li>
-      </ul>
-      <noscript><p class="hint" style="margin-top:16px;background:#fff6e0;border:1px solid #f1dfb0;border-radius:10px;padding:10px 12px;color:#8a6100">This tool runs on JavaScript in your browser. Turn JavaScript on and the masked result appears as you type.</p></noscript>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Free web tool · No install, no sign-up</p>
+        <h1 data-i18n-html="hero.title">Before you paste into AI,<br><span class="hl">mask PII and API keys</span> first</h1>
+        <p class="lede" data-i18n="hero.lede">Before pasting documents, logs, or code into ChatGPT, Claude, or Gemini, Prompt Guard finds emails, phone numbers, national IDs, card and bank numbers, API keys, JWTs, and IP addresses and turns them into placeholders like [EMAIL_1] and [API_KEY_1]. Paste the AI response back to restore the originals. Everything runs inside your browser, and nothing is sent to a server.</p>
+        <ul class="facts">
+          <li data-i18n="hero.fact1">No server transfer · 100% local</li>
+          <li data-i18n="hero.fact2">7 category toggles</li>
+          <li data-i18n="hero.fact3">Live detection · one-click copy</li>
+          <li data-i18n="hero.fact4">Response unmask · Korean/English</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#tool" data-i18n="hero.ctaPrimary">Try it now — free ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/monogrid-lab/prompt-guard-lite" target="_blank" rel="noopener" data-i18n="hero.ctaGitHub">GitHub — Lite source (MIT) ↗</a>
+          <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-pro?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=prompt_guard_en" target="_blank" rel="noopener" data-i18n="hero.ctaPro">Prompt Guard Pro — $19</a>
+        </div>
+        <p class="cta-note" data-i18n="hero.ctaNote">Terminal Prompt Guard Pro: $19 one-time · digital download, no refunds (corrupt ZIP replaced) · try the free Lite first</p>
+        <noscript><p class="hint" style="margin-top:16px;background:#fff6e0;border:1px solid #f1dfb0;border-radius:10px;padding:10px 12px;color:#8a6100">This tool runs on JavaScript in your browser. Turn JavaScript on and the masked result appears as you type.</p></noscript>
+        </div>
+      <figure class="hero-demo" data-i18n-aria="hero.demoAria" aria-label="Real masking example, input and output (fictional dummy data)">
+        <pre data-i18n-html="hero.demo"><span class="k">Input</span>
+Contact: Minji Kim 010-2345-6789 / minji.kim@example.com
+OPENAI_API_KEY=sk-proj-DEMO_FAKE_KEY_0000
+<span class="k">Masked · 3 found</span>
+Contact: Minji Kim <b>[PHONE_1]</b> / <b>[EMAIL_1]</b>
+OPENAI_API_KEY=<b>[API_KEY_1]</b></pre>
+        <figcaption data-i18n="hero.demoCap">Real masking output from the tool on this page. Fictional dummy data, processed only inside your browser.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -322,6 +347,7 @@
                 <a class="btn btn-ghost btn-sm" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-lite?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=prompt_guard_en" target="_blank" rel="noopener" data-i18n="rescta.lite">Prompt Guard Lite ($0+)</a>
                 <a class="btn btn-soft btn-sm" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-pro?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=prompt_guard_en" target="_blank" rel="noopener" data-i18n="rescta.pro">Prompt Guard Pro — $19</a>
               </div>
+              <p class="hint" style="margin-top:8px" data-i18n="rescta.terms">Gumroad checkout · $19 one-time · digital download, no refunds (corrupt ZIP replaced) · try the free Lite first</p>
             </div>
           </div>
 
@@ -443,6 +469,10 @@
         <summary data-i18n="faq.q8">Is the sample data real personal information?</summary>
         <p data-i18n="faq.a8">No. Both samples are completely fictional dummy data: example.com emails, documentation test IPs 192.0.2.x and 203.0.113.x, a 4242 test card, a hyphen-less number 01098765432, a fictional business registration number 123-45-67891 that only satisfies the checksum, and example keys from public docs. No real person's information is included.</p>
       </details>
+      <details>
+        <summary data-i18n="faq.q9">How do payment and refunds work for Prompt Guard Pro?</summary>
+        <p data-i18n="faq.a9">The web tool on this page and Prompt Guard Lite (the CLI on GitHub, MIT) are free. Prompt Guard Pro for the terminal is a $19 one-time digital download on Gumroad. Because the file cannot be returned once downloaded, it is non-refundable. If the ZIP is corrupt or will not start, reply to your receipt and I will fix it or send a replacement. Try this web tool and the free Lite before paying.</p>
+      </details>
     </div>
   </section>
 
@@ -454,8 +484,10 @@
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-pro?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=prompt_guard_en" target="_blank" rel="noopener" data-i18n="cta.primary">Get Prompt Guard Pro — $19</a>
           <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/prompt-guard-lite?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=prompt_guard_en" target="_blank" rel="noopener" data-i18n="cta.lite">Prompt Guard Lite ($0+)</a>
+          <a class="btn btn-ghost" href="https://github.com/monogrid-lab/prompt-guard-lite" target="_blank" rel="noopener" data-i18n="cta.github">Prompt Guard Lite source — GitHub (MIT) ↗</a>
           <a class="btn btn-ghost" href="#tool" data-i18n="cta.back">Back to the masking tool</a>
         </div>
+        <p class="cta-terms" data-i18n="cta.terms">Gumroad checkout · instant download · $19 one-time · digital download, no refunds; if the ZIP is corrupt or will not start, reply to your receipt for a fix or replacement. Try the free Lite and this web tool first.</p>
       </div>
     </div>
   </section>
@@ -475,7 +507,7 @@
         <div class="store-actions">
           <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com/l/agent-receipts?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=prompt_guard_en" target="_blank" rel="noopener">Agent Receipts · $29</a>
           <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=prompt_guard_en" target="_blank" rel="noopener" data-i18n="store.all">Browse the store</a>
-          <span class="store-note" data-i18n="store.note">$29 · Pay and download on Gumroad</span>
+          <span class="store-note" data-i18n="store.note">$29 · Pay and download on Gumroad · 7-day money-back guarantee</span>
         </div>
       </div>
 
@@ -538,7 +570,7 @@
       <a href="../" hreflang="ko">Korean version</a>
     </div>
     <p data-i18n="footer.text">MonoGrid Lab builds free tools that finish inside your computer. This page runs as static files and never sends or stores your text, masked result, or restored text on a server.</p>
-    <p class="fine" data-i18n="footer.fine">All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-21</p>
+    <p class="fine" data-i18n="footer.fine">All sample data is fictional. Automatic detection is a helper only and does not guarantee protection of sensitive information. Last updated 2026-12-31</p>
   </div>
 </footer>
 
