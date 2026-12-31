@@ -581,6 +581,7 @@ details p { margin-top: 9px; font-size: 13.5px; color: var(--ink-soft); }
   .hero { padding-top: 8px; }
   .lede { margin: 6px 0 8px; }
   .hero-cta { margin: 6px 0 4px; }
+  .cta-note { margin: 0 0 4px; }
   .hero-grid { gap: 10px; }
 }
 /* 360px 폭: EN 네비(5링크)까지 한 줄에 들어가게 */
