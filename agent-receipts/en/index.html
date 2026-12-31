@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoGrid Lab">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:url" content="https://monogrid-lab.github.io/tools/agent-receipts/en/">
 <meta property="og:title" content="Agent Receipts — know what your coding agent actually did">
 <meta property="og:description" content="A hash-chained log of your coding agent's session, and a receipt that shows your checks ran on this exact tree. Free Lite build, MIT, no network calls.">
@@ -28,18 +29,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c6b'/%3E%3Cg fill='%23fff'%3E%3Crect x='9' y='7' width='14' height='2.6' rx='1.3'/%3E%3Crect x='9' y='13' width='14' height='2.6' rx='1.3'/%3E%3Crect x='9' y='19' width='9' height='2.6' rx='1.3'/%3E%3C/g%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"SoftwareApplication","name":"Agent Receipts","applicationCategory":"DeveloperApplication","operatingSystem":"Python 3.9+ (Claude Code hooks)","description":"Claude Code hooks that run your project's checks at the moment the agent tries to end a turn, bind the result to a fingerprint of the working tree, and write a receipt with a verdict: VERIFIED, FAILED, STALE or UNVERIFIED. Every tool call is also recorded in a hash-chained session ledger.","inLanguage":"en","softwareVersion":"1.0.0","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Agent Receipts Lite","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://monogrid-lab.github.io/tools/agent-receipts/agent-receipts-lite-1.0.0.zip"},{"@type":"Offer","name":"Agent Receipts full kit","price":"29","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://monogridstudiohq.gumroad.com/l/agent-receipts"}],"featureList":["Records SessionStart, PreToolUse, PostToolUse, Stop and SessionEnd hooks","Hash-chained JSONL ledger per session","Runs the project's own checks itself at Stop","Working-tree fingerprint, so a result goes STALE after any edit","RECEIPT.md and JSON receipts with five verdicts","MCP server for verify, status, receipt and audit","Fail-open: a broken hook never blocks the session"],"publisher":{"@type":"Organization","name":"MonoGrid Studio"}},
+ {"@type":"SoftwareApplication","name":"Agent Receipts","url":"https://monogrid-lab.github.io/tools/agent-receipts/en/","applicationCategory":"DeveloperApplication","operatingSystem":"Python 3.9+ (Claude Code hooks)","description":"Claude Code hooks that run your project's checks at the moment the agent tries to end a turn, bind the result to a fingerprint of the working tree, and write a receipt with a verdict: VERIFIED, FAILED, STALE or UNVERIFIED. Every tool call is also recorded in a hash-chained session ledger.","inLanguage":"en","softwareVersion":"1.0.0","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Agent Receipts Lite","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://monogrid-lab.github.io/tools/agent-receipts/agent-receipts-lite-1.0.0.zip"},{"@type":"Offer","name":"Agent Receipts full kit","price":"29","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://monogridstudiohq.gumroad.com/l/agent-receipts"}],"featureList":["Records SessionStart, PreToolUse, PostToolUse, Stop and SessionEnd hooks","Hash-chained JSONL ledger per session","Runs the project's own checks itself at Stop","Working-tree fingerprint, so a result goes STALE after any edit","RECEIPT.md and JSON receipts with five verdicts","MCP server for verify, status, receipt and audit","Fail-open: a broken hook never blocks the session"],"license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"MonoGrid Lab"}},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Is the Lite build really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Lite is one Python file under the MIT licence, with no account, no payment and no install step. The full kit is a separate $29 download; nothing in Lite depends on it."}},
   {"@type":"Question","name":"Does anything leave my machine?","acceptedAnswer":{"@type":"Answer","text":"No. The log is written to .agentreceipts-lite/ inside your project folder and the code makes no network calls. No telemetry, no account, no API key."}},
   {"@type":"Question","name":"Does this slow down or block my agent?","acceptedAnswer":{"@type":"Answer","text":"Each hook runs one short Python process. The logger never blocks a tool call: if it fails it writes to stderr and the session continues. Lite never blocks anything at all; the full kit can hold a turn open at most once, and only when a configured check fails."}},
   {"@type":"Question","name":"Can a team share the setup?","acceptedAnswer":{"@type":"Answer","text":"Yes. Commit .claude/settings.json so every clone logs the same way, and keep .agentreceipts-lite/ out of git: the ledger is local evidence for each machine."}},
   {"@type":"Question","name":"Does it work with agents other than Claude Code?","acceptedAnswer":{"@type":"Answer","text":"The hooks are Claude Code's. The full kit also ships an MCP server (verify, status, receipt, audit) that other clients and review bots can call; Lite is hook-only."}},
-  {"@type":"Question","name":"What does the full kit add over the free build?","acceptedAnswer":{"@type":"Answer","text":"Verification. It runs the checks you define, fingerprints the working tree, writes a receipt with a verdict and blocks the turn once if a required check fails. Lite records and audits the log; it does not judge whether the work is finished."}}
+  {"@type":"Question","name":"What does the full kit add over the free build?","acceptedAnswer":{"@type":"Answer","text":"Verification. It runs the checks you define, fingerprints the working tree, writes a receipt with a verdict and blocks the turn once if a required check fails. Lite records and audits the log; it does not judge whether the work is finished."}},
+  {"@type":"Question","name":"How do payment and refunds work for the full kit?","acceptedAnswer":{"@type":"Answer","text":"The full kit is a $29 one-time digital download on Gumroad. Try the free Lite build (with its real output above) first. Reply to your receipt within 7 days for a full refund, no questions asked. If the download is corrupt or will not open, reply to your receipt and it will be fixed or replaced."}}
  ]},
  {"@type":"BreadcrumbList","itemListElement":[
   {"@type":"ListItem","position":1,"name":"MonoGrid Lab","item":"https://monogrid-lab.github.io/tools/"},
-  {"@type":"ListItem","position":2,"name":"Agent Receipts","item":"https://monogrid-lab.github.io/tools/agent-receipts/"}
+  {"@type":"ListItem","position":2,"name":"Agent Receipts","item":"https://monogrid-lab.github.io/tools/agent-receipts/en/"}
  ]}
 ]}
 </script>
@@ -389,6 +391,10 @@ a1b2c3.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was
       <summary>What does the full kit add over the free build?</summary>
       <p>Verification. It runs the checks you define, fingerprints the working tree, writes a receipt with a verdict and blocks the turn once if a required check fails. Lite records and audits the log; it does not judge whether the work is finished.</p>
     </details>
+    <details>
+      <summary>How do payment and refunds work for the full kit?</summary>
+      <p>The full kit is a $29 one-time digital download on Gumroad. Try the free Lite build (with its real output above) first. Reply to your receipt within 7 days for a full refund, no questions asked. If the download is corrupt or will not open, reply to your receipt and it will be fixed or replaced.</p>
+    </details>
   </section>
 
 </main>
@@ -401,13 +407,16 @@ a1b2c3.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was
       <a href="#kit">Full kit</a>
       <a href="#faq">FAQ</a>
       <a href="https://monogridstudiohq.gumroad.com?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=agent_receipts_en" target="_blank" rel="noopener">Store (Gumroad)</a>
+      <a href="../../reportfit/">ReportFit</a>
+      <a href="../../report-studio/">Report Studio</a>
+      <a href="../../margin-calc/">Margin Calculator</a>
       <a href="../../prompt-guard/en/">Prompt Guard</a>
       <a href="../../utm-builder/en/">UTM Builder</a>
       <a href="../../ai-cost-calc/en/">AI Cost Calculator</a>
       <a href="../" hreflang="ko">Korean version</a>
     </div>
     <p>Agent Receipts is a developer tool for recording and verifying what a coding agent did. A receipt is evidence, not a verdict about your code — a person still makes the final call.</p>
-    <p class="fine">Lite is MIT licensed · no account required · not affiliated with Anthropic; "Claude" and "Claude Code" are trademarks of Anthropic, PBC. · updated 2026-12-31</p>
+    <p class="fine">Lite is MIT licensed · no account required · not affiliated with Anthropic; "Claude" and "Claude Code" are trademarks of Anthropic, PBC. · updated 2027-01-01</p>
   </div>
 </footer>
 
