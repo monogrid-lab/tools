@@ -72,6 +72,8 @@
   .btn-ghost { background:#fff; color:var(--ink); border-color:var(--line); }
   .btn-ghost:hover { border-color:var(--teal); color:var(--teal); }
   .cta-note { font-size:12.5px; color:#7b8291; }
+  .hero pre { margin:16px 0 6px; padding:13px 16px; font-size:12.5px; line-height:1.55; border-radius:12px; }
+  .hero .caption { margin:0; }
 
   section { padding:40px 0 8px; }
   h2 { font-size:21px; letter-spacing:-0.01em; margin:0 0 8px; }
@@ -150,6 +152,7 @@
       <a href="#what">What it does</a>
       <a href="#output">Real output</a>
       <a href="#install">Install</a>
+      <a href="https://github.com/monogrid-lab/agent-receipts-lite" target="_blank" rel="noopener">GitHub</a>
       <a href="#download">Free download</a>
       <a href="#kit">Full kit</a>
       <a href="#faq">FAQ</a>
@@ -170,10 +173,16 @@
       <li>MIT licence (Lite)</li>
     </ul>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#download">Download the free Lite build</a>
+      <a class="btn btn-primary" href="../agent-receipts-lite-1.0.0.zip" download>Download Lite — 5.2 KB zip</a>
+      <a class="btn btn-ghost" href="https://github.com/monogrid-lab/agent-receipts-lite" target="_blank" rel="noopener">Source on GitHub (MIT) ↗</a>
       <a class="btn btn-ghost" href="#kit">Full kit — $29</a>
-      <span class="cta-note">zip, 5.2 KB · no sign-up</span>
+      <span class="cta-note">MIT · no sign-up · Full kit $29 — one-time · 7-day money-back guarantee</span>
     </div>
+    <pre aria-label="Real output from the free build"><span class="c">$ python3 agentreceipts_lite.py audit</span>
+a1b2c3.jsonl    4 entries  <span class="ok">intact</span>
+<span class="c">$ python3 agentreceipts_lite.py audit   # line 2 edited by hand</span>
+a1b2c3.jsonl    2 entries  <span class="bad">BROKEN - line 2 was edited after writing</span></pre>
+    <p class="caption">Real output from the free build. The log can be edited; it cannot be edited quietly. <a href="#output">Full output ↓</a></p>
   </div>
 
   <section id="what">
@@ -294,7 +303,7 @@ a1b2c3.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was
         <li>Receipt with <code>VERIFIED</code> / <code>FAILED</code> / <code>STALE</code> / <code>UNVERIFIED</code> / <code>NO_CHECKS</code></li>
         <li>Safe installer: merges settings, backs up, <code>uninstall</code> removes only its own entries</li>
         <li>MCP server, two skills, one read-only auditor subagent</li>
-        <li>121 automated tests you can run yourself; full docs; 30-second demo</li>
+        <li>121 automated tests you can run yourself (in the kit); full docs</li>
         <li>Commercial licence for your own and client projects — one developer</li>
       </ul>
     </div>
@@ -304,7 +313,7 @@ a1b2c3.jsonl                    <span class="bad">2 entries  BROKEN - line 2 was
            (or change this one href and the JSON-LD offer above) before this page goes live. -->
       <a class="btn btn-primary" href="https://monogridstudiohq.gumroad.com/l/agent-receipts?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=agent_receipts_en" target="_blank" rel="noopener">Get the full kit — $29</a>
       <a class="btn btn-ghost" href="https://monogridstudiohq.gumroad.com?utm_source=monogrid-lab&amp;utm_medium=web_tool&amp;utm_campaign=agent_receipts_en" target="_blank" rel="noopener">All MonoGrid Studio products</a>
-      <span class="kit-note">Gumroad checkout · instant download<br>7-day money-back guarantee · reply to your receipt within 7 days for a full refund · the free Lite build and the demo let you inspect everything first</span>
+      <span class="kit-note">Gumroad checkout · instant download<br>7-day money-back guarantee · reply to your receipt within 7 days for a full refund · the free Lite build (and its real output above) lets you inspect everything first</span>
     </div>
   </div>
 
