@@ -25,6 +25,10 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
+section[id] { scroll-margin-top: 76px; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -140,6 +144,10 @@ svg { display: block; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; color: var(--muted); font-size: 13.5px; list-style: none; }
 .hero-facts li { display: flex; align-items: center; gap: 7px; }
 .hero-facts li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+.hero-store-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 10px; font-size: 13px; }
+.hero-store-label { color: var(--muted-2); font-weight: 650; }
+.hero-store-links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--brand); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.hero-store-links a:hover { color: var(--brand-dark); }
 
 .hero-copy { min-width: 0; }
 .hero-visual { position: relative; }
@@ -427,7 +435,7 @@ svg { display: block; }
   .section { padding: 60px 0; }
   .section > * { padding-left: 18px; padding-right: 18px; }
   .nav-inner { padding: 12px 18px; gap: 12px; }
-  .hero-inner { padding: 40px 18px 52px; }
+  .hero-inner { padding: 28px 18px 44px; }
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .map-grid { grid-template-columns: 1fr; }
   .ws-card { padding: 16px; }
@@ -467,3 +475,15 @@ svg { display: block; }
 @media (max-width: 780px) {
   .store-card { grid-template-columns: 1fr; padding: 20px; }
 }
+
+/* 결과 직후 Pro 안내 카드 (터미널 CLI · Gumroad) */
+.result-pro { border-left: 4px solid var(--brand); }
+.result-pro .store-kicker { margin-bottom: 4px; }
+.result-pro .ws-title { display: block; }
+.result-pro .ws-hint { margin-top: 6px; }
+.result-pro .btn-row { margin-top: 14px; }
+.result-pro .fine { margin-top: 10px; }
+
+/* 요금 카드의 Gumroad CLI 링크 */
+.price-store-link { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; font-size: 12.5px; font-weight: 650; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-align: center; }
+.price-store-link:hover { color: var(--brand-dark); }

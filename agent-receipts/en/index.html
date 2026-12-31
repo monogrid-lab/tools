@@ -138,6 +138,22 @@
   footer .foot-links a { color:var(--brand); text-decoration:none; }
   footer p { margin:0 0 6px; }
   .fine { font-size:12.5px; color:#7b8291; }
+
+  @media (max-width:600px) {
+    header .wrap { padding-top:12px; padding-bottom:10px; gap:8px 16px; }
+    nav.top-links { gap:4px 12px; font-size:13px; }
+    .hero { padding:18px 0 8px; }
+    .eyebrow { margin-bottom:10px; }
+    .hero h1 { font-size:25px; line-height:1.28; margin-bottom:10px; }
+    .hero p.lede { font-size:15px; line-height:1.55; margin-bottom:14px; }
+    .facts { gap:6px; margin-bottom:12px; }
+    .facts li { padding:4px 10px; line-height:1.5; }
+    .cta-row { gap:8px; }
+    .btn { padding:10px 14px; font-size:13.5px; }
+    .cta-note { font-size:12px; }
+    .hero pre { margin-top:10px; padding:10px 13px; font-size:12px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+    main pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  }
 </style>
 </head>
 <body>
@@ -166,10 +182,10 @@
   <div class="hero">
     <p class="eyebrow">Agent Receipts · Free Lite (MIT) · Full kit $29</p>
     <h1>Your coding agent says it's done.<br><span class="hl">Prove it — or catch it.</span></h1>
-    <p class="lede"><strong>"Tests pass" is a sentence the agent writes. A receipt is the command, the exit code, and the hash of the tree it ran on.</strong> Agent Receipts attaches to Claude Code hooks and writes every tool call into a hash-chained session log. <code>audit</code> then names the first line that was edited after it was written. The free Lite build is one Python file: no dependencies, no account, no network calls.</p>
+    <p class="lede"><strong>"Tests pass" is a sentence the agent writes. A receipt is the command, the exit code, and the hash of the tree it ran on.</strong> Agent Receipts hooks Claude Code, logs every tool call in a hash-chained ledger, and <code>audit</code> names the first line edited after writing. Free Lite: one Python file, no account, no network.</p>
     <ul class="facts">
-      <li>Python 3.9+ standard library only</li>
-      <li>Log stays inside your project</li>
+      <li>Python 3.9+ stdlib only</li>
+      <li>Log stays in your project</li>
       <li>Never blocks a tool call</li>
       <li>MIT licence (Lite)</li>
     </ul>
