@@ -164,10 +164,10 @@ var MGI18N = (function () {
       "store.relatedTitle": "함께 쓰면 좋은 것",
       "store.relatedDesc": "같은 MonoGrid Studio가 만든 도구와 스토어 상품입니다.",
       "store.kicker": "함께 쓰면 좋은 것 · MonoGrid Studio",
-      "store.title": "AI 코딩 에이전트의 ‘완료’를 증명하는 Agent Receipts ($39)",
+      "store.title": "AI 코딩 에이전트의 ‘완료’를 증명하는 Agent Receipts ($29)",
       "store.line": "Claude Code 훅에 붙어 도구 호출을 해시 체인으로 기록하고, 종료코드·테스트 결과·파일 트리 해시로 완료를 검증하는 키트입니다. 검증 테스트 121개와 라이트 버전을 함께 받습니다.",
       "store.all": "스토어 전체 보기",
-      "store.note": "$39 · Gumroad에서 결제·다운로드",
+      "store.note": "$29 · Gumroad에서 결제·다운로드",
 
       "rescta.kicker": "Prompt Guard CLI · MonoGrid Studio",
       "rescta.line": ".env 파일·로그·폴더를 매일 가리신다면? Prompt Guard CLI는 같은 규칙을 터미널에서 한 명령으로 실행합니다. 무료 Lite로 시작하고, $19 Pro에서 Git pre-commit 훅과 암호화 복원맵을 더하세요.",
@@ -191,7 +191,7 @@ var MGI18N = (function () {
       "tool.aicostcalc.name": "AI 비용 계산기",
       "tool.aicostcalc.desc": "토큰 사용량으로 27개 AI 모델 1회·월간 비용 비교",
       "tool.agentreceipts.name": "Agent Receipts",
-      "tool.agentreceipts.desc": "AI 코딩 에이전트의 완료를 검증하는 파이썬 툴 ($39)",
+      "tool.agentreceipts.desc": "AI 코딩 에이전트의 완료를 검증하는 파이썬 툴 ($29)",
       "tool.visit": "열기",
 
       "foot.home": "MonoGrid Lab 도구 모음",
@@ -371,10 +371,10 @@ var MGI18N = (function () {
       "store.relatedTitle": "Good to pair with",
       "store.relatedDesc": "Tools and store products from the same studio, MonoGrid Studio.",
       "store.kicker": "Good to pair with · MonoGrid Studio",
-      "store.title": "Agent Receipts — prove what your coding agent finished ($39)",
+      "store.title": "Agent Receipts — prove what your coding agent finished ($29)",
       "store.line": "Claude Code hooks record every tool call in a hash-chained log, and the kit verifies completion with exit codes, test results and a file-tree hash. Includes 121 verification tests and the Lite version.",
       "store.all": "Browse the store",
-      "store.note": "$39 · Pay and download on Gumroad",
+      "store.note": "$29 · Pay and download on Gumroad",
 
       "rescta.kicker": "Prompt Guard CLI · MonoGrid Studio",
       "rescta.line": "Masking .env files, logs or a whole folder every day? Prompt Guard CLI runs the same rules from the terminal in one command. Start free with Lite, or add the Git pre-commit hook and encrypted restore maps with Pro ($19).",
@@ -398,7 +398,7 @@ var MGI18N = (function () {
       "tool.aicostcalc.name": "AI Cost Calculator",
       "tool.aicostcalc.desc": "Compare per-call and monthly costs of 27 AI models from token usage",
       "tool.agentreceipts.name": "Agent Receipts",
-      "tool.agentreceipts.desc": "Python kit that verifies an AI coding agent's completion ($39)",
+      "tool.agentreceipts.desc": "Python kit that verifies an AI coding agent's completion ($29)",
       "tool.visit": "Open",
 
       "foot.home": "MonoGrid Lab tools",

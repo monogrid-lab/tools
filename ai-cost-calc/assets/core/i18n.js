@@ -209,7 +209,7 @@ var MGI18N = (function () {
       "tool.utmbuilder.name": "UTM 링크 빌더",
       "tool.utmbuilder.desc": "캠페인 링크·네이밍 규칙·실시간 QR(SVG·PNG)",
       "tool.agentreceipts.name": "Agent Receipts",
-      "tool.agentreceipts.desc": "AI 코딩 에이전트의 완료를 검증하는 파이썬 툴 ($39)",
+      "tool.agentreceipts.desc": "AI 코딩 에이전트의 완료를 검증하는 파이썬 툴 ($29)",
       "tool.visit": "열기",
 
       "note.gemini38": "2027-01-01부터 $1.50/$7.50 예정",
@@ -458,7 +458,7 @@ var MGI18N = (function () {
       "tool.utmbuilder.name": "UTM Link Builder",
       "tool.utmbuilder.desc": "Campaign links, naming rules and instant QR (SVG/PNG)",
       "tool.agentreceipts.name": "Agent Receipts",
-      "tool.agentreceipts.desc": "Python kit that verifies AI coding agents' “done” ($39)",
+      "tool.agentreceipts.desc": "Python kit that verifies AI coding agents' “done” ($29)",
       "tool.visit": "Open",
 
       "note.gemini38": "Rising to $1.50/$7.50 on Jan 1, 2027",
