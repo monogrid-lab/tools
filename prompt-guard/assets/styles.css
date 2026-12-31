@@ -537,6 +537,7 @@ details p { margin-top: 9px; font-size: 13.5px; color: var(--ink-soft); }
 .items-table { min-width: 430px; margin: 0; }
 .items-table th, .items-table td { padding: 8px 10px; }
 .items-table td.ph { font-family: var(--mono); font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--brand-dark); }
+.items-table td.type { white-space: nowrap; }
 .items-table td.val { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
 .items-table td.cnt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .items-empty { margin-top: 4px; }

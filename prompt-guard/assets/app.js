@@ -64,7 +64,7 @@
       var it = items[i];
       body += "<tr>" +
         '<td class="ph">' + esc(it.placeholder) + "</td>" +
-        "<td>" + esc(T("token." + it.token)) + "</td>" +
+        '<td class="type">' + esc(T("token." + it.token)) + "</td>" +
         '<td class="val">' + esc(it.value) + "</td>" +
         '<td class="cnt">' + esc(T("items.occurrences", { n: it.count })) + "</td>" +
         "</tr>";
